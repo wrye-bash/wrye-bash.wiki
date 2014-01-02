@@ -1,3 +1,4 @@
+
 You have to set up the git svn bridge. Should be as simple as cloning this repo and adding to the `.git/config`:
 
 	[svn-remote "svn"]
@@ -121,4 +122,4 @@ But [I am not sure it is as simple as this](http://stackoverflow.com/questions/1
 	updating local tracking ref 'refs/remotes/origin/dev-sharlikran'
 
 	MrD@MRSD /c/dropbox/eclipse_workspaces/git-svn-wb~/git_svn_WB (dev-sharlikran)
-	$
+	$ git checkout master
