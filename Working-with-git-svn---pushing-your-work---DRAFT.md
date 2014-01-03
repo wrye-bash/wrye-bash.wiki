@@ -9,6 +9,12 @@ So you can create a new branch via the console:
     $ git checkout -b utumno_refactoring_helpers_UNTESTED
 
 The bad thing with this is you do not have a clear idea of where exactly the branch is in the tree. Enter gitk (comes with git)
+:
+
+![add branch in gitk](images/gitk_adding_branch.bmp)
+
+
+
 
 
 
