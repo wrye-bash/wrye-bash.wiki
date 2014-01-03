@@ -4,7 +4,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks re
 - Commits must be at most 80 lines wide. NO EXCEPTIONS.
 - No trailing space, no extra blank lines.
 - All files should end in ONE newline.
-- NO COPY PASTE. I recently show a patch made by `copyPaste()` - as if the situation was not awful already. _Extract methods_
+- NO COPY PASTE. I recently saw a patch made by `copyPaste()` - as if the situation was not awful already. _Extract methods_
 - No silly comments - but _do comment your code_. Especially your fields, methods and the like. Follow python underscore convention for private methods.
 - Spell check.
 - Avoid reserved names. Bash has a big problem with this - if one of those leads to a bug it will be never found. Don't call your variable file - call it file_
