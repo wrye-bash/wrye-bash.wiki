@@ -7,5 +7,5 @@ This is another WIP but once we agree it will be set in stone - meaning hooks re
 - NO COPY PASTE. I recently saw a patch made by `copyPaste()` - as if the situation was not awful already. _Extract methods_
 - No silly comments - but _do comment your code_. Especially your fields, methods and the like. Follow python underscore convention for private methods.
 - Spell check.
-- Avoid reserved names. Bash has a big problem with this - if one of those leads to a bug it will be never found. Don't call your variable file - call it file_
+- Avoid reserved names. Bash has a big problem with this - if one of those leads to a bug it will never be found. Don't call your variable file - call it file_
 - Prepend unused variables with an underscore (? http://stackoverflow.com/questions/5477134/how-can-i-get-around-declaring-an-unused-variable-in-a-for-loop)
