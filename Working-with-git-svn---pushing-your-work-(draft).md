@@ -12,4 +12,4 @@ The bad thing with this is you do not have a clear idea of where exactly the bra
 
 ![add branch in gitk](images/gitk_adding_branch.bmp)
 
-Give it a [nice name](http://youtu.be/4XpnKHJAok8?t=41m27s) and start commiting
+Give it a [nice name](http://youtu.be/4XpnKHJAok8?t=41m27s), check it out (right click on the branch name > checkout this branch) and start committing
