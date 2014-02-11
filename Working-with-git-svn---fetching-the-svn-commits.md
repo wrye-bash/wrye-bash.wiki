@@ -1,4 +1,3 @@
-
 You have to set up the git svn bridge. Should be as simple as cloning this repo and adding to the `.git/config`:
 
 	[svn-remote "svn"]
@@ -42,13 +41,13 @@ But [I am not sure it is as simple as this](http://stackoverflow.com/questions/1
 	Cannot rebase: You have unstaged changes.
 	Please commit or stash them.
 	rebase refs/remotes/svn/trunk: command returned error: 1
-### this was a bug in git 1.8.4 - had to upgate to 1.8.5
+### this was a bug in git 1.8.4 - had to update to 1.8.5
 
 	Welcome to Git (version 1.8.5.2-preview20131230)
 
 	MrD@MRSD /c/dropbox/eclipse_workspaces/git-svn-wb~/git_svn_WB (master)
 	$ git remote add origin https://github.com/Utumno/wrye_bash_refactoring.git
-### above did not do the trick - was getting the weird error below
+### whereupon I run across [another bug in 1.8.5 this time](http://stackoverflow.com/questions/20871549/error-when-push-commits-with-github-fatal-could-not-read-username/20884273#20884273)
 
 	MrD@MRSD /c/dropbox/eclipse_workspaces/git-svn-wb~/git_svn_WB (master)
 	$ git push -u origin master
