@@ -9,4 +9,4 @@ First of all, style rules apply only to **new code**. Let's not waste time makin
 * Don't copy/paste code. _Extract methods_.
 * No silly comments - but _do comment your code_. Refer back to PEP 8 on what to comment.
 * Spell check.
-* Prepend unused variables with an underscore (? http://stackoverflow.com/questions/5477134/how-can-i-get-around-declaring-an-unused-variable-in-a-for-loop)
+* Prepend unused variables with an underscore (see [here](http://stackoverflow.com/questions/5477134/how-can-i-get-around-declaring-an-unused-variable-in-a-for-loop)).
