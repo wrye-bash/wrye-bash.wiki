@@ -16,3 +16,5 @@ This repository categorises branches according to their name (broadly following 
 Transitory branches can be deleted once they have been merged into `develop` or `master`. Merging should also be used for anything other than personal branches, where developers can rebase if they wish.
 
 If two developers want to team up to work on something that one of the developers has been doing in a personal branch, then a feature branch should be branched off the personal branch, and then the personal branch deleted. This prevents future rebases in the personal branch from breaking the feature branch history. Alternatively, a new branch could be formed off `develop` and diffs from the personal branch applied as necessary. There are probably a bunch of other ways too. The important thing is to remove the possibility of personal branch history changes messing with the feature branch.
+
+When merging, be sure to use the `--no-ff` option, as this makes it [easier to see](https://stackoverflow.com/questions/9069061/what-is-the-difference-between-git-merge-and-git-merge-no-ff) where branches were merged in the history.
