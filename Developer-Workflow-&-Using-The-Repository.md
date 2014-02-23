@@ -1,0 +1,18 @@
+This page is for summarising how this repository is to be used by developers. Feel free to discuss amendments in its related [issue](https://github.com/Wrye-Bashers/wrye_bash_refactoring/issues/21).
+
+### Branches
+
+Developers should make a new branch for any new work they do - don't just start committing into an existing branch. 
+
+This repository categorises branches according to their name (broadly following the workflow described [here](http://nvie.com/posts/a-successful-git-branching-model/)):
+
+* `master`: This is the stable branch. At all times, the content of this branch must be ready for immediate release (including release metadata).
+* `develop`: This is the main development branch. All individual contributions get merged here. When development reaches a stage where the developers wish to make a release, it gets branched off to a `release-*` branch. Only stable changes should be in here.
+* `release-*`: These are transitory branches for making release-specific changes (eg. updating version numbering). When the required changes are done, they can be merged into `master`. Up to one release branch should exist at any one time (if you're not in the process of putting together a release, there should be no release branch).
+* `hotfix-*`: These are transitory branches for making hotfixes to critical issues discovered in releases. When the hotfix has been finished, they are merged into the `release-*` branch if it exists, or `master` if there is no release branch.
+* `feature-*`: These are transitory branches for working on specific features. They may be branched off `develop` or other `feature-*` branches.
+* Personal branches: These are "private" transitory branches, which should start with the name of the developer who "owns" it, eg. `wrinklyninja-fallout-support`. Developers can do whatever they want with their branches, and nobody should base branches off or commit to another developer's personal branches. We push them to this repository simply so that we can see what each other are up to.
+
+Transitory branches can be deleted once they have been merged into `develop` or `master`. Merging should also be used for anything other than personal branches, where developers can rebase if they wish.
+
+If two developers want to team up to work on something that one of the developers has been doing in a personal branch, then a feature branch should be branched off the personal branch, and then the personal branch deleted. This prevents future rebases in the personal branch from breaking the feature branch history. Alternatively, a new branch could be formed off `develop` and diffs from the personal branch applied as necessary. There are probably a bunch of other ways too. The important thing is to remove the possibility of personal branch history changes messing with the feature branch.
