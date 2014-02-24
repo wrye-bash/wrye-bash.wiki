@@ -26,6 +26,16 @@ git reflog expire --expire=now --all
 git gc --aggressive --prune=now
 ```
 
+### Adding Tags
+
+While `git-svn` can detect tags, it implements them in Git as remote branches, which isn't fantastic. It doesn't really matter though, because Utumno didn't push them to the online repository, and I couldn't get `git-svn` to work properly with tags. As such, I came up with a different method for implementing them.
+
+What I did was this:
+
+1. For each tag listed [here](http://sourceforge.net/p/oblivionworks/code/HEAD/tree/Tags/Wrye%20Bash/), note the revision at which it was created.
+2. In the Git repository, checkout the `master` branch, and use `git log --grep=@<svn revision>` to find the corresponding revision in Git. The command would turn up no results for the SVN revisions obtained in step 1, but by going to earlier revisions it was possible to find the latest revision in the trunk from which the tag was created.
+3. For each SVN tag, create a Git tag using `git tag -a <tag name> -m <message> <revision sha>`.
+
 ### Creating Satellite Repositories
 
 1. Grab a copy of the full history repository: `git clone file://svn.git`
