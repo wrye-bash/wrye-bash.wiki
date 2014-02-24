@@ -52,16 +52,19 @@ CBash Python interface. Defines Python classes as wrappers around the CBash API.
 
 Nuances of Python, statements like this actually evaluate faster than using traditional if/else blocks. Arguably though, just wrap that in parenthesis and Python's implicit line continuation in parenthesis would let you type that in a more readable manner:
 
-`self.formID = (FormID.EmptyFormID() if master is None          else master.formID if isinstance(mast,formID)          else FormID.RawFormID(master) if objectID is None          else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path))          else None)`
+```Python
+   self.formID = (FormID.EmptyFormID() if master is None
+                  else master.formID if isinstance(master, formID)
+                  else FormID.RawFormID(master) if objectID is None
+                  else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path))
+                  else None)
+```
 
 Other tricks, like:
 
 `[(attr,reduce(getattr, attr.split('.'), self)) for parentRecord in parentRecords if reduce(getattr, attr.split('.'), self) != reduce(getattr, attr.split('.'), parentRecord)]`
 
 Are just sooo much faster than the "naive" way, it's ridiculous. 
-
-#### keywordWIZBAIN, keywordWIZBAIN2, settingsModul, wizSTC
-WIZBAIN/bash.ini editor stuff looks like.
 
 #### oblivion.py, skyrim.py
 Everything that's game-specific should go in here. Currently, Bash isn't quite like that, but for Skyrim it is mostly true.
