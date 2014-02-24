@@ -53,6 +53,6 @@ git gc --aggressive --prune=now
 
 6. Push repository: `git push origin --all`
 
-Now all the branches are cleaned up, but all but the current one exist as tracking branches for the `svn` repository. We need to create local branches for them, so that we can push them up to the appropriate online repository. Run `git branch -a` to see the tracking branches, and `git checkout <branch name>` for each of the ones listed.
+### Adding Git Config Files
 
-5. 
+I just used GitHub for Windows' recommended files and committed them.
