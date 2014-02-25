@@ -1,68 +1,83 @@
 This page documents the road from having a complete conversion of the SVN Wrye Bash trunk on Git, through cleaning out everything we don't want in it, and adding the branches we want transferred, through to the desired end result.
 
-This page is currently a WIP.
+It starts with a full `git-svn` clone of the Wrye Bash trunk, which was performed by Utumno. That step is not detailed here, but it was performed with the SVN at revision 3177.
 
-### Converting the trunk
+### Adding Sharlikran's Branches
 
-I didn't do this, that was thanks to Utumno. For brevity, I'll call this repository, which contains the full history of the SVN trunk, `file://svn.git` in this wiki page.
+Sharlikran wanted his branches `dev-sharlikran` and `305` to be transferred across to the Git repository. This was done using the following commands:
 
-### Converting Sharlikran's Branches
+```
+git svn init svn://svn.code.sf.net/p/oblivionworks/code/Branches/Wrye%20Bash/<branch name>
+git svn fetch
+git checkout git-svn
+git checkout -b 305
+```
 
-#### Getting them from SVN
+This converted the Subversion branches to local Git branches. However, these branches were unrelated to `master`, instead being 'orphaned' or 'hanging' branches. To resolve this, the Git revision corresponding to the SVN revision they were branched off was found using `git log --grep=@<svn revision>`. The following code was then run.
 
 
-#### Fixing Orphaned State
+```
+git checkout <branch root commit>
+git reset --soft <master branch point>
+git commit -C HEAD@{1}
+git rebase --onto HEAD <branch root commit> <branch name>
+```
+
+This essentially replaced the branch's first commit with one that tied back into master. However, this commit now consisted of all the files being deleted then added again - probably due to line ending differences. To solve this, an interactive rebase was performed starting 2 commits earlier, and the 'problem commit' was removed.
+
+### Renaming branches
+
+The repository branches were then renamed to fit with this repository's [[naming scheme|Developer-Workflow-&-Using-The-Repository]], using the `git branch -m <old name> <new name>` command.
+
+At this point, two copies of the repository were made, to later create the satellite repositories from.
 
 ### Cleaning Out Unwanted Files
 
+The following commands were used to purge the repository of all the files we didn't want in it.
+
 ```
 git filter-branch --force --index-filter "git rm -r --cached --ignore-unmatch experimental screenshots scripts/dist/* NexusDescriptionPages 'Bug List thread Starter - *' 'Forum thread starter - *' 'Thread History.txt' unicode_guidlines.txt scripts/generate_second_post scripts/generate_second_post.bat scripts/second_post_template.xsl scripts/test scripts/convert_translator_format.py scripts/installers.py" --prune-empty --tag-name-filter cat -- --all
-```
-
-Delete `.git/regs/original`.
-
-```
+git rm -rf .git/regs/original
 git reflog expire --expire=now --all
 git gc --aggressive --prune=now
 ```
 
 ### Adding Tags
 
-While `git-svn` can detect tags, it implements them in Git as remote branches, which isn't fantastic. It doesn't really matter though, because Utumno didn't push them to the online repository, and I couldn't get `git-svn` to work properly with tags. As such, I came up with a different method for implementing them.
+While `git-svn` can detect tags, it implements them in Git as remote branches, which isn't fantastic. It doesn't really matter though, as the tags Utumno converted weren't pushed to the online repository, and attempts to re-convert them failed. As such, a different method was used:
 
-What I did was this:
-
-1. For each tag listed [here](http://sourceforge.net/p/oblivionworks/code/HEAD/tree/Tags/Wrye%20Bash/), note the revision at which it was created.
-2. In the Git repository, checkout the `master` branch, and use `git log --grep=@<svn revision>` to find the corresponding revision in Git. The command would turn up no results for the SVN revisions obtained in step 1, but by going to earlier revisions it was possible to find the latest revision in the trunk from which the tag was created.
-3. For each SVN tag, create a Git tag using `git tag -a <tag name> -m <message> <revision sha>`.
+1. For each tag listed [here](http://sourceforge.net/p/oblivionworks/code/HEAD/tree/Tags/Wrye%20Bash/), find the revision with which it was created. That's not always the same as the most recent previous trunk revision, as sometimes tags were added much later than release happened.
+2. In the Git repository, checkout the `master` branch, and use `git log --grep=@<svn revision>` to find the corresponding revision in Git.
+3. For each SVN tag, create a Git tag using `git tag -a <tag name> -m <tag name> <revision sha>`.
 
 ### Creating Satellite Repositories
 
-1. Grab a copy of the full history repository: `git clone file://svn.git`
-2. Filter out the unwanted files. For the `meta` repository, this was   
-```
-git filter-branch --force --index-filter "git rm -r --cached --ignore-unmatch experimental Mopy scripts unicode_guidlines.txt .gitignore .gitattributes .project .pydevproject" --prune-empty --tag-name-filter cat -- --all
-```   
-For the `dev-tools` repository, this was:
-```
-git filter-branch --force --index-filter "git rm -r --cached --ignore-unmatch experimental Mopy NexusDescriptionPages screenshots scripts/build scripts/dist scripts/Build* scripts/generate* scripts/mk* scripts/package_for_release.py scripts/second_post_template.xsl scripts/zipextimporter.py 'Bug List thread Starter - *' 'Forum thread starter - *' 'Thread History.txt' unicode_guidlines.txt  .gitignore .gitattributes .project .pydevproject" --prune-empty --tag-name-filter cat -- --all
-```
+The satellite repositories `meta` and `dev-tools` were created using the repository copies made earlier.
 
-3. Delete `.git/regs/original`.
+1. Filter out the unwanted files. For the `meta` repository, this was   
 
-```
-git reflog expire --expire=now --all
-git gc --aggressive --prune=now
-```
+    ```
+    git filter-branch --force --index-filter "git rm -r --cached --ignore-unmatch experimental Mopy scripts unicode_guidlines.txt .gitignore .gitattributes .project .pydevproject" --prune-empty --tag-name-filter cat -- --all
+    git rm -rf .git/regs/original
+    git reflog expire --expire=now --all
+    git gc --aggressive --prune=now
+    ```   
 
-4. Now all the branches are cleaned up, but they're all likely to be identical, since both repositories contain rarely-touched files. Run `git branch -a` to see the list of branches, and diff them all to see if any are worth keeping, using `git diff master...origin/<branch name>`. Delete any that aren't worth keeping using `git branch -d -r origin/<branch name>`.
+    For the `dev-tools` repository, this was:
 
-4. Now we're only left with the branches we need, so create local branches for any tracking branches that don't have one, using `git checkout <branch name>`.
+    ```
+    git filter-branch --force --index-filter "git rm -r --cached --ignore-unmatch experimental Mopy NexusDescriptionPages screenshots scripts/build scripts/dist scripts/Build* scripts/generate* scripts/mk* scripts/package_for_release.py scripts/second_post_template.xsl scripts/zipextimporter.py 'Bug List thread Starter - *' 'Forum thread starter - *' 'Thread History.txt' unicode_guidlines.txt  .gitignore .gitattributes .project .pydevproject" --prune-empty --tag-name-filter cat -- --all
+    git rm -rf .git/regs/original
+    git reflog expire --expire=now --all
+    git gc --aggressive --prune=now
+    ```
 
-5. Change the remote URL: `git remote set-url origin <url>`
+2. Now all the branches are cleaned up, but they're all likely to be identical, since both repositories contain rarely-touched files. Run `git branch -a` to see the list of branches, and diff them all to see if any are worth keeping, using `git diff master...origin/<branch name>`. Delete any that aren't worth keeping using `git branch -d -r origin/<branch name>`.
 
-6. Push repository: `git push origin --all`
+3. Now we're only left with the branches we need, so create local branches for any tracking branches that don't have one, using `git checkout <branch name>`.
 
-### Adding Git Config Files
+4. Change the remote URL: `git remote set-url origin <url>`
 
-I just used GitHub for Windows' recommended files and committed them.
+5. Push repository: `git push origin --all`
+
+6. In GitHub for Windows, I added the recommended `.gitignore` and `.gitattributes` files.
