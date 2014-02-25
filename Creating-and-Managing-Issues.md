@@ -27,11 +27,12 @@ After reviewing a new bug report or feature request, apply the applicable labels
 * `wont fix` - Use this when closing a bug report of a real bug, but something that we won't fix (usually due to technical reasons).
 * `works for me` - Use this when closing a bug report that cannot be reproduced.
 * `rejected` - Use this when closing a feature request that will not be implemented.
+* `duplicate` - Use this when closing an Issue because there is already one open covering the same topic.  When closing the Issue, try to link to the open Issue that covers the same thing.
 
 Note that a few labels should supersede others.  As an example, say a user submits a bug report.  A dev reviews it, tags it with `accepted` and `bug`.  Later he starts working on it, removes `accepted` and replaces it with `in progress`.  He completes the work finally, and replaces `in progress` with `ready`.  Someone else merges the work into `develop`, removes the `ready` label, and closes the issue.
 
 Essentially, the only labels that should be left on closed issues are:
-* `bug`, `enhancement`, or `not a bug`
+* `bug`, `enhancement`, `not a bug`, or `duplicate`.
 * `oblivion`, `skyrim`, `fallout`, `fnv` as applicable.
 * `wont fix`, `works for me`, `rejected` for bugs or enhancements that will not be fixed or implemented.
 
