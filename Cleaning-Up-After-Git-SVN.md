@@ -4,7 +4,7 @@ It starts with a full `git-svn` clone of the Wrye Bash trunk, which was performe
 
 ### Adding Sharlikran's Branches
 
-Sharlikran wanted his branches `dev-sharlikran` and `305` to be transferred across to the Git repository. This was done using the following commands:
+Sharlikran wanted his branches `dev-sharlikran` and `305` to be transferred across to the Git repository. This was done using the following commands, with the SVN at revision 3220:
 
 ```
 git svn init svn://svn.code.sf.net/p/oblivionworks/code/Branches/Wrye%20Bash/<branch name>
