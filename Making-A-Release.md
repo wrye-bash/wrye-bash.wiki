@@ -1,6 +1,8 @@
-So you want to make a release? Just follow this handy guide. (Note: not shown is pushing your changes to the online repository, you should probably do this after every step where you make changes to the repository.)
+So you want to make a release? Just follow this handy guide.
 
 ### Preparing the Repository
+
+Note: not shown is pushing your changes to the online repository, you should probably do this after every step where you make changes to the repository.
 
 1. Create a `release-` branch from the `develop` branch for all the release-specific stuff, like changing version numbers:
 
