@@ -1,4 +1,3 @@
-
 When making or contributing images for the project, there are a few guidelines you should follow.
 
 1. Naming scheme for image files. 
