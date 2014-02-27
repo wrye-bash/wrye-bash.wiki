@@ -20,20 +20,19 @@ After reviewing a new bug report or feature request, apply the applicable labels
 * `bug` - The Issue is a bug report
 * `enhancement` - The Issue is an Enhancement/Feature Request
 * `oblivion`, `skyrim`, `fallout`, `fnv` - If the Bug/Feature is only for a specific game, tag it with the games as applicable.  This will make the second post script only include it if it's applicable to the game that the second post is for.  If the Issue is applicable to all games, put no game label on it.
-* `in progress` - Use this once work on an Issue begins.
+* `in progress` - Use this once work on an Issue begins. < Maybe  assigning is enough ?>
 * `ready` - Once work is complete on an issue, but has not yet been merged into the `develop` branch.  Supersedes `in progress`.  After the work has been merged into `develop`, this label should be removed.
-* `not a bug` - Use this when closing a bug report if it turns out the mentioned bug is in fact, not a bug.  It's OK to remove the `bug` label in this case as well.
 * `wont fix` - Use this when closing a bug report of a real bug, but something that we won't fix (usually due to technical reasons).
-* `works for me` - Use this when closing a bug report that cannot be reproduced.
-* `rejected` - Use this when closing a feature request that will not be implemented.
+* `works for me` - Use this when closing a bug report that cannot be reproduced - or a bug that turned invalid. <We might have a label `invalid` (not a bug)  but I think it is not needed>
+* `rejected` - Use this when closing a feature request that will not be implemented or for pull requests that were not merged eventually.
 * `duplicate` - Use this when closing an Issue because there is already one open covering the same topic.  When closing the Issue, try to link to the open Issue that covers the same thing.
 
 Note that a few labels should supersede others.  As an example, say a user submits a bug report.  A dev reviews it, tags it with `bug`.  Later he starts working on it tags it with `in progress`.  He completes the work finally, and replaces `in progress` with `ready`.  Someone else merges the work into `develop`, removes the `ready` label, and closes the issue.
 
 Essentially, the only labels that should be left on closed issues are:
-* `bug`, `enhancement`, `not a bug`, or `duplicate`.
+* `bug`, `enhancement`, or `duplicate`.
 * `oblivion`, `skyrim`, `fallout`, `fnv` as applicable.
-* `wont fix`, `works for me`, `rejected` for bugs or enhancements that will not be fixed or implemented.
+* `wont fix`, `works for me`, `rejected` for bugs or enhancements that will not be fixed or implemented (and unmerged pull requests).
 
 ### Assigning Assignees
 Once work begins on an issue, if no assignee is set, the people working on it should set themselves as the Assignee(s).  You may set yourself as Assignee prior to starting work if you wish.
