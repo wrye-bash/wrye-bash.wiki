@@ -1,8 +1,97 @@
-Welcome to the wrye_bash_refactoring wiki!
+Welcome to the wrye bash developers wiki!
 
 Feel free to edit at your heart's content with content:
 - explaining obscure parts in bash' code
 - detailing your workflows with git
 - discussing refactoring
 
-There are already [couple pages](https://github.com/Utumno/wrye_bash_refactoring/wiki/_pages)
+There are already [couple pages](https://github.com/Utumno/wrye_bash_refactoring/wiki/_pages). Contributors should read at least:
+
+  <ul>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Developer-Workflow-&amp;-Using-The-Repository">[github] Developer Workflow &amp; Using The Repository</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Contributing:-branching-and-merging-to-dev-using-rebase">[github] Contributing: branching and merging to dev using rebase</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style">[dev] Coding Style</a></strong>
+    </li>
+  </ul>
+
+Contents: 
+
+  <ul>
+    <ul>
+    <li>
+      <strong>dev:</strong>
+    <ul>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Bashed-patches">[dev] Bashed patches</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style">[dev] Coding Style</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames">[dev] Deciphering Source Filenames</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fallout-3-&amp;-NV-Support-Notes">[dev] Fallout 3 &amp; NV Support Notes</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Image-Guidelines">[dev] Image Guidelines</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines">[dev] Unicode Guidelines</a></strong>
+    </li>
+    </ul>
+    </li>
+    <li>
+      <strong>git:</strong>
+    <ul>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Birth-of-dev-(working-with-msysgit)">[git] Birth of dev (working with msysgit)</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Commit-guidelines-(draft)">[git] Commit guidelines (draft)</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Using-rebase-to-squash-oops-commits-before-pushing">[git] Using rebase to squash oops commits before pushing</a></strong>
+    </li>
+    </ul>
+    </li>
+    <li>
+      <strong>github:</strong>
+    <ul>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Contributing:-branching-and-merging-to-dev-using-rebase">[github] Contributing: branching and merging to dev using rebase</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Creating-and-Managing-Issues">[github] Creating and Managing Issues</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Developer-Workflow-&amp;-Using-The-Repository">[github] Developer Workflow &amp; Using The Repository</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Making-A-Release">[github] Making A Release</a></strong>
+    </li>
+    </ul>
+    </li>
+    <li>
+      <strong>archives:</strong>
+    <ul>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bz-git-svn%5D-authors_with_emails.txt">[z git svn] authors_with_emails.txt</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bz-git-svn%5D-Cleaning-Up-After-Git-SVN">[z git svn] Cleaning Up After Git SVN</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bz-git-svn%5D-Working-with-git-svn---fetching-the-svn-commits">[z git svn] Working with git svn   fetching the svn commits</a></strong>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bz-git-svn%5D-Working-with-git-svn---pushing-your-work-(draft)">[z git svn] Working with git svn   pushing your work (draft)</a></strong>
+    </li>
+    </ul>
+    </li>
+  </ul>
