@@ -3,7 +3,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks re
 First of all, style rules apply only to **new code**. Let's not waste time making the tens of thousands of lines of existing code a little prettier.
 
 * Follow [PEP 8](http://legacy.python.org/dev/peps/pep-0008/).
-* Do not follow PEP8 2 newlines between classes- _one_ newline (existing convention + we really can't make the files even bigger). _DO follow_ 1 newline between methods (and between classes). _Do follow_ the _do not add newlines_.
+* Do not follow PEP8 2 newlines between classes- _one_ newline (existing convention + we really can't make the files even bigger). _Do follow PEP8_ on the rest on newlines (including avoiding them as hell). If you miss new lines consider helper methods.
 * All files should end in ONE newline ([see also](https://stackoverflow.com/questions/729692/why-should-files-end-with-a-newline)).
 * No trailing spaces.
 * Where possible, write code that is Python 3 compatible. I.e. if there is a way of writing something that will work only in Python 2, and another way that will work in Python 2 & 3, use the latter way.
