@@ -1,0 +1,49 @@
+Get in the habit of rebasing your dev branches over `dev` frequently. This way you take latest fixes/features in and in case conflicts arise<sup>1</sup> you spot them early when they can be resolved more easily.
+
+___Wrong :___
+
+- Upstream
+
+		dev A - B - C - E # E is a new commit added since we branched off
+
+- Locally (`git checkout dev`):
+
+		dev* A - B  - C
+				       \
+		devname         D
+
+- Merge (`git merge devname --no-ff`):
+
+		dev* A - B - C - D' # D' is your merge commit - due to --no-ff in this case
+					  \ /
+		devname        D
+
+- Pull `development` _that is fetch and merge_ (`git pull`):
+
+		dev A -  B - C - D' - E' (__the merge commit of your local dev branch and upstream one__)
+				      \ /
+		lojack*        D
+		
+So that's a mess.
+
+___Correct way :___
+
+	$ git pull # be sure to pull dev also
+	$ git checkout devname
+	$ git rebase dev
+
+After those you have
+
+ A B C - E
+		  \
+		   D' (notice the ' - it is not the D commit anymore, but has the same changes)
+
+
+your branch is "rebased" on the HEAD of `dev` - hence this command's name. This is the point when conflicts can arise - good luck.
+
+__Never rebase (in) branches you've pushed and other people used though.__ We're talking about local or personal branches.
+
+Then git merge lojack to dev and push ` A B C E D'` if `D'` is a single (couple small) commits or merge `--no-ff` if `D'` is a series of commits you want to preserve history of - in this case you'll end up with ` A B C E D' D''`, `D''` being the no-ff merge.
+
+
+<sup>1</sup>: mostly due to working on the same code area one of the recent `dev` commits touched, we should avoid this.
