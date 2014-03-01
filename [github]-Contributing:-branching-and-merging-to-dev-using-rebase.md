@@ -3,7 +3,7 @@ The standard procedure for contributing to the repo is branching off `dev`
 		git checkout dev # local branch you set up tracking remotes/origin/dev
 		git checkout -b devname
 
-In what follows `devname` stands for devname-* branches but also for fix-* or feature-* branches you're working on _alone_ if public - or local branches before ever publishing them. __Never rebase (in) branches you've pushed and other people have used (branched off).__
+In what follows `devname` stands for devname-* branches but also for fix-* or feature-* branches you're working on _alone_ if public - or local branches before ever publishing them. __Never rebase branches you've pushed and other people have used.__
 
 Get in the habit of rebasing your dev branches over `dev` frequently. This way you take latest fixes/features in and in case conflicts arise<sup>1</sup> you spot them early when they can be resolved more easily.
 
