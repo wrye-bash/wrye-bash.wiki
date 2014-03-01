@@ -62,4 +62,4 @@ This stuff can also be done via the console but better safe than sorry - yes the
 
 Finally push. Did it via the gui this time - notice the force checkbox for master:
 
-![rebase result](images/11 PUSH FORCEjpg)
+![rebase result](images/11 PUSH FORCE.jpg)
