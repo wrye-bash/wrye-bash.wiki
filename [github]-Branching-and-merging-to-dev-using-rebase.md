@@ -4,7 +4,7 @@ ___Wrong :___
 
 - Upstream
 
-		dev A - B - C - E # E is a new commit added since we branched off
+		dev A - B - C - E	# E is a new commit added since we branched off
 
 - Locally (`git checkout dev`):
 
@@ -14,13 +14,13 @@ ___Wrong :___
 
 - Merge (`git merge devname --no-ff`):
 
-		dev* A - B - C - D' # D' is your merge commit - due to --no-ff in this case
+		dev* A - B - C - D'	# D' is your merge commit - due to --no-ff in this case
 					  \ /
 		devname        D
 
 - Pull `development` _that is fetch and merge_ (`git pull`):
 
-		dev A -  B - C - D' - E' (__the merge commit of your local dev branch and upstream one__)
+		dev A -  B - C - D' - E'	 # __the merge commit of your local dev branch and upstream one__
 				      \ /
 		lojack*        D
 		
@@ -35,8 +35,8 @@ ___Correct way :___
 After those you have
 
 	A - B - C - E
-		          \
-		           D' (notice the ' - it is not the D commit anymore, but has the same changes)
+		         \
+		          D'	# notice the ' - it is not the D commit anymore, but has the same changes)
 
 
 your branch is "rebased" on the HEAD of `dev` - hence this command's name. This is the point when conflicts can arise - good luck.
