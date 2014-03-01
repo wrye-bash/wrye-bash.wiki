@@ -24,7 +24,7 @@ In short
 | Branch        | Rewrite history| Branch off allowed<sup>1</sup> |Merged into   | Forked from |
 | :-------------|:--------------:| :-----------------------------:| :--------:| :----------:|
 | dev           | No             | Yes                            | No        | master      |
-| master      | No  |   No | No | svn 3177
+| master      | No  |   No | No | [svn 3177](https://github.com/wrye-bash/wrye-bash/tree/SVN-3177-dev-fork)
 | rel-* | No  |    No | master | dev
 | fix-* | Depends<sup>2</sup>  |    No | dev or rel-* | dev
 | feature-* | Depends<sup>2</sup>  |    No | dev or rel-* | dev
