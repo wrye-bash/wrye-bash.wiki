@@ -23,7 +23,7 @@ In short
 
 | Branch        | Rewrite history| Branch off allowed<sup>1</sup>  |Merge to   | Forked from 
 | :------------- |:--------------:| :-----:| :-----:| :-----:|
-| dev          | No  | Yes | rel-* | master
+| dev          | No  | Yes | No | master
 | master      | No  |   No | No | svn 3177
 | rel-* | No  |    No | master | dev
 | fix-* | Depends<sup>2</sup>  |    No | dev or rel-* | dev
