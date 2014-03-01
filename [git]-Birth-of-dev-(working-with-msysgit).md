@@ -1,4 +1,4 @@
-Posting my experience on creating the `dev` branch both to have this documented and also as an example of workflow using the [msysgit package](http://msysgit.github.io/) - that is the "official" port of git to Windoz. Most of the work is done on `gitk -all` and `git gui` - git Bash is used to issue the `rebase` command. Using gitk (that is The Tree) you have a clear picture of what's going on. So after a fresh clone in gitk :
+Posting my experience on creating the `dev` branch both to have this documented and also as an example of workflow using the [msysgit package](http://msysgit.github.io/) - that is the "official" port of git to Windoz. Most of the work is done on `gitk --all` and `git gui` - git Bash is used to issue the `rebase` command. Using gitk (that is The Tree) you have a clear picture of what's going on. So after a fresh clone in gitk :
 
 ![gitk --all](images/1.jpg)
 
