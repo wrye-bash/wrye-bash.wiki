@@ -1,3 +1,10 @@
+The standard procedure for contributing to the repo is branching off `dev`
+
+		git checkout dev # local branch you set up tracking remotes/origin/dev
+		git checkout -b devname
+
+In what follows `devname` stands for devname-* branches but also for fix-* or feature-* branches you're working on _alone_ if public - or local branches before ever publishing them. __Never rebase (in) branches you've pushed and other people have used (branched off).__
+
 Get in the habit of rebasing your dev branches over `dev` frequently. This way you take latest fixes/features in and in case conflicts arise<sup>1</sup> you spot them early when they can be resolved more easily.
 
 ___Wrong :___
@@ -40,8 +47,6 @@ After those you have
 
 
 your branch is "rebased" on the HEAD of `dev` - hence this command's name. This is the point when conflicts can arise - good luck.
-
-__Never rebase (in) branches you've pushed and other people used though.__ We're talking about local or personal branches.
 
 Then merge devname to dev and push ` A B C E D'` if `D'` is a single (couple small) commits or merge `--no-ff` if `D'` is a series of commits you want to preserve history of - in this case you'll end up with ` A B C E D' D''`, `D''` being the no-ff merge.
 
