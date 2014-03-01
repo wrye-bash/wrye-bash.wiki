@@ -8,8 +8,7 @@ Feel free to edit at your heart's content with content:
 There are already [couple pages](https://github.com/Utumno/wrye_bash_refactoring/wiki/_pages). Contributors should read at least:
 
   <ul>
-    <li>
-      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Developer-Workflow-&amp;-Using-The-Repository">[github] Developer Workflow &amp; Using The Repository</a></strong>
+    <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&amp;-Using-The-Repository">[github] Branching Model &amp; Using The Repository</a></strong>
     </li>
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Contributing:-branching-and-merging-to-dev-using-rebase">[github] Contributing: branching and merging to dev using rebase</a></strong>
@@ -69,8 +68,7 @@ Contents:
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Creating-and-Managing-Issues">[github] Creating and Managing Issues</a></strong>
     </li>
-    <li>
-      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Developer-Workflow-&amp;-Using-The-Repository">[github] Developer Workflow &amp; Using The Repository</a></strong>
+    <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&amp;-Using-The-Repository">[github] Branching Model &amp; Using The Repository</a></strong>
     </li>
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Making-A-Release">[github] Making A Release</a></strong>
