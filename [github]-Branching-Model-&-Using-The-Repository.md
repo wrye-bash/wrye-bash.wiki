@@ -21,7 +21,7 @@ When merging, be sure to use the `--no-ff` option, as this makes it [easier to s
 
 In short
 
-| Branch        | Rewrite history| Branch off allowed<sup>1</sup> |Merge to   | Forked from |
+| Branch        | Rewrite history| Branch off allowed<sup>1</sup> |Merged into   | Forked from |
 | :-------------|:--------------:| :-----------------------------:| :--------:| :----------:|
 | dev           | No             | Yes                            | No        | master      |
 | master      | No  |   No | No | svn 3177
