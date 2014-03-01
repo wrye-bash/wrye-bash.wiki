@@ -40,7 +40,7 @@ pick ad954c4 Updated version history for 304.4.
 pick 90f17f9 Fixed MSVC 2008 URL and download directories.
 ```
 
-save exit the editor and let git squash the commits:
+save, exit the editor and let git squash the commits:
 
 ```
 Welcome to Git (version 1.8.5.2-preview20131230)
