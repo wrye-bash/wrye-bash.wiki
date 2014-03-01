@@ -24,7 +24,7 @@ Check the result of the rebase on gitk:
 
 ![rebase result](images/4 result of rebase.jpg)
 
-Then merge the branch you're interested in `-no-ff` (except if a sinle commit or maybe 2):
+Then merge the branch you're interested in `-no-ff` (except if a single commit or maybe 2):
 
 	MrD@MRSD /c/dropbox/eclipse_workspaces/python/wrye-bash (lojack-remove-updater)
 	$ git checkout dev
@@ -48,11 +48,11 @@ Now `master` - I have to checkout a local branch for the remote one:
 
 ![master local](images/7 checkout master.jpg)
 
-And now _while I have checked out `master`_ I choose the commit I want to reset the branch to_:
+And now _while I have checked out `master`_ I choose the commit I want to reset the branch to:
 
 ![rebase result](images/8 reset.jpg)
 
-This stuff can also be done via the console but better safe than sorry - yes the next screen can really spoil the party :
+This stuff can also be done via the console but better safe than sorry - as the next screen can really spoil the party <, stop the show and hear the fat lady sing>:
 
 ![rebase result](images/9 reset HARD.jpg)
 
