@@ -4,10 +4,10 @@ First of all, style rules apply only to **new code**. Let's not waste time makin
 
 * Zen: Readability counts. >>> import this
 * Follow [PEP 8](http://legacy.python.org/dev/peps/pep-0008/).
-* Amount of chars on lines don't have to adhere to the PEP8 79chars rule, but please be reasonable with the amount of chars that can comfortably fit on the screen with todays desktop hardware. Ex: 100-120 chars. NEVER under any circumstances should any line ever exceed 999chars((1024)this is a general cross platform thing and wreaks havok with unworthy text editors and runnability). So for example, if you have a really long tuple, be reasonable about the amount of lines it takes up.
-* There are some instances where aligning code to match up improves readability vastly, tho it is frowned upon in general. Use good judgement here.
-* Do not follow PEP8 2 newlines between classes- _one_ newline (existing convention + we really can't make the files even bigger). _Do follow PEP8_ on the rest on newlines (including avoiding them as hell). If you miss new lines consider helper methods.
-* All files should end in ONE newline ([see also](https://stackoverflow.com/questions/729692/why-should-files-end-with-a-newline)).
+* Amount of chars on lines don't have to adhere to the PEP8 79 characters rule, but please be reasonable with the amount of chars that can comfortably fit on the screen with today's desktop hardware (Ex: 100-120 characters). **Never** under any circumstances should any line ever exceed 999 characters (Ex: 1024). This is a general cross platform thing and wreaks havoc with unworthy text editors and runnability). So for example, if you have a really long tuple, be reasonable about the amount of lines it takes up.
+* There are some instances where aligning code to match up improves readability vastly, though it is frowned upon in general. Use good judgement here.
+* Do not follow PEP8 2 newlines between classes - _one_ newline (existing convention + we really can't make the files even bigger). _Do follow PEP8_ on the rest on newlines (including avoiding them as hell). If you miss new lines consider helper methods.
+* All files should end in **one** newline ([see also](https://stackoverflow.com/questions/729692/why-should-files-end-with-a-newline)).
 * No trailing spaces.
 * Where possible, write code that is Python 3 compatible. I.e. if there is a way of writing something that will work only in Python 2, and another way that will work in Python 2 & 3, use the latter way. Ask a developer if unsure, as `six.py` might be an option we might consider.
 * Don't copy/paste code. _Extract methods_.
