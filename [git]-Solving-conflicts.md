@@ -24,12 +24,11 @@ I had to rebase on `dev` my branches - I knew it'd hurt:
 	If you prefer to skip this patch, run "git rebase --skip" instead.
 	To check out the original branch and stop rebasing, run "git rebase --abort".
 
-
 	MrD@MRSD /c/dropbox/eclipse_workspaces/python/wrye-bash (utumno-refactoring_mast
 	er|REBASE 1/84)
 	$
 
-Oops - by reading the commit message though (`Patch failed at 0001 Added gitignore, gitattributes.`) I take hope. It is the .gitignores - at once expected and not dangerous:
+Oops - however, the error message indicates it is the .git files - at once expected (cause indeed I had my versions in my branch) and not dangerous:
 
 ![gitk branch](images/conflict4.jpg)
 
@@ -39,7 +38,7 @@ So:
 
 ![gitk branch](images/conflict3.jpg)
 
-As you see I have selected the "Use Local Version" - in the case of rebase ([and only then](http://stackoverflow.com/a/2960751/281545)) _local_ stands for the branch we are rebasing onto - that is, in our case, `dev` - since I want the `dev` changes to persist I choose "Use local version". Accept the :
+As you see I have selected the "Use Local Version" - in the case of rebase ([and only then](http://stackoverflow.com/a/2960751/281545)) _local_ stands for the branch we are rebasing onto, in our case `dev` - since I want the `dev` changes to persist I choose "Use local version". Accept the :
 
 	---------------------------
 	Git Gui (wrye-bash)
@@ -58,7 +57,7 @@ and :
 
 ![gitk branch](images/conflict2.jpg)
 
-As you see there are no differences. Issue:
+As you see there are no differences - as the local version is what we kept. Issue:
 
 	MrD@MRSD /c/dropbox/eclipse_workspaces/python/wrye-bash (utumno-refactoring_mast
 	er|REBASE 1/84)
