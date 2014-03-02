@@ -2,7 +2,7 @@ This page is for summarizing how this repository is to be used by developers and
 
 ### Branches
 
-Developers should make a new branch for any new work they do off the `dev` branch. Don't just start committing into an existing branch. Branching off and merging back to `dev` are discussed in the [wiki](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Contributing:-branching-and-merging-to-dev-using-rebase)
+Developers should make a new branch off the `dev` branch for any work they do. Don't just start committing into an existing branch. Branching off and merging back to `dev` are discussed in the [wiki](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Contributing:-branching-and-merging-to-dev-using-rebase)
 
 The branching model, broadly following the workflow described [here](http://nvie.com/posts/a-successful-git-branching-model/), is:
 
