@@ -47,3 +47,8 @@ Please read at least:
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style">[dev] Coding Style</a></strong>
     </li>
   </ul>
+
+###Main Branches
+
+- `dev`: the main development branch - approved commits end up here
+- `master`: the production branch, contains stable releases
