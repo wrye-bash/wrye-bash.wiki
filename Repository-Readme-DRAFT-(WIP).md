@@ -8,8 +8,7 @@ This is a fork of the Wrye Bash related code from http://sourceforge.net/p/obliv
 Please read at least:
 
 <ul>
-    <li>
-      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Developer-Workflow-&amp;-Using-The-Repository">[github] Developer Workflow &amp; Using The Repository</a></strong>
+    <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&amp;-Using-The-Repository">[github] Branching Model &amp; Using The Repository</a></strong>
     </li>
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Contributing:-branching-and-merging-to-dev-using-rebase">[github] Contributing: branching and merging to dev using rebase</a></strong>
