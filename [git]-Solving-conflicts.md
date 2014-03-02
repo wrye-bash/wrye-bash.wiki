@@ -31,9 +31,11 @@ I had to rebase on `dev` my branches - I knew it'd hurt:
 
 Oops - by reading the commit message though (`Patch failed at 0001 Added gitignore, gitattributes.`) I take hope. It is the .gitignores - at once expected and not dangerous:
 
-	$ git gui &
-
 ![gitk branch](images/conflict4.jpg)
+
+So:
+
+	$ git gui &
 
 ![gitk branch](images/conflict3.jpg)
 
