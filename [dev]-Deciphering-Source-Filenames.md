@@ -1,4 +1,4 @@
-Bash's code is split into a jumble of oddly-named source files. This page should help you figure out what's where (originally buy Lojack [here](http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#entry21320560)).
+Bash's code is split into a jumble of oddly-named source files. This page should help you figure out what's where (originally by Lojack [here](http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#entry21320560)).
 
 #### belt.py
 Implements the Bash-specific parser for Wizards. Also implements the UI elements for Wizards. Could be split into two files possibly, but the two components are inter-dependent, so it might be easier to just leave it.
