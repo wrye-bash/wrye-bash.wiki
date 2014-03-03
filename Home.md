@@ -18,7 +18,7 @@ There are already [couple pages](https://github.com/Utumno/wrye_bash_refactoring
     </li>
   </ul>
 
-Contents: 
+Content: 
 
   <ul>
     <ul>
@@ -27,7 +27,6 @@ Contents:
     <ul>
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Bashed-patches">[dev] Bashed patches</a></strong>
-    </li>
     </li>
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-CBash-vs-PBash">[dev] CBash vs PBash</a></strong>
