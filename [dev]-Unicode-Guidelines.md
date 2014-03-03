@@ -131,3 +131,21 @@ These are general best practices when dealing with Unicode and strings in genera
   can run in Debug mode just fine.
 
 * Related to the above, Windows file associations don't work properly on Python files located in a path that cannot be encoded using MBCS.  The reason being is Windows correctly tries to pass the path to the Python interpreter, but the Python interpreter then tries to encode that path in MBCS, and can't find the file anymore, and nothing happens.  There's nothing we can really do about this one.
+
+NB: of interest on the C++ side of things - use boost as described in [this post by Wrinklyninja](http://forums.bethsoft.com/topic/1459682-relz-wrye-bash-thread-97/page-5#entry22861431) - discovered while trying to squash [bug 266](http://sourceforge.net/p/oblivionworks/bugs/266/). Quoting:
+
+```C++
+// Instead of
+#include <fstream>
+std::ofstream out("file.txt")
+// Do
+#include <boost/iostreams/stream.hpp>
+#include <boost/iostreams/device/file_descriptor.hpp>
+namespace liblo {
+    typedef boost::iostreams::stream< boost::iostreams::file_descriptor_sink > ofstream;
+    typedef boost::iostreams::stream< boost::iostreams::file_descriptor_source > ifstream;
+    typedef boost::iostreams::stream< boost::iostreams::file_descriptor > fstream;
+}
+liblo::ofstream out("file.txt")
+````
+
