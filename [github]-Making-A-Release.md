@@ -27,10 +27,10 @@ git checkout -b rel-<version>
 This entails quite a bit.
 * Update the version number in `bass.py`.
 * Generate a change log for this release.  The best way is to look at all the closed Issues for this milestone, and make a statement about each (as appropriate).  You can double check to ensure you didn't miss anything by checking the commit log for all commits pushed since the last release.
-* Update `Wrye Bash Version Histroy.html` with this change log.
+* Update `Wrye Bash Version History.html` with this change log.
 * Update the same file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme")
 * Update the Skyrim/Oblivion/etc first posts with the new change log and version in the [meta](https://github.com/wrye-bash/meta "meta") repository.
-* Update the Skyrim/Oblivion/etc Nexus Description page templates in [meta]((https://github.com/wrye-bash/meta "meta") with the new change log and version.
+* Update the Skyrim/Oblivion/etc Nexus Description page templates in [meta](https://github.com/wrye-bash/meta "meta") with the new change log and version.
 
 
 ### 4. Merge Your Changes into `master`
