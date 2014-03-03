@@ -1,4 +1,4 @@
-Bash's code is split into a jumble of oddly-named source files. This page should help you figure out what's where.
+Bash's code is split into a jumble of oddly-named source files. This page should help you figure out what's where (originally buy Lojack [here](http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#entry21320560)).
 
 #### belt.py
 Implements the Bash-specific parser for Wizards. Also implements the UI elements for Wizards. Could be split into two files possibly, but the two components are inter-dependent, so it might be easier to just leave it.
@@ -46,7 +46,7 @@ Handles game detection, as well as importing values from the applicable game def
 Some internets communication code/parsing of specific webpages. Specifically, parsing a TESNexus page for files available. Since items here will be used with the multiprocessing module, it needs to not have any dependancies on the rest of Wrye Bash's files.
 
 #### cint.py
-CBash Python interface. Defines Python classes as wrappers around the CBash API. It's very hard to read, because it's been written in syntax to maximize performance everywhere possible, using statments like:
+CBash Python interface. Defines Python classes as wrappers around the CBash API. It's very hard to read, because it's been written in syntax to maximize performance everywhere possible, using statements like:
 
 `self.formID = FormID.EmptyFormID() if master is None else master.formID if isinstance(master, FormID) else FormID.RawFormID(master) if objectID is None else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path)) else None`
 
