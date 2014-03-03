@@ -24,6 +24,14 @@ This is a fork of the Wrye Bash related code from http://sourceforge.net/p/obliv
 
   http://wxpython.org/Phoenix/snapshot-builds/
 
+* pywin32 latest build for your Python
+
+  https://sourceforge.net/projects/pywin32/files/pywin32/
+
+* comtypes latest build for your Python
+
+  https://sourceforge.net/projects/comtypes/files/comtypes/
+
 ###Installation
 
 1. Install one of the supported games. Oblivion, Skyrim. (or Morrowind, Fallout3, Fallout:NewVegas, etc... if working on the integration ports)
