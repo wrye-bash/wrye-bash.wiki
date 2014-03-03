@@ -28,6 +28,10 @@ Contents:
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Bashed-patches">[dev] Bashed patches</a></strong>
     </li>
+    </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-CBash-vs-PBash">[dev] CBash vs PBash</a></strong>
+    </li>
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style">[dev] Coding Style</a></strong>
     </li>
