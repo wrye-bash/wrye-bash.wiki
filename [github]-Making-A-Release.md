@@ -23,7 +23,7 @@ git checkout dev
 git checkout -b rel-<version>
 ```
 
-### 3. Make Changes to Your Release Branch
+### 4. Make Changes to Your Release Branch
 This entails quite a bit.
 * Update the version number in `bass.py`.
 * Generate a change log for this release.  The best way is to look at all the closed Issues for this milestone, and make a statement about each (as appropriate).  You can double check to ensure you didn't miss anything by checking the commit log for all commits pushed since the last release.
@@ -33,7 +33,7 @@ This entails quite a bit.
 * Update the Skyrim/Oblivion/etc Nexus Description page templates in [meta](https://github.com/wrye-bash/meta "meta") with the new change log and version.
 
 
-### 4. Merge Your Changes into `master`
+### 5. Merge Your Changes into `master`
 
 Use:
 ```
@@ -41,12 +41,12 @@ git checkout master
 git merge --no-ff release-<version>
 ```
 
-Note that for the meta/readme repo it may be less commit noise to just squash your commits and merge with FF. If you made any changes in `rel-*` that should be preserved for the next release, also merge them into `dev`.
+If you made any changes in `rel-*` that should be preserved for the next release, also merge them into `dev`. Note that for the meta/readme repo it may be less commit noise to just squash your commits and merge with FF. 
 
-**TODO:** When would there be changes you *wouldn't* want to keep?
+**TODO:** When would there be changes you *wouldn't* want to keep? < we want the bass release number into dev ? then we should probably always merge the rel back to dev>
 
 
-### 5. Delete the `rel-*` branch:
+### 6. Delete the `rel-*` branch:
 
 ```
 git branch -d rel-<version>
@@ -54,13 +54,13 @@ git push origin :rel-<version>
 ```
 
 
-### 6. Create the Downloads
+### 7. Create the Downloads
 If this is your first time, you will need to copy `scripts/zipextimporter.py` file into `<Python2Path>/Lib/site-packages`.  This is a modified version of a py2exe file that is needed to allow Wrye Bash.exe to load Python files both internally, and from the install folder.
 
 Run the `scripts/Build All Packages.bat` script. This will create an installer, an archive for the Standalone build, and an archive for the Python build in the `scripts/dist` folder.
 
 
-### 7. Tag the Release
+### 8. Tag the Release
 Now we need to tag the release in the repository. It's easiest to do this at the same time as uploading the packages, so make sure all the previous steps are complete and you have the archives and installer ready to go.
 * Go to the repository's [Releases](https://github.com/wrye-bash/wrye-bash/releases) page.
 * Click the "Draft a new release button". For the tag version field, use something of the format `v<version>`, like all the other tags. Make sure that the target is the `master` branch. For the release title, use `Wrye Bash v<version>`. 
@@ -69,7 +69,7 @@ Now we need to tag the release in the repository. It's easiest to do this at the
 * Click the "Publish release" button. The page will refresh - copy the URL.
 
 
-### 8. Update the Nexus
+### 9. Update the Nexus
 We now need to upload the packages to the Nexus pages, and update the information there as well.  On the Nexus site for each game:
 * Update the version number.
 * Update the description (using the template you already updated in [meta](https://github.com/wrye-bash/meta "meta")
@@ -82,7 +82,7 @@ We now need to upload the packages to the Nexus pages, and update the informatio
 * Change the previous released files' category from `Main file` to `Old version`
 
 
-### 9. Update the BethSoft Forums
+### 10. Update the BethSoft Forums
 
 For each of Bash's threads:
 * Make a post announcing the release, with a link to the game's applicable Nexus site, as well as the release URL from github.
