@@ -5,9 +5,9 @@ So you want to make a release? Just follow this handy guide.
 It's very important that you build everything with the correct Python version and dependencies installed,
 otherwise the Standalone will not be built with what we recommend running the source version on. In addition to the Python dependencies required to run Wrye Bash:
 * Ensure you're running the 32-bit Python
-* Install [py2exe](https://sourceforge.net/projects/py2exe/files/py2exe/0.6.9/ "py2exe").  Grab the 32-bit one of course, you need it to create the Standalone.
+* Install [py2exe](https://sourceforge.net/projects/py2exe/files/py2exe/0.6.9/ "py2exe").  Grab the 32-bit one of course, you need it to create the Standalone. <UDUN: py2exe-0.6.9.win32-py2.7.exe would be ok ? >
 * Install [NSIS Unicode](http://www.scratchpaper.com/ "NSIS").  You need this to create the Installer.
-* Install [PyGithub](https://github.com/jacquev6/PyGithub "PyGithub").  This one you'll need to generate the second posts (bug lists).
+* Install [PyGithub](https://github.com/jacquev6/PyGithub "PyGithub").  This one you'll need to generate the second posts (the bugs/enhancements lists). <UDUN: Couple more instructions here : I dropped C:_\Python27\Lib\ directory - module downloaded from https://github.com/jacquev6/PyGithub/releases/tag/v1.23.0>
 
 
 ### 2. Check, Double Check, and Check Again
@@ -43,7 +43,7 @@ git merge --no-ff release-<version>
 
 If you made any changes in `rel-*` that should be preserved for the next release, also merge them into `dev`. Note that for the meta/readme repo it may be less commit noise to just squash your commits and merge with FF. 
 
-**TODO:** When would there be changes you *wouldn't* want to keep? < we want the bass release number into dev ? then we should probably always merge the rel back to dev>
+**TODO:** When would there be changes you *wouldn't* want to keep? <UDUN: we want the bass release number into dev ? then we should probably always merge the rel back to dev>
 
 
 ### 6. Delete the `rel-*` branch:
