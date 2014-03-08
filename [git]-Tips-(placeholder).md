@@ -9,3 +9,7 @@ TODO git tips
 - [Show all changed files between two commits](http://stackoverflow.com/a/1552353/281545)
 
   `git diff --name-only SHA1 SHA2`
+
+ [If you want also to see the status](http://stackoverflow.com/a/822859/281545) (modified, deleted, added)
+
+  `git diff --name-status SHA1 SHA2`
