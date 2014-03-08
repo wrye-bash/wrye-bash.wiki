@@ -1,7 +1,11 @@
 TODO git tips
 
-A [handy way](http://stackoverflow.com/a/785534/281545) to delete all `.pyc` files from the git-bash command line:
+- A [handy way](http://stackoverflow.com/a/785534/281545) to delete all `.pyc` files from the git-bash command line:
 
-`find . -name "*.pyc" -exec rm {} \;`
+  `find . -name "*.pyc" -exec rm {} \;`
 
-[Github Secrets] (https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view. 
+- [Github Secrets] (https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
+
+- [Show all changed files between two commits](http://stackoverflow.com/a/1552353/281545)
+
+  `git diff --name-only SHA1 SHA2`
