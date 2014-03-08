@@ -36,7 +36,11 @@ At this point, two copies of the repository were made, to later create the satel
 The following commands were used to purge the repository of all the files we didn't want in it.
 
 ```
-git filter-branch --force --index-filter "git rm -r --cached --ignore-unmatch experimental screenshots scripts/dist/* NexusDescriptionPages 'Bug List thread Starter - *' 'Forum thread starter - *' 'Thread History.txt' unicode_guidlines.txt scripts/generate_second_post scripts/generate_second_post.bat scripts/second_post_template.xsl scripts/test scripts/convert_translator_format.py scripts/installers.py" --prune-empty --tag-name-filter cat -- --all
+git filter-branch --force --index-filter "git rm -r --cached --ignore-unmatch experimental screenshots scripts/dist/* \
+NexusDescriptionPages 'Bug List thread Starter - *' 'Forum thread starter - *' 'Thread History.txt' unicode_guidlines.txt \
+scripts/generate_second_post scripts/generate_second_post.bat scripts/second_post_template.xsl scripts/test \
+scripts/convert_translator_format.py scripts/installers.py\
+" --prune-empty --tag-name-filter cat -- --all
 git rm -rf .git/regs/original
 git reflog expire --expire=now --all
 git gc --aggressive --prune=now
