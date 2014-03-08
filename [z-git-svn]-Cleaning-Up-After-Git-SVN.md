@@ -1,6 +1,6 @@
 This page documents the road from having a complete conversion of the SVN Wrye Bash trunk on Git, through cleaning out everything we don't want in it, and adding the branches we want transferred, through to the desired end result.
 
-It starts with a full `git-svn` clone of the Wrye Bash trunk, which was performed by Utumno. That step is not detailed here, but it was performed with the SVN at revision 3177.
+It starts with a full `git-svn` clone of the Wrye Bash trunk, which was performed by Utumno (that step is not detailed here) who then kept `git svn rebase` the master branch periodically, so when the procedure below was performed the HEAD of the master branch in the git-svn clone corresponded to the SVN revision 3177.
 
 ### Adding Sharlikran's Branches
 
