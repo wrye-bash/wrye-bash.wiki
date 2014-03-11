@@ -25,9 +25,45 @@ git rebase --onto HEAD <branch root commit> <branch name>
 
 This essentially replaced the branch's first commit with one that tied back into master. However, this commit now consisted of all the files being deleted then added again - probably due to line ending differences. To solve this, an interactive rebase was performed starting 2 commits earlier, and the 'problem commit' was removed.
 
+### Correcting Authors
+
+There is a mismatch between the author names and emails from the SVN-imported commits and the native Git commits - this could have been corrected by using the correct names and emails in the `git-svn` `authors-with-emails.txt` file, but post-conversion, it can still be corrected using `filter-branch`.
+
+First, list authors with `git log --all --format='%an' | sort -u`, replacing `%an` with `%cn`, `%aE`, %cE` for committer name, author email and committer email.
+
+To match up names and emails with the ones used for Git, browse for a contributor's commit on GitHub and add `.patch` to the URL - this produces a patch file, which includes the contributor's name and email as used by Git. For contributors with no GitHub account, just use their name and an `@refactor_bash.com` email address.
+
+Then edit the script given [here](https://help.github.com/articles/changing-author-info) to change author and committer names and emails individually, and fill it with the mappings below. Also add ` --tag-name-filter cat -- --all` to the end of the script to ensure that any tags present are also rewritten, and that all branches are rewritten.
+
+#### Names
+
+```
+d4id4los                -> Daidalos
+danielhmpdx16@gmail.com -> Sharlikran
+pacmorrowind            -> Nick Wilde
+rlibiez                 -> Arthmoor
+sharlikran              -> Sharlikran
+```
+
+#### Emails
+
+```
+avorum@c80116c5-1073-4541-b2a9-63b9fd661f84     -> avorum@refactor_bash.com
+d4id4los@refactor_bash.com                      -> daidalos1337@gmail.com
+lojack5@c80116c5-1073-4541-b2a9-63b9fd661f84    -> lojo.jacob@gmail.com
+lojack5@refactor_bash.com                       -> lojo.jacob@gmail.com
+M3rl4ny#                                        -> danielhmpdx16@gmail.com
+pacmorrowind@refactor_bash.com                  -> design@briarmoon.ca
+preacui@c80116c5-1073-4541-b2a9-63b9fd661f84    -> preacui@refactor_bash.com
+rlibiez@refactor_bash.com                       -> arthmoor@gmail.com
+sharlikran@c80116c5-1073-4541-b2a9-63b9fd661f84 -> danielhmpdx16@gmail.com
+sharlikran@refactor_bash.com                    -> danielhmpdx16@gmail.com
+WrinklyNinja@refactor_bash.com                  -> wrinklyninja1@gmail.com
+```
+
 ### Renaming branches
 
-The repository branches were then renamed to fit with this repository's [[naming scheme|Developer-Workflow-&-Using-The-Repository]], using the `git branch -m <old name> <new name>` command.
+The repository branches were then renamed to fit with this repository's [[naming scheme|[github]-Branching-Model-&-Using-The-Repository]], using the `git branch -m <old name> <new name>` command.
 
 At this point, two copies of the repository were made, to later create the satellite repositories from.
 
@@ -53,6 +89,7 @@ While `git-svn` can detect tags, it implements them in Git as remote branches, w
 1. For each tag listed [here](http://sourceforge.net/p/oblivionworks/code/HEAD/tree/Tags/Wrye%20Bash/), find the revision with which it was created. That's not always the same as the most recent previous trunk revision, as sometimes tags were added much later than release happened.
 2. In the Git repository, checkout the `master` branch, and use `git log --grep=@<svn revision>` to find the corresponding revision in Git.
 3. For each SVN tag, create a Git tag using `git tag -a <tag name> -m <tag name> <revision sha>`.
+4. Push the changes to the remote repository using `git push --tags origin`
 
 ### Creating Satellite Repositories
 
