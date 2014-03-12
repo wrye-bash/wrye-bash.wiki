@@ -63,13 +63,16 @@ Here is some frequently used slang of the natives...
  > * **CS** - **C**onstruction **S**et http://cs.elderscrolls.com/index.php?title=Main_Page
  > * **CSE** - **C**onstruction **S**et **E**xtender
  > * **CK** - **C**reation **K**it http://www.creationkit.com/
+ > * **BOSS** - **B**etter **O**blivion **S**orting **S**oftware http://www.nexusmods.com/skyrim/mods/6/?
+ > * **LOOT** - **L**oad **O**rder **O**ptimisation **T**ool
+ > * **BAT** - **B**AIN **A**rchive **T**ools http://www.nexusmods.com/skyrim/mods/4328/?
 
 ## Other/Misc/Unsorted
  > * **NOOB**  -  Umm, your new to this, right? It's Boon spelled backwards. The secret character from the MK Netherrealm.
  > * **CTD** - **C**rash **T**o **D**esktop. Yep, you just got ejected out of the game or worse.
  > * **BSOD** - **B**lue **S**creen **o**f **D**eath. Very Bad.
  > * **REF** - **Ref**erence
- > * **SF** - **S**ource<b>F</b>orge
+ > * **SF** - **S**ource<b>F</b>orge https://sourceforge.net/
  > * **SVN** - (Apache Subversion) A software versioning and revision control system distributed as free software under the Apache License.
  > * **TBD** - **T**o **B**e **D**etermined...
  > * **TBA** - **T**o **B**e **A**nnounced...
