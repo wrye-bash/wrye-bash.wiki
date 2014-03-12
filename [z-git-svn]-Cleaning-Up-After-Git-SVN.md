@@ -52,7 +52,6 @@ avorum@c80116c5-1073-4541-b2a9-63b9fd661f84     -> avorum@refactor_bash.com
 d4id4los@refactor_bash.com                      -> daidalos1337@gmail.com
 lojack5@c80116c5-1073-4541-b2a9-63b9fd661f84    -> lojo.jacob@gmail.com
 lojack5@refactor_bash.com                       -> lojo.jacob@gmail.com
-M3rl4ny#                                        -> danielhmpdx16@gmail.com
 pacmorrowind@refactor_bash.com                  -> design@briarmoon.ca
 preacui@c80116c5-1073-4541-b2a9-63b9fd661f84    -> preacui@refactor_bash.com
 rlibiez@refactor_bash.com                       -> arthmoor@gmail.com
