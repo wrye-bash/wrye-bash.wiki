@@ -46,9 +46,10 @@ After those you have
 		          D'	# notice the ' - it is not the D commit anymore, but has the same changes)
 
 
-your branch is "rebased" on the HEAD of `dev` - hence this command's name. This is the point when conflicts can arise - good luck.
+your branch is "rebased"<sup>2</sup> on the HEAD of `dev` - hence this command's name.
 
 Then merge devname to dev and push ` A B C E D'` if `D'` is a single (couple small) commits or merge `--no-ff` if `D'` is a series of commits you want to preserve history of - in this case you'll end up with ` A B C E D' D''`, `D''` being the no-ff merge.
 
 
 <sup>1</sup>: mostly due to working on the same code area one of the recent `dev` commits touched, we should avoid this.
+<sup>2</sup>: this is the point when conflicts can arise - good luck.
