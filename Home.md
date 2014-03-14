@@ -59,7 +59,7 @@ Content:
     </li>
     <li>
        <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Solving-conflicts">[git] Solving conflicts</a></strong>
-    </li>
+    </li> <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Tips">[git] Tips</a></strong> </li>
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Using-rebase-to-squash-oops-commits-before-pushing">[git] Using rebase to squash oops commits before pushing</a></strong>
     </li>
