@@ -23,3 +23,27 @@ TODO git tips
   You may need to repeat - this usually works
 
 - #####Recovering from a (mild) upstream rebase
+
+  I had to recover from an upstream rebase (the #78) and I hadn't done this before - did not want to reclone. Went rather smoothly - git pull by default force updates the local refs to the remote branches . 
+
+		Welcome to Git (version 1.8.5.2-preview20131230)
+
+		$ git pull
+		# ...
+		 + ca25062...b62b479 dev        -> origin/dev  (forced update)
+		# ...
+
+  I had to manually reset my local tracking branches to the remote ones - I did it conveniently in gitk Using the previous tip to reset line endings noise). In the process I realized that I had a lot of stale remote branches - to clear them:
+
+		$ git remote prune origin   --dry-run
+		* [would prune] origin/Metallicow-wx3-0-Classic-Phoenix
+		* [would prune] origin/develop
+		refs/remotes/origin/HEAD will become dangling!
+		* [would prune] origin/lojack-remove-updater
+		# ...
+		$ git remote prune origin
+		$ git remote set-head origin -a
+		origin/HEAD set to dev
+
+  Don't be scared by _refs/remotes/origin/HEAD will become dangling_. This is the default remote branch that used to be develop (you are about to prune). You want this to point to current default - that's what the last command is about.
+
