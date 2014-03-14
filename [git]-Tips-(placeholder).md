@@ -21,3 +21,5 @@ TODO git tips
   git reset --hard
   ```
   You may need to repeat - this usually works
+
+- #####Recovering from a (mild) upstream rebase
