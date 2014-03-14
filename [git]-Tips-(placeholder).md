@@ -14,7 +14,7 @@ TODO git tips
 
   `git diff --name-status SHA1 SHA2`
 
-- Sometimes (sometimes) line ending differences occur in the working tree that one can't stash, reset etc. Then (warning: ONLY if you know what you 're doing)
+- Sometimes (sometimes) line ending differences occur in the working tree that one can't stash, reset etc. Then (__ONLY__ if you know what you 're doing)
 
   ```
   git rm --cached -r .
@@ -33,7 +33,7 @@ TODO git tips
 		 + ca25062...b62b479 dev        -> origin/dev  (forced update)
 		# ...
 
-  I had to manually reset my local tracking branches to the remote ones - I did it conveniently in gitk Using the previous tip to reset line endings noise). In the process I realized that I had a lot of stale remote branches - to clear them:
+  I had to manually reset my local tracking branches to the remote ones - I did it conveniently in gitk Using the previous tip to reset line endings noise). In the process I realized that I had a lot of stale remote branches - [to clear them](http://stackoverflow.com/a/3184742/281545):
 
 		$ git remote prune origin   --dry-run
 		* [would prune] origin/Metallicow-wx3-0-Classic-Phoenix
@@ -45,5 +45,5 @@ TODO git tips
 		$ git remote set-head origin -a
 		origin/HEAD set to dev
 
-  Don't be scared by _refs/remotes/origin/HEAD will become dangling_. This is the default remote branch that used to be develop (you are about to prune). You want this to point to current default - that's what the last command is about.
+  Don't be scared by _refs/remotes/origin/HEAD will become dangling_. This is [the default branch on the remote](http://stackoverflow.com/questions/8839958/how-does-origin-head-get-set) - that used to be _develop_ (you are about to prune). You want this to point to current default (`dev`) - that's what the last command is about.
 
