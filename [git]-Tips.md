@@ -15,7 +15,7 @@
 - Sometimes (sometimes) line ending differences occur in the working tree that one can't stash, reset etc. Then (__ONLY__ if you know what you 're doing)
 
   ```
-  git rm --cached -r .
+  git rm --cached -r . > /dev/null # redirect cause output is huge
   git reset --hard
   ```
   You may need to repeat - this usually works
