@@ -24,17 +24,11 @@ These are the requirements for Wrye Bash `master`, `dev`, and most branches.
 
 Some branches may have experimental work going on, in an effort to have Wrye Bash work on newer and better versions of the libraries we use:
 
-* Python 3.3+
+* [Python 3.3+](http://http://www.python.org/)
 
-  http://http://www.python.org/
+* wxPython Classic 3.0(Preview Build fixes compiled issues on MSWindows until main wxPython page gets updated): http://wxpython.kosoftworks.com/preview/20140104/
 
-* wxPython Classic 3.0(Preview Build fixes compiled issues on MSWindows until main wxPython page gets updated)
-  
-  http://wxpython.kosoftworks.com/preview/20140104/
-
-* wxPython Project Phoenix(works with Python3) if developing for the phoenix refactoring.
-
-  http://wxpython.org/Phoenix/snapshot-builds/
+* wxPython Project Phoenix(works with Python3) if developing for the phoenix refactoring: http://wxpython.org/Phoenix/snapshot-builds/
 
 ###Installation
 
