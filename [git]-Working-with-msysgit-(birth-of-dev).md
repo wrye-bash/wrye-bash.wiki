@@ -52,7 +52,7 @@ And now _while I have checked out `master`_ I choose the commit I want to reset 
 
 ![rebase result](images/8 reset.jpg)
 
-This stuff can also be done via the console but better safe than sorry - as the next screen can really spoil the party <, stop the show and hear the fat lady sing>:
+This stuff can also be done via the console but better safe than sorry - as the next screen can really spoil the party< , stop the show and make the fat lady sing>:
 
 ![rebase result](images/9 reset HARD.jpg)
 
