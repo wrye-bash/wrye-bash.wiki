@@ -5,8 +5,10 @@ Wrye Bash
 
 TODO FLOAT THE IMAGE + RESIZE IT
 
-<img style="float:right;height:auto; width:auto; max-width:150px; max-height:150px;" src="https://raw.github.com/wrye-bash/wrye-bash/dev/Mopy/bash/images/readme/installers-1.png"
+<div style="float: right">
+<img style="display: block; max-width:150px; max-height:150px;" src="https://raw.github.com/wrye-bash/wrye-bash/dev/Mopy/bash/images/readme/installers-1.png"
 alt="wryebashscreenie" />
+</div>
 
 ###About
 
