@@ -58,5 +58,5 @@ Please read at least:
 
 ###Main Branches
 
-- [`dev`](https://github.com/wrye-bash/wrye-bash/tree/dev): the main development branch - approved commits end up here
-- [`master`](https://github.com/wrye-bash/wrye-bash/tree/master): the production branch, contains stable releases
+- [`dev`](https://github.com/wrye-bash/wrye-bash/tree/dev): the main development branch - approved commits end up here. _Do not directly push to this branch_ - push to your branches and contact someone from the owners team in the relevant issue.
+- [`master`](https://github.com/wrye-bash/wrye-bash/tree/master): the production branch, contains stable releases. Use it as reference
