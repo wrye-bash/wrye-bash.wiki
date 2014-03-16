@@ -24,7 +24,7 @@ Check the result of the rebase on gitk:
 
 ![rebase result](images/4 result of rebase.jpg)
 
-Then merge the branch you're interested in `-no-ff` (except if a single commit or maybe 2):
+Then merge the branch you're interested in `-no-ff` (except if a couple commits):
 
 	MrD@MRSD /c/dropbox/eclipse_workspaces/python/wrye-bash (lojack-remove-updater)
 	$ git checkout dev
