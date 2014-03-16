@@ -50,8 +50,7 @@ Content:
     </li>
     <li>
       <strong>git:</strong>
-    <ul> <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Working-with-msysgit-(birth-of-dev)">[git] Working with msysgit (birth of dev)</a></strong> </li>
-    <li>
+    <ul>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Commit-guidelines-(draft)">[git] Commit guidelines (draft)</a></strong>
     </li>
     <li>
@@ -60,6 +59,8 @@ Content:
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Using-rebase-to-squash-oops-commits-before-pushing">[git] Using rebase to squash oops commits before pushing</a></strong>
     </li>
+ <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Working-with-msysgit-(birth-of-dev)">[git] Working with msysgit (birth of dev)</a></strong> </li>
+    <li>
     </ul>
     </li>
     <li>
