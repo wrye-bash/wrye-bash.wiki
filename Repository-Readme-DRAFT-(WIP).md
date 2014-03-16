@@ -1,4 +1,4 @@
-This is a wip Readme.md describing the repo - when done commit to the repo root (by .git/)
+This is a wip Readme.md describing the repo - when done commit to the repo root (by .git/) and delete this page !
 
 Wrye Bash
 =========
