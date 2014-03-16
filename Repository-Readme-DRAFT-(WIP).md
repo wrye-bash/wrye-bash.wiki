@@ -3,7 +3,9 @@ This is a wip Readme.md describing the repo - when done commit to the repo root 
 Wrye Bash
 =========
 
-Linky to pic BROKEN: ![wryebashscreenie]----(https://github.com/wrye-bash/wrye-bash.github.io/tree/master/docs/images/readme/wryeBash_Screenshot.png)
+TODO: Smaller, float right:
+
+![wryebashscreenie](https://raw.github.com/wrye-bash/wrye-bash/dev/Mopy/bash/images/readme/installers-1.png)
 
 ###About
 
