@@ -53,4 +53,4 @@ Then merge devname to dev (if passed review) and push ` A B C E D'` if `D'` is a
 
 <sup>1</sup>: mostly due to working on the same code area one of the recent `dev` commits touched, we should avoid this.
 
-<sup>2</sup>: this is the point when conflicts can arise - good luck.
+<sup>2</sup>: this is the point when conflicts may arise - good luck.
