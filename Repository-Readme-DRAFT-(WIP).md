@@ -3,9 +3,9 @@ This is a wip Readme.md describing the repo - when done commit to the repo root 
 Wrye Bash
 =========
 
-TODO: Smaller, float right:
+TODO FLOAT THE IMAGE + RESIZE IT
 
-![wryebashscreenie](https://raw.github.com/wrye-bash/wrye-bash/dev/Mopy/bash/images/readme/installers-1.png)
+<img style="float:right;height:auto; width:auto; max-width:150px; max-height:150px;" src="https://raw.github.com/wrye-bash/wrye-bash/dev/Mopy/bash/images/readme/installers-1.png" />
 
 ###About
 
