@@ -12,9 +12,29 @@ TODO: Smaller, float right:
 This is a fork of the Wrye Bash related code from http://sourceforge.net/p/oblivionworks/code/HEAD/tree/. The `dev` branch forks at the SVN 3177 trunk revision.
 
 ###Requirements
-* Python 2.7 or Python 3.3+(if working on PY3 Port)
+These are the requirements for Wrye Bash `master`, `dev`, and most branches.
+
+* Python 2.7 (latest 2.7 is recommended)
 
   http://www.python.org/
+
+* wxPython 2.8.12.1 Unicode (do **not** get a newer version)
+
+  [wxPython](http://sourceforge.net/projects/wxpython/files/wxPython/2.8.12.1/wxPython2.8-win32-unicode-2.8.12.1-py27.exe "wxPython 2.8.12.1")
+
+* pywin32 build 218 or newer for your Python
+
+  https://sourceforge.net/projects/pywin32/files/pywin32/
+
+* comtypes 0.6.2 or later for your Python
+
+  https://sourceforge.net/projects/comtypes/files/comtypes/
+
+Some branches may have experimental work going on, in an effort to have Wrye Bash work on newer and better versions of the libraries we use:
+
+* Python 3.3+
+
+  http://http://www.python.org/
 
 * wxPython Classic 3.0(Preview Build fixes compiled issues on MSWindows until main wxPython page gets updated)
   
@@ -23,14 +43,6 @@ This is a fork of the Wrye Bash related code from http://sourceforge.net/p/obliv
 * wxPython Project Phoenix(works with Python3) if developing for the phoenix refactoring.
 
   http://wxpython.org/Phoenix/snapshot-builds/
-
-* pywin32 latest build for your Python
-
-  https://sourceforge.net/projects/pywin32/files/pywin32/
-
-* comtypes latest build for your Python
-
-  https://sourceforge.net/projects/comtypes/files/comtypes/
 
 ###Installation
 
