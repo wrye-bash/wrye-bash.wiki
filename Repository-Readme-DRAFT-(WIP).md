@@ -6,7 +6,7 @@ Wrye Bash
 TODO FLOAT THE IMAGE + RESIZE IT
 
 <div style="float: right">
-<img style="display: block; max-width:150px; max-height:150px;" src="https://raw.github.com/wrye-bash/wrye-bash/dev/Mopy/bash/images/readme/installers-1.png"
+<img style="display: block; max-width:150px; max-height:150px;" src="https://raw.github.com/wrye-bash/wrye-bash/dev/Mopy/bash/images/readme/installers-1.png-DISABLED"
 alt="wryebashscreenie" />
 </div>
 
@@ -14,8 +14,11 @@ alt="wryebashscreenie" />
 
 This is a fork of the Wrye Bash related code from http://sourceforge.net/p/oblivionworks/code/HEAD/tree/. The `dev` branch forks at the SVN 3177 trunk revision.
 
-###Requirements
-These are the requirements for Wrye Bash `master`, `dev`, and most branches.
+###Installation
+
+Refer to the readmes[TODO:LINK] for detailed instructions. The software required for running Wrye Bash is:
+
+- A game to manage (currently Oblivion or Skyrim)
 
 * Python 2.7 (latest 2.7 is recommended): http://www.python.org/
 
@@ -33,7 +36,6 @@ Some branches may have experimental work going on, in an effort to have Wrye Bas
 
 * wxPython Project Phoenix(works with Python3) if developing for the phoenix refactoring: http://wxpython.org/Phoenix/snapshot-builds/
 
-###Installation
 
 1. Install one of the supported games. Oblivion, Skyrim. (or Morrowind, Fallout3, Fallout:NewVegas, etc... if working on the integration ports)
 2. Install Python and wxPython
