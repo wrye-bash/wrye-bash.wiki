@@ -61,7 +61,7 @@ Please read at least:
     <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&amp;-Using-The-Repository">[github] Branching Model &amp; Using The Repository</a></strong>
     </li>
     <li>
-      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Contributing:-branching-and-merging-to-dev-using-rebase">[github] Contributing: branching and merging to dev using rebase</a></strong>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-and-merging-to-dev-using-rebase">[github] Branching and merging to dev using rebase</a></strong>
     </li>
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style">[dev] Coding Style</a></strong>
