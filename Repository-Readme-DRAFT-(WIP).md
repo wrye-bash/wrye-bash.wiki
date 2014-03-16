@@ -14,21 +14,13 @@ This is a fork of the Wrye Bash related code from http://sourceforge.net/p/obliv
 ###Requirements
 These are the requirements for Wrye Bash `master`, `dev`, and most branches.
 
-* Python 2.7 (latest 2.7 is recommended)
+* Python 2.7 (latest 2.7 is recommended): http://www.python.org/
 
-  http://www.python.org/
+* wxPython 2.8.12.1 Unicode (do **not** get a newer version): [wxPython](http://sourceforge.net/projects/wxpython/files/wxPython/2.8.12.1/wxPython2.8-win32-unicode-2.8.12.1-py27.exe "wxPython 2.8.12.1")
 
-* wxPython 2.8.12.1 Unicode (do **not** get a newer version)
+* pywin32 build 218 or newer for your Python: https://sourceforge.net/projects/pywin32/files/pywin32/
 
-  [wxPython](http://sourceforge.net/projects/wxpython/files/wxPython/2.8.12.1/wxPython2.8-win32-unicode-2.8.12.1-py27.exe "wxPython 2.8.12.1")
-
-* pywin32 build 218 or newer for your Python
-
-  https://sourceforge.net/projects/pywin32/files/pywin32/
-
-* comtypes 0.6.2 or later for your Python
-
-  https://sourceforge.net/projects/comtypes/files/comtypes/
+* comtypes 0.6.2 or later for your Python: https://sourceforge.net/projects/comtypes/files/comtypes/
 
 Some branches may have experimental work going on, in an effort to have Wrye Bash work on newer and better versions of the libraries we use:
 
