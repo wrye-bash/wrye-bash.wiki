@@ -50,10 +50,7 @@ Content:
     </li>
     <li>
       <strong>git:</strong>
-    <ul>
-    <li>
-      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Birth-of-dev-(working-with-msysgit)">[git] Birth of dev (working with msysgit)</a></strong>
-    </li>
+    <ul> <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Working-with-msysgit-(birth-of-dev)">[git] Working with msysgit (birth of dev)</a></strong> </li>
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Commit-guidelines-(draft)">[git] Commit guidelines (draft)</a></strong>
     </li>
