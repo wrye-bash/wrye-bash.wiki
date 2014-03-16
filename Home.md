@@ -67,7 +67,7 @@ Content:
       <strong>github:</strong>
     <ul>
     <li>
-      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Contributing:-branching-and-merging-to-dev-using-rebase">[github] Contributing: branching and merging to dev using rebase</a></strong>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-and-merging-to-dev-using-rebase">[github] Branching and merging to dev using rebase</a></strong>
     </li>
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Creating-and-Managing-Issues">[github] Creating and Managing Issues</a></strong>
