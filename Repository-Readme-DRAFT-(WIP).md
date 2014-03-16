@@ -28,22 +28,13 @@ Refer to the readmes[TODO:LINK] for detailed instructions. The software required
 
 * comtypes 0.6.2 or later for your Python: https://sourceforge.net/projects/comtypes/files/comtypes/
 
-Some branches may have experimental work going on, in an effort to have Wrye Bash work on newer and better versions of the libraries we use:
-
-* [Python 3.3+](http://http://www.python.org/)
-
-* wxPython Classic 3.0(Preview Build fixes compiled issues on MSWindows until main wxPython page gets updated): http://wxpython.kosoftworks.com/preview/20140104/
-
-* wxPython Project Phoenix(works with Python3) if developing for the phoenix refactoring: http://wxpython.org/Phoenix/snapshot-builds/
-
+Some branches have experimental work going on geared towards [Python 3.3+](http://www.python.org/). Their requirements may include [wxPython Classic 3.0](http://wxpython.kosoftworks.com/preview/20140104/ "Preview Build fixes compiled issues on MSWindows until main wxPython page gets updated") and [wxPython Project Phoenix(Python3+)](http://wxpython.org/Phoenix/snapshot-builds/ "if developing for the phoenix refactoring")
 
 1. Install one of the supported games. Oblivion, Skyrim. (or Morrowind, Fallout3, Fallout:NewVegas, etc... if working on the integration ports)
 2. Install Python and wxPython
 3. Drop mopy wherever it should go depending on your setup.
 4. Download the docs from https://github.com/wrye-bash/wrye-bash.github.io and drop them into mopy dir
-5. TODO: Umm add links to the M$ redist stuff links here. Maybe fix order of operations...
-
-dev-bash to your little hearts content.
+5. TODO: add links to the M$ redist stuff links here. Maybe fix order of operations...
 
 ###Contributing
 Please read at least:
@@ -59,7 +50,7 @@ Please read at least:
     </li>
   </ul>
 
-###Main Branches
+####Main Branches
 
 - [`dev`](https://github.com/wrye-bash/wrye-bash/tree/dev): the main development branch - approved commits end up here. _Do not directly push to this branch_ - push to your branches and contact someone from the owners team in the relevant issue.
 - [`master`](https://github.com/wrye-bash/wrye-bash/tree/master): the production branch, contains stable releases. Use it as reference
