@@ -45,3 +45,11 @@
 
   Don't be scared by _refs/remotes/origin/HEAD will become dangling_. This is [the default branch on the remote](http://stackoverflow.com/questions/8839958/how-does-origin-head-get-set) - that used to be _develop_ (you are about to prune). You want this to point to current default (`dev`) - that's what the last command is about.
 
+- #####Alias for running gitk & git gui at once
+
+  If you find yourself using gitk and git gui commands a lot (you should!) [here is an alias](http://stackoverflow.com/questions/17549670/git-alias-for-starting-gitk-and-git-gui-in-the-background) you could use (in your `~/.gitconfig` file):
+
+	```
+	[alias]
+		gg = !sh -c ": ; (gitk --all &) ; (git gui &)"
+	```
