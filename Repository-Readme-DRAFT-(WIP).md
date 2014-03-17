@@ -19,13 +19,9 @@ This is a fork of the Wrye Bash related code from http://sourceforge.net/p/obliv
 Refer to the readmes[TODO:LINK] for detailed instructions. The software required for running Wrye Bash is:
 
 - A game to manage (currently Oblivion or Skyrim)
-
 * Python 2.7 (latest 2.7 is recommended): http://www.python.org/
-
 * wxPython 2.8.12.1 Unicode (do **not** get a newer version): [wxPython](http://sourceforge.net/projects/wxpython/files/wxPython/2.8.12.1/wxPython2.8-win32-unicode-2.8.12.1-py27.exe "wxPython 2.8.12.1")
-
 * pywin32 build 218 or newer for your Python: https://sourceforge.net/projects/pywin32/files/pywin32/
-
 * comtypes 0.6.2 or later for your Python: https://sourceforge.net/projects/comtypes/files/comtypes/
 
 Some branches have experimental work going on geared towards [Python 3.3+](http://www.python.org/). Their requirements may include [wxPython Classic 3.0](http://wxpython.kosoftworks.com/preview/20140104/ "Preview Build fixes compiled issues on MSWindows until main wxPython page gets updated") and [wxPython Project Phoenix(Python3+)](http://wxpython.org/Phoenix/snapshot-builds/ "if developing for the phoenix refactoring")
