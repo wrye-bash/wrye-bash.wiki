@@ -10,7 +10,8 @@ Labeling and Milestone usage is important to insure that:
 
 1. It is clear exactly where each issue is in terms of the review process, work on it, etc.
 2. The script for generating the second post on the Bethesda Forums will parse the issues based on the labels and milestones applied to each issue.
-[Discussion](https://github.com/wrye-bash/wrye-bash/issues/25)
+
+[Discussion.](https://github.com/wrye-bash/wrye-bash/issues/25)
 
 #### Development related labels
 These are internal use labels, dealing with the organization of the repository, code, and other issues that don't directly affect users of Wrye Bash.
