@@ -2,37 +2,49 @@ This is a wip Readme.md describing the repo - when done commit to the repo root 
 
 Wrye Bash
 =========
+<!--
+TODO FLOAT THE IMAGE on the left of About + RESIZE IT - much smaller
 
-TODO FLOAT THE IMAGE + RESIZE IT
+my failed attempt (utumno):
 
 <div style="display: block;float: right">
 <img style="display: block; max-width:150px; max-height:150px;" src="https://raw.github.com/wrye-bash/wrye-bash/dev/Mopy/bash/images/readme/mods-1.png"
 alt="wryebashscreenie" />
 </div>
-
+-->
 ###About
 
-This is a fork of the Wrye Bash related code from http://sourceforge.net/p/oblivionworks/code/HEAD/tree/. The `dev` branch forks at the SVN 3177 trunk revision.
+Wrye Bash is a mod management utility for Oblivion and Skyrim with a rich set of features. This is a fork of the Wrye Bash related code from [the SVN repository](http://sourceforge.net/p/oblivionworks/code/HEAD/tree/). We are in the process of finalizing the move and then we aim to refactor the code to eventually support more games, offering the same feature set for all of them. Please read the _Contributing_ section below if interested in contributing.
+
+Docs are included in the download but we are setting them up also online [here][2].
+<!--
+TODO: set docs up and link here https://github.com/wrye-bash/wrye-bash/issues/56
+-->
 
 ###Installation
 
-Refer to the readmes[TODO:LINK] for detailed instructions. The software required for running Wrye Bash is:
+To run Wrye Bash from the latest `dev` code (download from [here](https://github.com/wrye-bash/wrye-bash/archive/dev.zip)) you need:
 
-- A game to manage (currently Oblivion or Skyrim)
+* A game to manage (currently Oblivion or Skyrim)
 * Python 2.7 (latest 2.7 is recommended): http://www.python.org/
 * wxPython 2.8.12.1 Unicode (do **not** get a newer version): [wxPython](http://sourceforge.net/projects/wxpython/files/wxPython/2.8.12.1/wxPython2.8-win32-unicode-2.8.12.1-py27.exe "wxPython 2.8.12.1")
 * pywin32 build 218 or newer for your Python: https://sourceforge.net/projects/pywin32/files/pywin32/
 * comtypes 0.6.2 or later for your Python: https://sourceforge.net/projects/comtypes/files/comtypes/
 
-Some branches have experimental work going on geared towards [Python 3.3+](http://www.python.org/). Their requirements may include [wxPython Classic 3.0](http://wxpython.kosoftworks.com/preview/20140104/ "Preview Build fixes compiled issues on MSWindows until main wxPython page gets updated") and [wxPython Project Phoenix(Python3+)](http://wxpython.org/Phoenix/snapshot-builds/ "if developing for the phoenix refactoring")
+Refer to the readmes for [detailed instructions][1]. In short:
 
-1. Install one of the supported games. Oblivion, Skyrim. (or Morrowind, Fallout3, Fallout:NewVegas, etc... if working on the integration ports)
-2. Install Python and wxPython
-3. Drop mopy wherever it should go depending on your setup.
+1. Install one of the supported games. Oblivion, Skyrim.
+2. Install Python and plugins above.
+3. Extract the downloaded Wrye Bash archive into your game folder.
+4. Run Wrye Bash by double-clicking "Wrye Bash Launcher.pyw" in the new Mopy folder.
+
+<!--
 4. Download the docs from https://github.com/wrye-bash/wrye-bash.github.io and drop them into mopy dir
 5. TODO: add links to the M$ redist stuff links here. Maybe fix order of operations...
+-->
 
 ###Contributing
+
 Please read at least:
 
 <ul>
@@ -46,7 +58,15 @@ Please read at least:
     </li>
   </ul>
 
+The `dev` branch forks at the [SVN 3177 trunk revision](http://sourceforge.net/p/oblivionworks/code/3177/tree/). 
+
+Some branches have experimental work going on geared towards [Python 3.3+](http://www.python.org/). So in addition to the software cited above you may need [wxPython Classic 3.0](http://wxpython.kosoftworks.com/preview/20140104/ "Preview Build fixes compiled issues on MSWindows until main wxPython page gets updated") and [wxPython Project Phoenix(Python3+)](http://wxpython.org/Phoenix/snapshot-builds/ "if developing for the phoenix refactoring")
+
 ####Main Branches
 
 - [`dev`](https://github.com/wrye-bash/wrye-bash/tree/dev): the main development branch - approved commits end up here. _Do not directly push to this branch_ - push to your branches and contact someone from the owners team in the relevant issue.
 - [`master`](https://github.com/wrye-bash/wrye-bash/tree/master): the production branch, contains stable releases. Use it as reference
+
+
+[1]: http://wrye-bash.github.io/docs/Wrye%20Bash%20General%20Readme.html#install
+[2]: https://github.com/wrye-bash/wrye-bash.github.io
