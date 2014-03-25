@@ -27,9 +27,9 @@ ___Wrong :___
 
 - Pull `development` _that is fetch and merge_ (`git pull`):
 
-		dev A -  B - C - D' - E'	 # E' is the merge commit of your local dev branch and upstream one !
+		dev* A -  B - C - D' - E'	 # E' is the merge commit of your local dev branch and upstream one !
 				      \ /
-		lojack*        D
+		devname        D
 		
 So that's a mess.
 
