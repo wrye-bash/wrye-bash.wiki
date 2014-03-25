@@ -1,6 +1,6 @@
 The standard procedure for contributing to the repo is branching off `dev`
 
-		git checkout dev # local branch you set up tracking remotes/origin/dev
+		git checkout dev # local branch set up to track remotes/origin/dev
 		git checkout -b devname-branchname
 
 In what follows `devname` stands for your devname-* branches but also for fix-* or feature-* branches you're working on _alone_. __Never rebase branches you've pushed and other people have used.__
