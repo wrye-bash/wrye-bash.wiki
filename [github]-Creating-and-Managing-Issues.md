@@ -4,23 +4,25 @@ From a non-developer standpoint, Bug Reports or Feature Requests should be opene
 
 As developers, you can create Issues for other people (for example, via the forums), but in addition you should attend to new Issues submitted if they haven't been addressed in a timely manner.
 
+### Labels and Milestones
+
 Labeling and Milestone usage is important to insure that:
 1. It is clear exactly where each issue is in terms of the review process, work on it, etc.
 2. The script for generating the second post on the Bethesda Forums will parse the issues based on the labels and milestones applied to each issue.
 
-### Development related labels
+#### Development related labels
 These are internal use labels, dealing with the organization of the repository, code, and other issues that don't directly affect users of Wrye Bash.
 * `git` - Discussion related directly to the use of git, GitHub, repository layout, etc.
 * `goal` - Long term goals for Wrye Bash, whether that be code related or otherwise.  These could be things like "refactor the patcher code", or "merge full Fallout 3 support".  Goals should be directly tied to a Milestone, and the Issue tagged `goal` will be mainly for discussion of that Milestone.  Actual work that needs to be done towards the Goal/Milestone should be done in separate Issues that are assigned toward that Milestone.
 * `TODO` - Specific items that need to be accomplished in working towards a `goal`.  This could be something like "Standardize Base classes names" which would be work towards the goal of refactoring patchers. TODOs are not to be overused - they are actually subgoals and should stay rare. TODOs are `discussions` - personal todos better stay in the commit messages of the dedicated branch
 * `discussion` - Use then when asking a question, looking for feedback, etc.  Not needed for `goal` Issues.
 
-### Bugs and Feature Requests
+#### Bugs and Feature Requests
 After reviewing a new bug report or feature request, apply the applicable labels to it, so the script for generating the second post can pick it up correctly.
 * `bug` - The Issue is a bug report
 * `enhancement` - The Issue is an Enhancement/Feature Request
 * `oblivion`, `skyrim`, `fallout`, `fnv` - If the Bug/Feature is only for a specific game, tag it with the games as applicable.  This will make the second post script only include it if it's applicable to the game that the second post is for.  If the Issue is applicable to all games, put no game label on it.
-* `in progress` - Use this once work on an Issue begins. < Maybe  assigning is enough ?>
+* `in progress` - Use this once work on an Issue begins, ad hoc.
 * `ready` - Once work is complete on an issue, but has not yet been merged into the `dev` branch.  Supersedes `in progress`.  After the work has been merged into `dev`, this label should be removed.
 * `wont fix` - Use this when closing a bug report of a real bug, but something that we won't fix (usually due to technical reasons).
 * `works for me` - Use this when closing a bug report that cannot be reproduced - or a bug that turned invalid. <We might have a label `invalid` (not a bug)  but I think it is not needed>
@@ -34,8 +36,8 @@ Essentially, the only labels that should be left on closed issues are:
 * `oblivion`, `skyrim`, `fallout`, `fnv` as applicable.
 * `wont fix`, `works for me`, `rejected` for bugs or enhancements that will not be fixed or implemented (and unmerged pull requests).
 
-### Assigning Assignees
-Once work begins on an issue, if no assignee is set, the people working on it should set themselves as the Assignee(s).  You may set yourself as Assignee prior to starting work if you wish.
-
-### Milestone usage
+#### Milestone usage
 Milestones will be used to track groups of Issues and work towards releases.  For example, working towards a  305 release we should have a 305 Milestone.  Any `bug`s and `enhancement`s that are slated for that release should be filed under that Milestone.  If we end up releasing before all Milestone Issues are closed, be sure to reassign those issues to another Milestone.
+
+### Assignee & Reviewing
+Once work begins on an issue, if no assignee is set, the people working on it should set themselves as the Assignee. You may set yourself as Assignee prior to starting work if you wish. Once work is finished you can mark the issue as `ready` so other people can review it. Current repository owners should periodically review the `ready` issues. Some issues like bug fixes can be merged immediately to `dev` without needing review, others (that affect the code, or the repo, in more substantial ways) should be tagged `ready`, be reviewed by the owners and merged by one of them - use common sense.
