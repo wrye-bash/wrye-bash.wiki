@@ -11,7 +11,7 @@ ___Wrong :___
 
 - Upstream
 
-		dev A - B - C - E	# E is a new commit added since we branched off
+		dev A - B - C - E	# E is a new commit added since you branched off
 
 - Locally (`git checkout dev`):
 
