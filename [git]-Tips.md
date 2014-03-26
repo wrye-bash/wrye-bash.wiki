@@ -22,7 +22,7 @@
 
 - #####Recovering from a (mild) upstream rebase
 
-  I had to recover from an upstream rebase (the #78) and I hadn't done this before - did not want to reclone. Went rather smoothly - git pull by default force updates the local refs to the remote branches . 
+  I had to recover from an upstream rebase (the #78) and I hadn't done this before - did not want to reclone. Went rather smoothly - git pull by default force updates the local refs to the remote branches .
 
 		Welcome to Git (version 1.8.5.2-preview20131230)
 
@@ -61,5 +61,5 @@
 	alias npp="/c/__/Notepad++/notepad++.exe"
 	```
   That's all - now you can easily `$ npp path/to/file` from the git Bash shell.
-	
-
+  Notice you can easily copy the path to the file from git gui:
+  ![git gui copy filename](images/git gui copy filename.jpg)
