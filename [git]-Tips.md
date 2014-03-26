@@ -53,3 +53,13 @@
 	[alias]
 		gg = !sh -c ": ; (gitk --all &) ; (git gui &)"
 	```
+- #####Alias for running notepad++ right from git Bash
+
+  You should add this to your "C:\Users\User\\.bash_profile":
+
+	```
+	alias npp="/c/__/Notepad++/notepad++.exe"
+	```
+  That's all - now you can easily `$ npp path/to/file` from the git Bash shell.
+	
+
