@@ -22,7 +22,7 @@
 
 - #####Recovering from a (mild) upstream rebase
 
-  I had to recover from an upstream rebase (the #78) and I hadn't done this before - did not want to reclone. Went rather smoothly - git pull by default force updates the local refs to the remote branches .
+  I had to recover from an upstream rebase (the #78) and I hadn't done this before - did not want to reclone. Went rather smoothly - git pull by default force updates the local refs to the remote branches.
 
 		Welcome to Git (version 1.8.5.2-preview20131230)
 
@@ -63,3 +63,7 @@
   That's all - now you can easily `$ npp path/to/file` from the git Bash shell.
   Notice you can easily copy the path to the file from git gui:
   ![git gui copy filename](images/git gui copy filename.jpg)
+
+- #####Excluding files locally
+
+  You may want to exclude files or directories locally - use the `.git/info/exclude` file. It has exactly the same syntax as the .gitignore file and comes very handy when you have files you want to exclude locally. You can copy paste the filename from git gui as above (where the file will appear as untracked).
