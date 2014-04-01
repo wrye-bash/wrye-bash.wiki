@@ -12,7 +12,7 @@ The commands bellow are typed in the msysgit Bash window.
 
   `git diff --name-status SHA1 SHA2`
 
-- Sometimes (sometimes) ___line ending differences___ occur in the working tree that one can't stash, reset etc. Then (__ONLY__ if you understand what you the commands bellow are doing)
+- Sometimes (sometimes) ___line ending differences___ occur in the working tree that one can't stash, reset [etc](http://stackoverflow.com/questions/21122094/git-line-endings-cant-stash-reset-and-now-cant-rebase-over-spurious-line-en). Then (__ONLY__ if you understand what you the commands bellow are doing)
 
   ```
   git rm --cached -r . > /dev/null # redirect cause output is huge
