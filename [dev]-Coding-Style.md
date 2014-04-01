@@ -3,7 +3,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks re
 First of all, style rules apply only to **new code**. Let's not waste time making the tens of thousands of lines of existing code a little prettier.
 
 * Follow [PEP 8](http://legacy.python.org/dev/peps/pep-0008/). Readability counts.
-* Amount of chars on lines don't have to adhere to the PEP8 79 characters rule, but please be reasonable with the amount of chars that can comfortably fit on the screen with today's desktop hardware (Ex: 100-120 characters). **Never** under any circumstances should any line ever exceed 999 characters (Ex: 1024). This is a general cross platform thing and wreaks havoc with unworthy text editors and runnability).
+* New code should conform to the PEP8 79 characters rule - [discussion](https://github.com/wrye-bash/wrye-bash/issues/74).
 * Do not follow PEP8 2 newlines between classes - _one_ newline (existing convention + we really can't make the files even bigger). _Do follow PEP8_ on the rest on newlines (including avoiding them as hell). If you miss new lines consider helper methods.
 * All files should end in **one** newline ([see also](https://stackoverflow.com/questions/729692/why-should-files-end-with-a-newline)).
 * No trailing spaces.
