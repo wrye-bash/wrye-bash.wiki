@@ -4,8 +4,6 @@ The commands bellow are typed in the msysgit Bash window.
 
   `find . -name "*.pyc" -exec rm {} \;`
 
-- [Github Secrets] (https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
-
 - [Show all changed files between two commits](http://stackoverflow.com/a/1552353/281545)
 
   `git diff --name-only SHA1 SHA2`
@@ -21,6 +19,8 @@ The commands bellow are typed in the msysgit Bash window.
   git reset --hard
   ```
   You may need to repeat - this usually works
+
+- [Github Secrets] (https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
 
 - #####Recovering from a (mild) upstream rebase
 
