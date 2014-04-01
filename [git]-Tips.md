@@ -1,3 +1,5 @@
+The commands bellow are typed in the msysgit Bash window.
+
 - A [handy way](http://stackoverflow.com/a/785534/281545) to delete all `.pyc` files from the git-bash command line:
 
   `find . -name "*.pyc" -exec rm {} \;`
