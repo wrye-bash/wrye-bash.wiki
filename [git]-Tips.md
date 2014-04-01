@@ -33,7 +33,7 @@ The commands bellow are typed in the msysgit Bash window.
 		 + ca25062...b62b479 dev        -> origin/dev  (forced update)
 		# ...
 
-  I had to manually reset my local tracking branches to the remote ones - I did it conveniently in gitk Using the previous tip to reset line endings). In the process I realized that I had a lot of stale remote branches - [to clear them](http://stackoverflow.com/a/3184742/281545):
+  I had to manually reset my local tracking branches to the remote ones - I did it conveniently in gitk (encountered line endings spurious diffs, used the `git rm cached && reset` tip to overcome). In the process I realized that I had a lot of stale remote branches - [to clear them](http://stackoverflow.com/a/3184742/281545):
 
 		$ git remote prune origin   --dry-run
 		* [would prune] origin/Metallicow-wx3-0-Classic-Phoenix
