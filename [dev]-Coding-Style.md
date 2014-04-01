@@ -10,7 +10,7 @@ First of all, style rules apply only to **new code**. Let's not waste time makin
 * No silly comments - but _do comment your code_. Refer back to PEP 8 on what to comment.
 * Spell check.
 * Prepend unused variables with an underscore (see [here](http://stackoverflow.com/questions/5477134/how-can-i-get-around-declaring-an-unused-variable-in-a-for-loop)).
-* Append an underscore to built in symbols that you use as names of local variables. Do not name your variable `file`. Name it `file_`.
+* _Append_ an underscore to built in symbols that you use as names of local variables. Do not name your variable `file`. Name it `file_`.
 * `_` in general is reserved for the translation function or an undefined variable as python sometimes uses it in iterations.
 * Where possible, write code that is Python 3 compatible. Ask a developer if unsure, as `six.py` might be an option we might consider.
 * All Python files shebangs should be universally portable. Use this: `#!/usr/bin/env python`.
