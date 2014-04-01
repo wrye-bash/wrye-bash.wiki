@@ -18,7 +18,7 @@ The commands bellow are typed in the msysgit Bash window.
   git rm --cached -r . > /dev/null # redirect cause output is huge
   git reset --hard
   ```
-  You may need to repeat - this usually works
+  You may need to repeat.
 
 - [Github Secrets] (https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
 
