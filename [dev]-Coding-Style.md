@@ -4,7 +4,7 @@ First of all, style rules apply only to **new code**. Let's not waste time makin
 
 * Follow [PEP 8](http://legacy.python.org/dev/peps/pep-0008/). Readability counts.
 * New code should conform to the PEP8 79 characters rule - [discussion](https://github.com/wrye-bash/wrye-bash/issues/74).
-* Do not follow PEP8 2 newlines between classes - _one_ newline (existing convention + we really can't make the files even bigger). _Do follow PEP8_ on the rest on newlines (including avoiding them as hell). If you miss new lines consider helper methods. All files should end in **one** newline ([see also](https://stackoverflow.com/questions/729692/why-should-files-end-with-a-newline)).
+* Do not follow PEP8 2 newlines between classes - _one_ newline (existing convention + we really can't make the files even bigger). _Do follow PEP8_ on the rest on newlines (including avoiding them as hell). If you miss blank lines consider helper methods. All files should end in **one** newline ([see also](https://stackoverflow.com/questions/729692/why-should-files-end-with-a-newline)).
 * No trailing spaces.
 * Don't copy/paste code. _Extract methods_.
 * No silly comments - but _do comment your code_. Refer back to PEP 8 on what to comment.
@@ -12,10 +12,5 @@ First of all, style rules apply only to **new code**. Let's not waste time makin
 * Prepend unused variables with an underscore (see [here](http://stackoverflow.com/questions/5477134/how-can-i-get-around-declaring-an-unused-variable-in-a-for-loop)).
 * _Append_ an underscore to built in symbols that you use as names of local variables. Do not name your variable `file`. Name it `file_`.
 * `_` in general is reserved for the translation function or an undefined variable as python sometimes uses it in iterations.
-* Where possible, write code that is Python 3 compatible. Ask a developer if unsure, as `six.py` might be an option we might consider.
+* Where possible, write Python 3 compatible. Ask a developer if unsure, as `six.py` might be an option we might consider.
 * All Python files shebangs should be universally portable. Use this: `#!/usr/bin/env python`.
-
-
-<!--
-* There are some instances where aligning code to match up improves readability vastly, though it is frowned upon in general. Use good judgement here.
--->
