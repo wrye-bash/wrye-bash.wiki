@@ -18,7 +18,7 @@ These are internal use labels, dealing with the organization of the repository, 
 * `git` - Discussion related directly to the use of git, GitHub, repository layout, etc.
 * `goal` - Long term goals for Wrye Bash, whether that be code related or otherwise.  These could be things like "refactor the patcher code", or "merge full Fallout 3 support".  Goals should be directly tied to a Milestone, and the Issue tagged `goal` will be mainly for discussion of that Milestone.  Actual work that needs to be done towards the Goal/Milestone should be done in separate Issues that are assigned toward that Milestone.
 * `TODO` - Specific items that need to be accomplished in working towards a `goal`.  This could be something like "Standardize Base classes names" which would be work towards the goal of refactoring patchers. TODOs are not to be overused - they are actually subgoals and should stay rare. NB: `TODO` issues are `discussions` - personal todos better stay in the commit messages of the dedicated branch.
-* `discussion` - Use then when asking a question, looking for feedback, etc.  Not needed for `goal` Issues.
+* `discussion` - Use (sparingly) when asking a question, looking for feedback, etc.  Not needed for `goal` Issues.
 
 #### Bugs and Feature Requests
 After reviewing a new bug report or feature request, apply the applicable labels to it, so the script for generating the second post can pick it up correctly.
