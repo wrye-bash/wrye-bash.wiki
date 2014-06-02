@@ -69,3 +69,17 @@ The commands bellow are typed in the msysgit Bash window.
 - #####Excluding files locally
 
   You may want to exclude files or directories locally - use the `.git/info/exclude` file. It has exactly the same syntax as the .gitignore file and comes very handy when you have files you want to exclude locally. You can copy paste the filename from git gui as above (where the file will appear as untracked).
+
+- #####Delete remote branches that are no longer there
+
+  What about remote branches you downloaded and are now merged to the main branches or deleted?
+
+	```
+	$ git remote prune origin --dry-run
+	Pruning origin
+	URL: git@github.com:wrye-bash/wrye-bash.git
+	 * [would prune] origin/lojack-fix-bug-87
+	 * [would prune] origin/lojack-fix-bug-91
+	 * [would prune] origin/lojack-fix-bug-98
+	```
+  `--dry-run` is always a good idea - omit it and go for it. Other solutions described [here](http://stackoverflow.com/a/3184742/281545) - `git branch -rd origin/branchname` would come handy.
