@@ -83,3 +83,4 @@ The commands bellow are typed in the msysgit Bash window.
 	 * [would prune] origin/lojack-fix-bug-98
 	```
   `--dry-run` is always a good idea - omit it and go for it. Other solutions described [here](http://stackoverflow.com/a/3184742/281545) - `git branch -rd origin/branchname` would come handy.
+ To actually delete a _remote branch_ (in github) use `git push origin --delete <branchName>`
