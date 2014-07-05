@@ -25,11 +25,10 @@ git checkout -b rel-<version>
 
 ### 4. Make Changes to Your Release Branch
 This entails quite a bit.
-* Generate a change log for this release.  The best way is to look at all the closed Issues for this milestone, and make a statement about each (as appropriate).  You can double check to ensure you didn't miss anything by checking the commit log for all commits pushed since the last release.
-* Update `Wrye Bash Version History.html` with this change log.
-* Update the same file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme")
-* Update the Skyrim/Oblivion/etc first posts with the new change log and version in the [meta](https://github.com/wrye-bash/meta "meta") repository.
-* Update the Skyrim/Oblivion/etc Nexus Description page templates in [meta](https://github.com/wrye-bash/meta "meta") with the new change log and version.
+* Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/meta.
+* Update `Wrye Bash Version History.html` with this change log - use the `generate_version_history` script in https://github.com/wrye-bash/meta. The script should copy this file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme") repository, provided you cloned it in the same root dir as the meta repo. Otherwise update manually.
+* Update the Skyrim/Oblivion/etc first posts with the new change log and version in the [meta](https://github.com/wrye-bash/meta "meta") repository using `generate_first_posts` script in meta repo.
+* Update the Skyrim/Oblivion/etc Nexus Description page templates in [meta](https://github.com/wrye-bash/meta "meta") with the new change log and version - currently manually.
 
 
 ### 5. Merge Your Changes into `master`
@@ -39,10 +38,7 @@ Use:
 git checkout master
 git merge --no-ff release-<version>
 ```
-
-If you made any changes in `rel-*` that should be preserved for the next release, also merge them into `dev`. Note that for the meta/readme repo it may be less commit noise to just squash your commits and merge with FF. 
-
-**TODO:** When would there be changes you *wouldn't* want to keep? <UDUN: we want the bass release number into dev ? then we should probably always merge the rel back to dev>
+Merge the `rel-` branch back to dev - the changes on the release branch we always want to keep (usually they would be just the changes in the readme but also maybe some last minute quick fix). Note that for the meta/readme repo it may be less commit noise to just squash your commits and merge with FF.
 
 
 ### 6. Delete the `rel-*` branch:
