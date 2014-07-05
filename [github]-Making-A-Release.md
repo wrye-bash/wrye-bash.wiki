@@ -54,7 +54,9 @@ git push origin :rel-<version>
 ### 7. Create the Downloads
 If this is your first time, you will need to copy `scripts/zipextimporter.py` file into `<Python2Path>/Lib/site-packages`.  This is a modified version of a py2exe file that is needed to allow Wrye Bash.exe to load Python files both internally, and from the install folder.
 
-Run the `scripts/Build Package.bat` script and specify `a` when prompted. This will create an installer, an archive for the Standalone build, and an archive for the Python build in the `scripts/dist` folder.
+Next, the packaging scripts do not filter out all extraneous files from the Mopy directory when creating archives for distribution, which means that these extra files may very likely end up in the distributed archives.  To avoid this, make a clean clone of the repo using `git clone` on the local repository.  Then, you can run the packaging script from that location.
+
+Run the `scripts/package_for_release.py` script and enter the release version when prompted. This will create an installer, an archive for the Standalone build, and an archive for the Python build in the `scripts/dist` folder.
 
 
 ### 8. Tag the Release
