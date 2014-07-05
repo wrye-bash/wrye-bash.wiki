@@ -52,7 +52,7 @@ git push origin :rel-<version>
 ### 7. Create the Downloads
 If this is your first time, you will need to copy `scripts/zipextimporter.py` file into `<Python2Path>/Lib/site-packages`.  This is a modified version of a py2exe file that is needed to allow Wrye Bash.exe to load Python files both internally, and from the install folder.
 
-Run the `scripts/Build All Packages.bat` script. This will create an installer, an archive for the Standalone build, and an archive for the Python build in the `scripts/dist` folder.
+Run the `scripts/Build Package.bat` script and specify `a` when prompted. This will create an installer, an archive for the Standalone build, and an archive for the Python build in the `scripts/dist` folder.
 
 
 ### 8. Tag the Release
@@ -67,7 +67,7 @@ Now we need to tag the release in the repository. It's easiest to do this at the
 ### 9. Update the Nexus
 We now need to upload the packages to the Nexus pages, and update the information there as well.  On the Nexus site for each game:
 * Update the version number.
-* Update the description (using the template you already updated in [meta](https://github.com/wrye-bash/meta "meta")
+* Update the description (using the template you already updated in [meta](https://github.com/wrye-bash/meta "meta"))
 * Upload each of the generated packages.  Follow this naming convention for the `File name` field.  
  **Installer:** `Wrye Bash <version> - Installer`  
  **Standalone:** `Wrye Bash <version> - Standalone Executable`  
