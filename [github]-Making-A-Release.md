@@ -82,6 +82,4 @@ We now need to upload the packages to the Nexus pages, and update the informatio
 For each of Bash's threads:
 * Make a post announcing the release, with a link to the game's applicable Nexus site, as well as the release URL from github.
 * Edit (or PM the thread starter) the OP with the updated information.  Use the template you already updated in the [meta](https://github.com/wrye-bash/meta "meta") repository.
-* Regenerate the second post:
-  * If it hasn't been done already, create a new Milestone for the next release.  Attach bugs and enhancements that seem reasonable for next release to it.
-  * Run the script from [meta](https://github.com/wrye-bash/meta "meta").  Edit (or PM the authors of those posts) to update with the newly generated second post.
+* Regenerate the second post running the `generate_second_posts` script from [meta](https://github.com/wrye-bash/meta "meta").  Edit (or PM the authors of those posts) to update with the newly generated second post.
