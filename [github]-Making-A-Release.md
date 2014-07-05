@@ -31,14 +31,16 @@ This entails quite a bit.
 * Update the Skyrim/Oblivion/etc Nexus Description page templates in [meta](https://github.com/wrye-bash/meta "meta") with the new change log and version - currently manually.
 
 
-### 5. Merge Your Changes into `master`
+### 5. Merge Your Changes into `master` (and `dev`)
 
 Use:
 ```
 git checkout master
 git merge --no-ff release-<version>
 ```
-Merge the `rel-` branch back to dev - the changes on the release branch we always want to keep (usually they would be just the changes in the readme but also maybe some last minute quick fix). Note that for the meta/readme repo it may be less commit noise to just squash your commits and merge with FF.
+Note that for the meta/readme repo it may be less commit noise to just squash your commits and merge with FF.
+
+Merge the `rel-` branch back to dev - the changes on the release branch we always want to keep (usually they would be just the changes in the Vesrion History html but also maybe some last minute quick fix).
 
 
 ### 6. Delete the `rel-*` branch:
