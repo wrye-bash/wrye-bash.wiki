@@ -17,11 +17,12 @@ Make sure *every* commit that you want included in your release has been merged 
 ### 3. Prepare the Repositories
 **Note:** not shown is pushing your changes to the online repository, you should probably do this after every step where you make changes to the repository.
 
-Update the version number in `bass.py`. This changes what the program thinks is the current version (used to trigger the prompt to backup your settings) - so it essentially marks the `dev` branch as next release. Commit the change in `dev` and create a `rel-*` branch off this commit. This will be where all the release specific stuff happens.  A similar process should be done in each of the repositories you will end up editing for this ([wrye-bash](https://github.com/wrye-bash/wrye-bash "wrye-bash"), [meta](https://github.com/wrye-bash/meta "meta"), and [wrye-bash.github.io](https://github.com/wrye-bash/wrye-bash.github.io "wrye-bash.github.io")), except that you may need to branch off `master` for the others, as there won't be a `dev`.
+Create a `rel-*` branch. This will be where all the release specific stuff happens.  A similar process should be done in each of the repositories you will end up editing for this ([wrye-bash](https://github.com/wrye-bash/wrye-bash "wrye-bash"), [meta](https://github.com/wrye-bash/meta "meta"), and [wrye-bash.github.io](https://github.com/wrye-bash/wrye-bash.github.io "wrye-bash.github.io")), except that you may need to branch off `master` for the others, as there won't be a `dev`.
 ```
 git checkout dev
 git checkout -b rel-<version>
 ```
+Immediately after creating the `rel-` branch checkout `dev` and update the version number in `bass.py`. This changes what the program thinks is the current version (used to trigger the prompt to backup your settings) - so it essentially marks the `dev` branch as next release. Commit the change in `dev`.
 
 ### 4. Make Changes to Your Release Branch
 This entails quite a bit.
