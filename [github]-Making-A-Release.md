@@ -39,6 +39,8 @@ Use:
 git checkout master
 git merge --no-ff release-<version>
 ```
+For commit message use the markdown changelog from meta, adding the Python version you build with.
+
 Note that for the meta/readme repo it may be less commit noise to just squash your commits and merge with FF.
 
 Merge the `rel-` branch back to dev - the changes on the release branch we always want to keep (usually they would be just the changes in the Vesrion History html but also maybe some last minute quick fix).
@@ -55,7 +57,9 @@ git push origin :rel-<version>
 ### 7. Create the Downloads
 If this is your first time, you will need to copy `scripts/zipextimporter.py` file into `<Python2Path>/Lib/site-packages`.  This is a modified version of a py2exe file that is needed to allow Wrye Bash.exe to load Python files both internally, and from the install folder.
 
-Next, the packaging scripts do not filter out all extraneous files from the Mopy directory when creating archives for distribution, which means that these extra files may very likely end up in the distributed archives.  To avoid this, make a clean clone of the repo in a temp directory. That is  `cd /c/path/to/temp; git clone /c/path/to/wrye-bash`.  Then, you can run the packaging script from that location. The script must run via the [Python Launcher for Windows](http://stackoverflow.com/questions/341184/can-i-install-python-3-x-and-2-x-on-the-same-computer/13297878#13297878) - easiest way to install this is installing Python 3.3+. Amongst others, this way the script will make sure you build with the right python version
+Next, the packaging scripts do not filter out all extraneous files from the Mopy directory when creating archives for distribution, which means that these extra files may very likely end up in the distributed archives.  To avoid this, make a clean clone of the repo in a temp directory. That is  `cd /c/path/to/temp; git clone /c/path/to/wrye-bash`.  Then, you can run the packaging script from that location.
+
+The script must run via the [Python Launcher for Windows](http://stackoverflow.com/questions/341184/can-i-install-python-3-x-and-2-x-on-the-same-computer/13297878#13297878) - easiest way to install this is installing Python 3.3+. Amongst others, this way the script will make sure you build with the right python version.
 
 Run the `scripts/package_for_release.py` script and enter the release version when prompted. This will create an installer, an archive for the Standalone build, and an archive for the Python build in the `scripts/dist` folder.
 
@@ -64,7 +68,7 @@ Run the `scripts/package_for_release.py` script and enter the release version wh
 Now we need to tag the release in the repository. It's easiest to do this at the same time as uploading the packages, so make sure all the previous steps are complete and you have the archives and installer ready to go.
 * Go to the repository's [Releases](https://github.com/wrye-bash/wrye-bash/releases) page.
 * Click the "Draft a new release button". For the tag version field, use something of the format `v<version>`, like all the other tags. Make sure that the target is the `master` branch. For the release title, use `Wrye Bash v<version>`. 
-* In the description box, you can put some information, eg. the changelog. It might be a good idea to have a template for this...
+* In the description box use the markdown changelog from meta (the list of closed issues)
 * Drag 'n' drop the 3 packages you generated into the box where it says to. Wait until all 3 packages are listed.
 * Click the "Publish release" button. The page will refresh - copy the URL.
 
