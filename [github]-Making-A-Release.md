@@ -73,6 +73,12 @@ Now we need to tag the release in the repository. It's easiest to do this at the
 * Drag 'n' drop the 3 packages you generated into the box where it says to. Wait until all 3 packages are listed.
 * Click the "Publish release" button. The page will refresh - copy the URL.
 
+### 8.1 305 Release (or next one after 304.4) Only:
+Wrye Bash no longer needs some of the MSVC redists.  We don't want to update the following now, since for the current release this is not true, but we do want to update it as soon as we release the next version.
+* Ensure the Nexus Pages and Forum OPs are updated to reflect this.
+* Update the meta template files to reflect this.
+* Delete this section in "Making a Release"
+
 
 ### 9. Update the Nexus
 We now need to upload the packages to the Nexus pages, and update the information there as well.  On the Nexus site for each game:
