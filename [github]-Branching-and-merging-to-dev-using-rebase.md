@@ -5,7 +5,7 @@ The standard procedure for contributing to the repo is branching off `dev`
 
 In what follows `devname` stands for your devname-* branches but also for fix-* or feature-* branches you're working on _alone_. __Never rebase branches you've pushed and other people have used.__
 
-Get in the habit of rebasing your dev branches over `dev` frequently. This way you take latest fixes/features in, plus, in case conflicts arise<sup>1</sup>, you spot them early when they can be resolved more easily.
+Get in the habit of rebasing your branches over `dev` frequently. This way you take latest fixes/features in, plus, in case conflicts arise<sup>1</sup>, you spot them early when they can be resolved more easily.
 
 ___Wrong :___
 
