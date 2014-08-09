@@ -34,7 +34,13 @@ Create a `rel-*` branch. This will be where all the release specific stuff happe
 git checkout dev
 git checkout -b rel-<version>
 ```
-Immediately after creating the `rel-` branch checkout `dev` and update the version number in `bass.py` (and in Mopy/Wrye Bash Debug.bat). This changes what the program thinks is the current version (used to trigger the prompt to backup your settings) - so it essentially marks the `dev` branch as next release. Commit the change in `dev`.
+Immediately after creating the `rel-` branch checkout `dev` and update the version number:
+ * In `Mopy/bash/bass.py`: This changes what the program thinks is the current version (used to trigger the prompt to backup your settings) - so it essentially marks the `dev` branch as next release.
+ * In `Mopy/Wrye Bash Debug.bat`: Here it's output to the console.
+ * In `Mopy/bash_default.ini` and `Mopy/bash_default_russian.ini`: Do this by running `scripts/mkiniheader.py` with the new version number.  It's easiest to use by piping the output to a text file for copy/paste:  
+  `wrye-bash\scripts> mkiniheader.py 305 > out.txt`  
+
+Commit the changes in `dev`.
 
 ### 4. Make Changes to Your Release Branch
 This entails quite a bit.
