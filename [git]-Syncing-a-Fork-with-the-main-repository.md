@@ -27,8 +27,8 @@ First, ensure you're on the branch you want to work on.  Then, you can rebase th
 | Command Line | TortoiseGit |
 |--------------|-------------|
 | `git checkout dev` | <ol><li>Select `TortoiseGit -> Switch/Checkout...`</li><li>Select `dev` (or `origin/dev` if you don't have a local copy yet) for `Branch`</li><li>Click `OK`</li></ol> |
-| `git rebase upstream/dev` | <ol><li>Select `TortoiseGit -> Rebase...`</li><li>In the Rebase window that comes up, make sure `Upstream:` is set to remotes/upstream/dev`.  The message in the section below should say something to the effect of `dev` will be fast forwarded to `remotes/upstream/dev`, or that nothing needs rebasing.</li><li>Click `Start Rebase`</li></ol> |
-| `git push -f origin dev | <ol><li>Select `Git Sync...`</li><li>Ensure `Remote URL:` is set to `origin`</li><li>Ensure `Force` is checked</li><li>Click `Push`</li></ol> |
+| `git rebase upstream/dev` | <ol><li>Select `TortoiseGit -> Rebase...`</li><li>In the Rebase window that comes up, make sure `Upstream:` is set to `remotes/upstream/dev`.  The message in the section below should say something to the effect of `dev` will be fast forwarded to `remotes/upstream/dev`, or that nothing needs rebasing.</li><li>Click `Start Rebase`</li></ol> |
+| `git push -f origin dev` | <ol><li>Select `Git Sync...`</li><li>Ensure `Remote URL:` is set to `origin`</li><li>Ensure `Force` is checked</li><li>Click `Push`</li></ol> |
 
 #### 3. Rebase your branches
 Now, you can finally rebase the branches you're working on.  You will want to rebase off whichever branch you initially branched off of (usually `dev`).  For example, if you had a branched called `issue-42`, you would first switch to the branch, then rebase, and force push to your fork.  In this case, a forced push is almost always required, because your local copy will now contain new commits from `dev`.
@@ -37,7 +37,7 @@ Now, you can finally rebase the branches you're working on.  You will want to re
 |--------------|-------------|
 | `git checkout issue-42` | <ol><li>Select `TortoiseGit -> Switch/Checkout...`</li><li>Select `issue-42` for `Branch`</li><li>Click `OK`</li></ol> |
 | `git rebase origin/dev` | <ol><li>Select `TortoiseGit -> Rebase...`</li><li>Set `Upstream:` to `remotes/origin/dev`</li><li>Click `Start Rebase...`</li></ol> |
-| `git push -f origin issue-42 | <ol><li>Select `Git Sync...`</li><li>Ensure `Remote URL:` is set to `origin`</li><li>Ensure `Forced` is checked</li><li>Click `Push`</li></ol> |
+| `git push -f origin issue-42` | <ol><li>Select `Git Sync...`</li><li>Ensure `Remote URL:` is set to `origin`</li><li>Ensure `Forced` is checked</li><li>Click `Push`</li></ol> |
 
 During the rebasing process, as always it's possible to perform an interactive rebase to clean up your branches.  On the  command line, you can do this by adding the `-i` switch.  In TortoiseGit rebasing is always interactive - just right click on the commits you want to modify, skip, or squash, and during the rebase it will pause on commits where you can edit the commit messages.
 
