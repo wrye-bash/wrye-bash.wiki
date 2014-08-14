@@ -6,7 +6,7 @@ First off, just like in the main repo, you shouldn't be pushing commits to eithe
 So you've been working on your branches, adding fixes and enhancements, but now you want to get all the good action that's been going on in the main repository as well.  How do you do this?
 
 #### 0. First, setup `wrye-bash/wrye-bash` as a remote for your repository.
-This step only needs to be performed once.  After you have the remotes set up properly, only steps 1-4 below need to be performed.
+This step only needs to be performed once.  After you have the remotes set up properly, only steps 1-3 below need to be performed.
 
 | Command Line | TortoiseGit |
 |--------------|-------------|
