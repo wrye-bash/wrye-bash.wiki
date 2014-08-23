@@ -5,7 +5,7 @@ So you want to make a release? Just follow this handy guide.
 It's very important that you build everything with the correct Python version and dependencies installed,
 otherwise the Standalone will not be built with what we recommend running the source version on. In addition to the Python dependencies required to run Wrye Bash:
 * Ensure you're running the 32-bit Python 2.7.8+
-* Install py2exe. [Grab the 32-bit one](http://sourceforge.net/projects/py2exe/files/py2exe/0.6.9/py2exe-0.6.9.win32-py2.7.exe/download "py2exe"), you need it to create the Standalone.
+* Install py2exe. [Grab the 32-bit one](http://sourceforge.net/projects/py2exe/files/py2exe/0.6.9/py2exe-0.6.9.win32-py2.7.exe/download "py2exe"), you need it to create the Standalone.  If the last time you made a release was before version 305, you'll need to re-run this installer to restore a file we used to modify.
 * Install [NSIS 3.0](http://nsis.sourceforge.net/Download "NSIS").  You need this to create the Installer.
 * Install [Inetc](http://nsis.sourceforge.net/Inetc_plug-in "Inetc").  This is a plugin for NSIS that is needed to download the Python installer.  To install, the unicode `inetc.dll` should be placed in your `NSIS\Plugins\x86-unicode` directory.  You may also place the ansi `inetc.dll` in your `NSIS\Plugins\x86-ansi` directory if you wish.
 * Install [PyGithub](https://github.com/jacquev6/PyGithub "PyGithub").  This one you'll need to generate the second posts (the bugs/enhancements lists). <UDUN: Couple more instructions here : I dropped C:_\Python27\Lib\ directory - module downloaded from https://github.com/jacquev6/PyGithub/releases/tag/v1.23.0>
