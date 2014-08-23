@@ -44,7 +44,11 @@ Commit the changes in `dev`.
 
 ### 4. Make Changes to Your Release Branch
 This entails quite a bit.
-* Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/meta.
+* Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/meta.  This will created four files in the `ChangeLogs` directory:
+  * `Changelog - <rel>.bbcode.txt` - This you will use for updating the Nexus and Bethesda Forums posts.
+  * `Changelog - <rel>.markdown` - This you will use for the release entry here on GitHub.
+  * `Changelog - <rel>.txt` - This is what will be inserted into `Wrye Bash Version History.html`
+  * `Master Commit Changelog - <rel>.txt` - This one isn't used directly for anything, however it includes changes that don't normally show up in the first three.  It's here so if any of the extra information that got pruned needs including, you can copy it to the other three.
 * Update `Wrye Bash Version History.html` with this change log - use the `generate_version_history` script in https://github.com/wrye-bash/meta. The script should copy this file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme") repository, provided you cloned it in the same root dir as the meta repo. Otherwise update manually.
 * Update the Skyrim/Oblivion/etc first posts with the new change log and version in the [meta](https://github.com/wrye-bash/meta "meta") repository using `generate_first_posts` script in meta repo.
 * Update the Skyrim/Oblivion/etc Nexus Description page templates in [meta](https://github.com/wrye-bash/meta "meta") with the new change log and version - currently manually.
