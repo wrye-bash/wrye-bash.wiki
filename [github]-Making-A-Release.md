@@ -44,7 +44,7 @@ Commit the changes in `dev`.
 
 ### 4. Make Changes to Your Release Branch
 This entails quite a bit.
-* Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/meta.  This will created four files in the `ChangeLogs` directory:
+* Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/meta.  This will created four files in the `ChangeLogs` directory.  Currently, you must manually make your desired changes to each of the first three before continuing with the remaining steps.
   * `Changelog - <rel>.bbcode.txt` - This you will use for updating the Nexus and Bethesda Forums posts.
   * `Changelog - <rel>.markdown` - This you will use for the release entry here on GitHub.
   * `Changelog - <rel>.txt` - This is what will be inserted into `Wrye Bash Version History.html`
