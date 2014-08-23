@@ -77,9 +77,7 @@ git push origin :rel-<version>
 
 
 ### 7. Create the Downloads
-If this is your first time, you will need to copy `scripts/zipextimporter.py` file into `<Python2Path>/Lib/site-packages`.  This is a modified version of a py2exe file that is needed to allow Wrye Bash.exe to load Python files both internally, and from the install folder.
-
-Next, the packaging scripts do not filter out all extraneous files from the Mopy directory when creating archives for distribution, which means that these extra files may very likely end up in the distributed archives.  To avoid this, make a clean clone of the repo in a temp directory. That is  `cd /c/path/to/temp; git clone /c/path/to/wrye-bash`.  Then, you can run the packaging script from that location.
+The packaging scripts filter out all extraneous files from the Mopy directory when creating archives for distribution.  However, it is still a good practice to make a clean clone of the repo in a temp directory. That is  `cd /c/path/to/temp; git clone /c/path/to/wrye-bash`.  Then, you can run the packaging script from that location.
 
 The script must run via the [Python Launcher for Windows](http://stackoverflow.com/questions/341184/can-i-install-python-3-x-and-2-x-on-the-same-computer/13297878#13297878) - easiest way to install this is installing Python 3.3+. Amongst others, this way the script will make sure you build with the right python version.
 
