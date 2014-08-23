@@ -70,20 +70,20 @@ Note that for the meta/readme repo it may be less commit noise to just squash yo
 Merge the `rel-` branch back to dev - the changes on the release branch we always want to keep (usually they would be just the changes in the Vesrion History html but also maybe some last minute quick fix, changes that do not affect the users such as build script would qualify).
 
 
-### 6. Delete the `rel-*` branch:
-
-```
-git branch -d rel-<version>
-git push origin :rel-<version>
-```
-
-
-### 7. Create the Downloads
+### 6. Create the Downloads
 The packaging scripts filter out all extraneous files from the Mopy directory when creating archives for distribution.  However, it is still a good practice to make a clean clone of the repo in a temp directory. That is  `cd /c/path/to/temp; git clone /c/path/to/wrye-bash`.  Then, you can run the packaging script from that location.
 
 The script must run via the [Python Launcher for Windows](http://stackoverflow.com/questions/341184/can-i-install-python-3-x-and-2-x-on-the-same-computer/13297878#13297878) - easiest way to install this is installing Python 3.3+. Amongst others, this way the script will make sure you build with the right python version.
 
 Run the `scripts/package_for_release.py` script and enter the release version when prompted. This will create an installer, an archive for the Standalone build, and an archive for the Python build in the `scripts/dist` folder.
+
+
+### 7. Delete the `rel-*` branch:
+
+```
+git branch -d rel-<version>
+git push origin :rel-<version>
+```
 
 
 ### 8. Tag the Release
