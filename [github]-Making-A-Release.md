@@ -50,6 +50,7 @@ This entails quite a bit.
   * `Changelog - <rel>.txt` - This is what will be inserted into `Wrye Bash Version History.html`
   * `Master Commit Changelog - <rel>.txt` - This one isn't used directly for anything, however it includes changes that don't normally show up in the first three.  It's here so if any of the extra information that got pruned needs including, you can copy it to the other three.
 * Update `Wrye Bash Version History.html` with this change log - use the `generate_version_history` script in https://github.com/wrye-bash/meta. The script should copy this file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme") repository, provided you cloned it in the same root dir as the meta repo. Otherwise update manually.
+* Currently manual: Copy the remaining readme files from the main wyre-bash repository to the online readme repository.  This will sync any changes to ensure the online readme is current up to the most recent release.
 * Update `meta/scripts.values.ini` with the current and most previous thread numbers.  This information is used by `generate_first_posts`.
 * Update the Skyrim/Oblivion/etc first posts with the new change log and version in the [meta](https://github.com/wrye-bash/meta "meta") repository using `generate_first_posts` script in meta repo.
 * Update the Skyrim/Oblivion/etc Nexus Description page templates in [meta](https://github.com/wrye-bash/meta "meta") with the new change log and version - currently manually.
