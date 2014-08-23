@@ -98,7 +98,7 @@ Now we need to tag the release in the repository. It's easiest to do this at the
 ### 9. Update the Nexus
 We now need to upload the packages to the Nexus pages, and update the information there as well.  On the Nexus site for each game:
 * Update the version number.
-* Update the description (using the template you already updated in [meta](https://github.com/wrye-bash/meta "meta"))
+* Update the description (using the template you already updated in [meta](https://github.com/wrye-bash/meta "meta")).  Be sure to preview the changes here, as the Nexus webpage likes to drop off the ending list item elements `[/*]` between pasting and switching to preview mode.  It may take multiple switching between preview and bbcode mode to correct all the instances of this.
 * **NOTE:** The Nexus's new automatic virus scanning likes to flag the Installer as a virus.  When that happens, changes to the page get locked until their staff can review the files.  Make all *other* changes prior to uploading the Installer version.
 * Upload each of the generated packages.  Follow this naming convention for the `File name` field.  
  **Installer:** `Wrye Bash <version> - Installer`  
