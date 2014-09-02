@@ -1,3 +1,17 @@
+__tl;dr__
+
+```
+# when ready to merge
+git checkout dev
+git pull # take in upstream changes
+git checkout yourbranch
+git rebase dev # ALWAYS, you may run to conflicts (you would not avoid anyway on merge)
+git checkout dev
+git merge yourbranch [--no-ff] # use --no-ff when you want to preserve the branch - not for
+# trivial branches with a couple of commits
+```
+__Longer version__:
+
 The standard procedure for contributing to the repo is branching off `dev`
 
 		git checkout dev # local branch set up to track remotes/origin/dev
