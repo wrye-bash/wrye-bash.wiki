@@ -44,6 +44,9 @@ Content:
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Image-Guidelines">[dev] Image Guidelines</a></strong>
     </li>
     <li>
+      <strong><a href="https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-The-types-of-refreshes">[dev] The types of refreshes</a></strong>
+    </li>
+    <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines">[dev] Unicode Guidelines</a></strong>
     </li>
     </ul>
@@ -62,7 +65,7 @@ Content:
     </li> <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Syncing-a-Fork-with-the-main-repository"> [git] Syncing a Fork with the main repository</a></strong>
     </li>
  <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Working-with-msysgit-(birth-of-dev)">[git] Working with msysgit (birth of dev)</a></strong> </li>
- <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Issues-with-line-endings-preventing-checking,-merge,-etc">[git]Issues with line endings preventing checking out, merging, etc.</a></strong></li>
+ <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Issues-with-line-endings-preventing-checking,-merge,-etc">[git] Issues with line endings preventing checking out, merging, etc.</a></strong></li>
     </ul>
     </li>
     <li>
