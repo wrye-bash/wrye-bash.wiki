@@ -1,11 +1,16 @@
-Welcome to the wrye bash developers wiki!
+Welcome to the Wrye Bash developers wiki!
 
 Feel free to edit at your heart's content with content:
 - explaining obscure parts in bash' code
 - detailing your workflows with git
 - discussing refactoring
 
-There are already [couple pages](https://github.com/Utumno/wrye_bash_refactoring/wiki/_pages). Contributors should read at least:
+Please wrap your posts at 80 chars (or approximately) so it is easy to review changes !
+Old pages will be wrapped at some point. New lines are rendered as a
+single space from the markdown engine used in the wiki.
+
+There are already [some pages](https://github.com/Utumno/wrye_bash_refactoring/wiki/_pages).
+People willing to contribute to the code should read at least:
 
   <ul>
     <li> <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&amp;-Using-The-Repository">[github] Branching Model &amp; Using The Repository</a></strong>
