@@ -46,9 +46,13 @@ After reviewing a new bug report or feature request, apply the applicable labels
  specific game, tag it with the games as applicable.  This will make the second
  post script only include it if it's applicable to the game that the second post
  is for.  If the Issue is applicable to all games, put no game label on it.
-* `ready` - Once work is complete on an issue, but has not yet been merged into
- the `dev` branch.  Supersedes `in progress`.  After the work has been merged
- into `dev`, this label should be removed.
+
+#### Status labels
+These tag issues that are either rejected or need attention.
+ Apart from `review` the rest are meant to tag closed issues.
+* `review` - Once an issue is ready for review - whether work on it is complete
+ or it is a long standing issue (such as a goal) that has reached a point that
+ extra pairs of eyes are needed. This is not meant to be left on closed issues.
 * `wont fix` - Use this when closing a bug report of a real bug, but something
  that we won't fix (usually due to technical reasons).
 * `works for me` - Use this when closing a bug report that cannot be reproduced
@@ -57,20 +61,20 @@ After reviewing a new bug report or feature request, apply the applicable labels
 * `rejected` - Use this when closing a feature request that will not be
  implemented or for pull requests that were not merged eventually.
 * `duplicate` - Use this when closing an Issue because there is already one open
- covering the same topic.  When closing the Issue, try to link to the open Issue
+ covering the same topic.  When closing the Issue, link to the open Issue
  that covers the same thing.
 
-Note that a few labels should supersede others.  As an example, say a user
- submits a bug report.  A dev reviews it, tags it with `bug`.  Later he starts
- working on it tags it with `in progress`.  He completes the work finally, and
- replaces `in progress` with `ready`.  Someone else merges the work into `dev`,
- removes the `ready` label, and closes the issue.
+Note that a few labels should supersede others. As an example, say a user
+ submits a bug report. A dev reviews it, tags it with `bug`.  Later he starts
+ working assigning it to him/herself.  He completes the work finally, and
+ tags the issue with `review`.  Someone else merges the work into `dev`,
+ removes the `review` label, and closes the issue.
 
 Essentially, the only labels that should be left on closed issues are:
-* `bug`, `enhancement`, or `duplicate`.
+* `bug` or `enhancement`.
 * `oblivion`, `skyrim`, `fallout`, `fnv` as applicable.
-* `wont fix`, `works for me`, `rejected` for bugs or enhancements that will not
- be fixed or implemented (and unmerged pull requests).
+* `duplicate`, `wont fix`, `works for me`, `rejected` for bugs or enhancements
+ that will not be fixed or implemented.
 
 #### Milestone usage
 Milestones will be used to track groups of Issues and work towards releases.
@@ -83,8 +87,8 @@ Milestones will be used to track groups of Issues and work towards releases.
 Once work begins on an issue, if no assignee is set, the people working on it
  should set themselves as the Assignee. You may set yourself as Assignee prior
  to starting work if you wish. Once work is finished you can mark the issue as
- `ready` so other people can review it. Current repository owners should
- periodically review the `ready` issues. Some issues like bug fixes can be
+ `review` so other people can review it. Current repository owners should
+ periodically review the `review` issues. Some issues like bug fixes can be
  merged immediately to `dev` without needing review, others (that affect the
- code, or the repo, in more substantial ways) should be tagged `ready`, be
+ code, or the repo, in more substantial ways) should be tagged `review`, be
  reviewed by the owners and merged by one of them - use common sense.
