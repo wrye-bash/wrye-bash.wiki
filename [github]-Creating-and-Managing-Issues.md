@@ -33,19 +33,19 @@ These are internal use labels, dealing with the organization of the repository,
  overused - they are actually subgoals and should stay rare. NB: `TODO` issues
  are `discussions` - personal TODOs better stay in the commit messages of the
  dedicated branch. Also they are not meant to be removed when the issue closes
- - the scripts on meta rely on these labels to correctly generate the changelog.
+ as the scripts on meta rely on these labels to correctly generate the changelog.
 * `discussion` - Use (sparingly) when asking a question, looking for feedback,
- etc.  Not needed for `goal` Issues.
+ etc.
 
 #### Bugs and Feature Requests
 After reviewing a new bug report or feature request, apply the applicable labels
  to it, so the script for generating the second post can pick it up correctly.
 * `bug` - The Issue is a bug report
 * `enhancement` - The Issue is an Enhancement/Feature Request
-* `oblivion`, `skyrim`, `fallout`, `fnv` - If the Bug/Feature is only for a
- specific game, tag it with the games as applicable.  This will make the second
- post script only include it if it's applicable to the game that the second post
- is for.  If the Issue is applicable to all games, put no game label on it.
+* `oblivion`, `skyrim`, `fallout`, `fnv`, `morrowind` - If the Bug/Feature is only
+ for a specific game, tag it with the games as applicable.  This will make the
+ second post script only include it if it's applicable to the game the second post
+ is for. If the Issue is applicable to all games, put no game label on it.
 
 #### Status labels
 These tag issues that are either rejected or need attention.
@@ -56,13 +56,20 @@ These tag issues that are either rejected or need attention.
 * `wont fix` - Use this when closing a bug report of a real bug, but something
  that we won't fix (usually due to technical reasons).
 * `works for me` - Use this when closing a bug report that cannot be reproduced
- - or a bug that turned invalid. <We might have a label `invalid` (not a bug)
+  or a bug that turned invalid. <We might have a label `invalid` (not a bug)
  but I think it is not needed>
 * `rejected` - Use this when closing a feature request that will not be
  implemented or for pull requests that were not merged eventually.
 * `duplicate` - Use this when closing an Issue because there is already one open
  covering the same topic.  When closing the Issue, link to the open Issue
  that covers the same thing.
+
+#### Tagging labels
+These labels do not affect the scripts in meta in any way.
+* `docs`  - should be used when an issue calls for some comments in the readme.
+ A `doc` label may appear in a closed issue that still calls for docs. 
+* `svn` - tags issues transfered from the svn tracker - very useful for
+ classification purposes - should not be removed on closed issues.
 
 Note that a few labels should supersede others. As an example, say a user
  submits a bug report. A dev reviews it, tags it with `bug`.  Later he starts
@@ -75,6 +82,7 @@ Essentially, the only labels that should be left on closed issues are:
 * `oblivion`, `skyrim`, `fallout`, `fnv` as applicable.
 * `duplicate`, `wont fix`, `works for me`, `rejected` for bugs or enhancements
  that will not be fixed or implemented.
+* `svn` or `docs` if applicable (the latter not for long ideally).
 
 #### Milestone usage
 Milestones will be used to track groups of Issues and work towards releases.
