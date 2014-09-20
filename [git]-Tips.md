@@ -35,6 +35,8 @@ The commands bellow are typed in the msysgit Bash window.
 
   I had to manually reset my local tracking branches to the remote ones - I did it conveniently in gitk (encountered line endings spurious diffs, used the `git rm cached && reset` tip to overcome). In the process I realized that I had a lot of stale remote branches - [to clear them](http://stackoverflow.com/a/3184742/281545):
 
+- #####Clear (aka prune) deleted remote branches
+
 		$ git remote prune origin   --dry-run
 		* [would prune] origin/Metallicow-wx3-0-Classic-Phoenix
 		* [would prune] origin/develop
@@ -45,7 +47,8 @@ The commands bellow are typed in the msysgit Bash window.
 		$ git remote set-head origin -a
 		origin/HEAD set to dev
 
-  Don't be scared by _refs/remotes/origin/HEAD will become dangling_. This is [the default branch on the remote](http://stackoverflow.com/questions/8839958/how-does-origin-head-get-set) - that used to be _develop_ (you are about to prune). You want this to point to current default (`dev`) - that's what the last command is about.
+  Don't be scared by _refs/remotes/origin/HEAD will become dangling_. This is [the default branch on the remote](http://stackoverflow.com/questions/8839958/how-does-origin-head-get-set) - that used to be _develop_ (you are about to prune). You want this to point to current default (`dev`) - that's what the last command is about.  
+  In most cases `git pull --prune` would suffice.
 
 - #####Alias for running gitk & git gui at once
 
@@ -84,3 +87,16 @@ The commands bellow are typed in the msysgit Bash window.
 	```
   `--dry-run` is always a good idea - omit it and go for it. Other solutions described [here](http://stackoverflow.com/a/3184742/281545) - `git branch -rd origin/branchname` would come handy.
  To actually delete a _remote branch_ (in github) [use](http://stackoverflow.com/questions/2003505/delete-a-git-branch-both-locally-and-remotely) `git push origin --delete <branchName>`
+
+- #####Lola
+
+I do recommend `gitk --all &` for viewing the tree but for the shell crowd there is [lola](http://blog.kfish.org/2010/04/git-lola.html). Just copy the following into ~/.gitconfig for your full color git lola action:
+
+		[alias]
+				lol = log --graph --decorate --pretty=oneline --abbrev-commit
+				lola = log --graph --decorate --pretty=oneline --abbrev-commit --all
+		[color]
+				branch = auto
+				diff = auto
+				interactive = auto
+				status = auto
