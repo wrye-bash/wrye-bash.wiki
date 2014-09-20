@@ -24,7 +24,7 @@ The commands bellow are typed in the msysgit Bash window.
 
 - #####Recovering from a (mild) upstream rebase
 
-  I had to recover from an upstream rebase (the #78) and I hadn't done this before - did not want to reclone. Went rather smoothly - git pull by default force updates the local refs to the remote branches.
+  I had to recover from an upstream rebase (the #78) and I hadn't done this before. `git pull` by default force updates the local refs to the remote branches.
 
 		Welcome to Git (version 1.8.5.2-preview20131230)
 
