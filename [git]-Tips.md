@@ -63,7 +63,7 @@ The commands bellow are typed in the msysgit Bash window.
   You should add this to your "C:\Users\User\\.bash_profile":
 
 	```
-	alias npp="/c/__/Notepad++/notepad++.exe"
+	alias npp="/c/Program files (x86)/Notepad++/notepad++.exe"
 	```
   That's all - now you can easily `$ npp path/to/file` from the git Bash shell.
   Notice you can easily copy the path to the file from git gui:
@@ -90,7 +90,7 @@ The commands bellow are typed in the msysgit Bash window.
 
 - #####Lola
 
-I do recommend `gitk --all &` for viewing the tree but for the shell crowd there is [lola](http://blog.kfish.org/2010/04/git-lola.html). Just copy the following into ~/.gitconfig for your full color git lola action:
+  I do recommend `gitk --all &` for viewing the tree but for the shell crowd there is [lola](http://blog.kfish.org/2010/04/git-lola.html). Just copy the following into ~/.gitconfig for your full color git lola action:
 
 		[alias]
 				lol = log --graph --decorate --pretty=oneline --abbrev-commit
