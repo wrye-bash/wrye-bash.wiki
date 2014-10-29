@@ -1,5 +1,7 @@
 For a good summary of the whys see [this blog post](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html)
 
+Important: all commits that land to `dev` _need to compile_ at least.
+
 For starters the commit format
 
 ```
