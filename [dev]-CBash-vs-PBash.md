@@ -7,3 +7,8 @@ CBash, on the other hand, has access to ALL the mod files at once. Each patcher 
 And it's not like CBash couldn't be designed to be a drop in exact replacement for PBash, meaning no duplication of code. But, if that was done, CBash wouldn't be as efficient as it is. The end goal has always been to completely replace PBash with CBash, so the PBash code could be removed completely, and only keep somewhere in a deep dark corner for things like new games (Skyrim?). These plans never worked out quite right, but it's a good goal.
 
 If you want to venture more into this, check out classes "PatchFile" and "CBash_PatchFile" in bosh.py.
+
+Re: long FormIds - originally from  DienesToo [here](http://forums.bethsoft.com/topic/1507008-relz-wrye-bash-thread-38/page-3#entry23819993)
+
+> In the CBash source there is a lengthy explanation of FormIDs and CBash handles them. It says they Wrye Bash internally uses an intermediate form of a pair of values it calls a long formID. The name of the mod that the form originates from and the 6 digit hex object ID. So a form in Skyrim.esm with FormID 0x00000800 would be resolved internally in WB to a long formID of ("Skyrim.esm", 0x000800). That way it can track forms from more than 255 plugins at a time and won't lose them if their originating plugin moves in the load order. But when it actually makes the Bashed Patch is returns them to the normal style FormID of an 8 digit hex number. I haven't looked at the actual Wrye Bash code to see if this is still correct but I can't imagine it having changed. The full explanation in CBash starts [here](https://github.com/lojack5/CBash/blob/master/src/Common.h#L229).
+ 
