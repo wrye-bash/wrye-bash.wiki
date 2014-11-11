@@ -15,10 +15,17 @@ The commands bellow are typed in the msysgit Bash window.
 - Sometimes (sometimes) ___line ending differences___ occur in the working tree that one can't stash, reset [etc](http://stackoverflow.com/questions/21122094/git-line-endings-cant-stash-reset-and-now-cant-rebase-over-spurious-line-en). Then (__ONLY__ if you understand what the commands bellow are doing)
 
   ```
-  git rm --cached -r . > /dev/null # redirect cause output is huge
+  git rm --cached -r . -q # -q for quiet
   git reset --hard
   ```
   You may need to repeat.
+  If you are doing this often consider an alias - add to your `.gitconfig`:
+
+  ```
+  [alias]
+	crlf = !git rm -r . --cached -q && git reset --hard
+  ```
+  Now just issue `git crlf` in git bash.
 
 - [Github Secrets] (https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
 
