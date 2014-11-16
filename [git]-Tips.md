@@ -1,16 +1,17 @@
 The commands bellow are typed in the msysgit Bash window.
 
-- A [handy way](http://stackoverflow.com/a/785534/281545) to delete all `.pyc` files from the git-bash command line:
-
-  `find . -name "*.pyc" -exec rm {} \;`
-
-- [Show all changed files between two commits](http://stackoverflow.com/a/1552353/281545)
+- __[Show all changed files between two commits](http://stackoverflow.com/a/1552353/281545)__
 
   `git diff --name-only SHA1 SHA2`
 
  [If you want also to see the status](http://stackoverflow.com/a/822859/281545) (modified, deleted, added)
 
   `git diff --name-status SHA1 SHA2`
+
+ [And to see lines added or deleted](http://stackoverflow.com/questions/4822471/count-number-of-lines-in-a-git-repository)
+
+  `git diff --stat SHA1 SHA2`
+ the SHAs can actually be branch names as in `git diff --stat master dev`
 
 - Sometimes (sometimes) ___line ending differences___ occur in the working tree that one can't stash, reset [etc](http://stackoverflow.com/questions/21122094/git-line-endings-cant-stash-reset-and-now-cant-rebase-over-spurious-line-en). Then (__ONLY__ if you understand what the commands bellow are doing)
 
@@ -107,3 +108,7 @@ The commands bellow are typed in the msysgit Bash window.
 				diff = auto
 				interactive = auto
 				status = auto
+
+- A [handy way](http://stackoverflow.com/a/785534/281545) to __delete all `.pyc` files__ from the git-bash command line:
+
+  `find . -name "*.pyc" -exec rm {} \;`
