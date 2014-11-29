@@ -2,9 +2,6 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
  rejecting commits that do not conform - and probably remotely deleting your
  saved games. You've been warned.
 
-First of all, style rules apply only to **new code**. Let's not waste time
- making the tens of thousands of lines of existing code a little prettier.
-
 * Follow [PEP 8](http://legacy.python.org/dev/peps/pep-0008/).
  Readability counts.
 * New code should conform to the PEP8 79 characters
