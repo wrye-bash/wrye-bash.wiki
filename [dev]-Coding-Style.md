@@ -4,18 +4,17 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 
 * Follow [PEP 8](http://legacy.python.org/dev/peps/pep-0008/).
  Readability counts.
-* New code should conform to the PEP8 79 characters
+* Wrap your code: new code should conform to the PEP8 79 characters
  rule- [discussion](https://github.com/wrye-bash/wrye-bash/issues/74).
-* Do not follow PEP8 2 newlines between classes - _one_ newline
+* Whitespace: do not follow PEP8 two newlines between classes guideline - _one_ newline
  (existing convention + we really can't make the files even bigger). 
  _Do follow PEP8_ on the rest on newlines (including avoiding them as hell). 
- If you miss blank lines consider helper methods. All files should end in 
+ If you miss blank lines time to consider helper methods. All files should end in 
  **one** newline
  ([see also](https://stackoverflow.com/questions/729692/why-should-files-end-with-a-newline)).
-* No trailing spaces.
+ No trailing spaces.
 * Don't copy/paste code. _Extract methods_.
-* No silly comments - but _do comment your code_. Refer back to PEP 8 on
- what to comment.
+* _Do comment your code_. Refer back to PEP 8 on what to comment.
 * Spell check.
 * Prepend unused variables with an underscore (see
  [here](http://stackoverflow.com/questions/5477134/how-can-i-get-around-declaring-an-unused-variable-in-a-for-loop)).
@@ -27,3 +26,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
  [`six.py`](https://pypi.python.org/pypi/six) might be an option we might consider.
 * All Python files shebangs should be universally portable.
  Use this: `#!/usr/bin/env python`.
+
+Note on `globals()` and co: forbidden. Used in places in the code (most
+ notably in the patcher dialog and in liblo and co) but this is not to be imitated
+and actually those uses must be revisited.
