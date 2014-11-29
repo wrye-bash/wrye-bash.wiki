@@ -2,10 +2,10 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
  rejecting commits that do not conform - and probably remotely deleting your
  saved games. You've been warned.
 
-* Follow [PEP 8](http://legacy.python.org/dev/peps/pep-0008/).
- Readability counts.
+* Follow [PEP 8](http://legacy.python.org/dev/peps/pep-0008/),
+ readability counts.
 * Wrap your code: new code should conform to the PEP8 79 characters
- rule- [discussion](https://github.com/wrye-bash/wrye-bash/issues/74).
+ rule - [discussion](https://github.com/wrye-bash/wrye-bash/issues/74).
 * Whitespace: do not follow PEP8 two newlines between classes guideline - _one_ newline
  (existing convention + we really can't make the files even bigger). 
  _Do follow PEP8_ on the rest on newlines (including avoiding them as hell). 
@@ -22,7 +22,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
  variables. Do not name your variable `file`. Name it `file_`.
 * `_` in general is reserved for the translation function or an undefined
  variable as python sometimes uses it in iterations.
-* Where possible, write Python 3 compatible. Ask a developer if unsure, as
+* Where possible, write Python 3 compatible code. Ask a developer if unsure, as
  [`six.py`](https://pypi.python.org/pypi/six) might be an option we might consider.
 * All Python files shebangs should be universally portable.
  Use this: `#!/usr/bin/env python`.
