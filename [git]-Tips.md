@@ -28,8 +28,6 @@ The commands bellow are typed in the msysgit Bash window.
   ```
   Now just issue `git crlf` in git bash.
 
-- [Github Secrets] (https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
-
 - #####Recovering from a (mild) upstream rebase
 
   I had to recover from an upstream rebase (the #78) and I hadn't done this before. `git pull` by default force updates the local refs to the remote branches.
@@ -45,18 +43,17 @@ The commands bellow are typed in the msysgit Bash window.
 
 - #####Clear (aka prune) deleted remote branches
 
-		$ git remote prune origin   --dry-run
-		* [would prune] origin/Metallicow-wx3-0-Classic-Phoenix
-		* [would prune] origin/develop
-		refs/remotes/origin/HEAD will become dangling!
-		* [would prune] origin/lojack-remove-updater
-		# ...
-		$ git remote prune origin
-		$ git remote set-head origin -a
-		origin/HEAD set to dev
-
-  Don't be scared by _refs/remotes/origin/HEAD will become dangling_. This is [the default branch on the remote](http://stackoverflow.com/questions/8839958/how-does-origin-head-get-set) - that used to be _develop_ (you are about to prune). You want this to point to current default (`dev`) - that's what the last command is about.  
-  In most cases `git pull --prune` would suffice.
+	```
+	$ git remote prune origin --dry-run
+	Pruning origin
+	URL: git@github.com:wrye-bash/wrye-bash.git
+	 * [would prune] origin/lojack-fix-bug-87
+	 * [would prune] origin/lojack-fix-bug-91
+	 * [would prune] origin/lojack-fix-bug-98
+	```
+  `--dry-run` is always a good idea - omit it and go for it. Other solutions described [here](http://stackoverflow.com/a/3184742/281545) - `git branch -rd origin/branchname` would come handy.  
+  In most cases `git pull --prune` would suffice.  
+ To actually delete a _remote branch_ (in github) [use](http://stackoverflow.com/questions/2003505/delete-a-git-branch-both-locally-and-remotely) `git push origin --delete <branchName>`
 
 - #####Alias for running gitk & git gui at once
 
@@ -112,3 +109,5 @@ The commands bellow are typed in the msysgit Bash window.
 - A [handy way](http://stackoverflow.com/a/785534/281545) to __delete all `.pyc` files__ from the git-bash command line:
 
   `find . -name "*.pyc" -exec rm {} \;`
+
+- [Github Secrets] (https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
