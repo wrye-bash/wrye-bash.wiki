@@ -28,6 +28,21 @@ The commands bellow are typed in the msysgit Bash window.
   ```
   Now just issue `git crlf` in git bash.
 
+- #####Copying commit information
+
+  I had to merge an old pull request - after I created a merge commit
+  (with parents the dev branch and the pull request commit)
+  [I issued](http://stackoverflow.com/a/9229393/281545):
+
+      git cherry-pick -m 1 <sha-of-merge-commit> # on dev
+      # `-m 1` specifies parent dev commit
+
+  to cherry pick the merge commit on dev . However, the merge commit
+  had me as the author. [Fix](http://stackoverflow.com/a/10237105/281545):
+
+       git commit -C <sha-of-pull-request-commit> --amend # on dev
+  
+
 - #####Recovering from a (mild) upstream rebase
 
   I had to recover from an upstream rebase (the #78) and I hadn't done this before. `git pull` by default force updates the local refs to the remote branches.
