@@ -14,4 +14,8 @@ Hard max for git hub is 72 chars for the commit message (https://github.com/blog
 
 ###Tips
 
-Commit often, it'll save your butt. When committing fire up the git gui and select lines you want in your commit. Make separate small commits - this way if you want to undo something it is super easy and if conflicts arise it will be much easier to resolve them.
+- Commit often, it'll save your butt. Fire up git gui and _select lines you want in your commit_.
+- Make separate small commits - this way if you want to undo something it 's super easy and
+ if conflicts arise it will be much easier to resolve them.
+- If you are referring to an issue from a commit do not use the issue syntax (`#<num>`) while you
+ push in your private branches and rebase - use it before the final merge. Spams issues.
