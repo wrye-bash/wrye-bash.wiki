@@ -63,6 +63,8 @@ These tag issues that are either rejected or need attention.
 * `duplicate` - Use this when closing an Issue because there is already one open
  covering the same topic.  When closing the Issue, link to the open Issue
  that covers the same thing.
+* `backburner` - Use when closing an issue that is not rejected but won't be
+ touched in the next few releases.
 
 #### Tagging labels
 These labels do not affect the scripts in meta in any way.
@@ -70,6 +72,7 @@ These labels do not affect the scripts in meta in any way.
  A `doc` label may appear in a closed issue that still calls for docs. 
 * `svn` - tags issues transfered from the svn tracker - very useful for
  classification purposes - should not be removed on closed issues.
+* `patcher` - tags issues related to the Bash patch.
 
 Note that a few labels should supersede others. As an example, say a user
  submits a bug report. A dev reviews it, tags it with `bug`.  Later he starts
