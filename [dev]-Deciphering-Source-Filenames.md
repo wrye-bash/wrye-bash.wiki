@@ -18,9 +18,21 @@ Command line arguments definitions and parsing.
 #### bash.py
 Startup code
 
-#### basher.py
-Pretty much all UI classes, user actions (menu commands, etc), default settings. This is one that could use some heavy refactoring.
+#### basher
+Used to be a single file with pretty much all UI classes, user actions
+(menu commands, etc), default settings. Now it is a package - its current
+layout is :
 
+```
+__init.py__       : ex basher.py core, must be further split
+constants.py      : constants, will grow
+*_links.py        : menus and buttons (app_buttons.py)
+links.py          : the initialization functions for menus, defines menu order
+dialogs.py        : subclasses of balt.Dialog (except patcher dialog)
+frames.py         : subclasses of wx.Frame (except BashFrame)
+gui_patchers.py   : the gui patcher classes used by the patcher dialog
+patcher_dialog.py : the patcher dialog
+```
 #### bashmon.py
 Console app, required for Wrye Morph. bashmon is a monitor program which handles requests from Breeze582000's OBSE extension. Current monitor commands are focused exclusively on shapeshifting the player.
 
