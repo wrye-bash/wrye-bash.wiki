@@ -30,3 +30,16 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 Note on `globals()` and co: forbidden. Used in places in the code (most
  notably in the patcher dialog and in liblo and co) but this is not to be imitated
 and actually those uses must be revisited.
+
+#####Underscores:
+
+Use them ! It is very useful in 100k lines of code to specify what class method/attributes 
+are supposed to be used by clients and what is an implementation detail. 
+Plus sorts well in
+the debugger. Unfortunately Bash was not written with encapsulation in mind - new code
+however is. In general:
+
+- Leading underscores in methods and attributes: mark internal class API, wx plumbing
+etc - good code health. Keep in mind that _internal API_ is in the making.
+- Trailing underscores: signal shadowing - bad code health.
+- Leading underscores in _method parameters_: monkey patches, WIP APIs etc - _very_ bad code health.
