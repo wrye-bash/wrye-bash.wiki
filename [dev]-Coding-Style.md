@@ -31,6 +31,8 @@ Note on `globals()` and co: forbidden. Used in places in the code (most
  notably in the patcher dialog and in liblo and co) but this is not to be imitated
 and actually those uses must be revisited.
 
+Variable naming: do _not_ name your local variable or even worse a class attribute _data, items_ or for heaven's sake _list_. If in doubt do a search - if your newly named variable has some 100 occurrences you are doing it wrong. There are a couple thousand occurrences of the word data and half a thousand items in the code. Always choose a descriptive name for your variable/attribute (data ? items ?) and never a widely used python builtin/method.
+
 #####Underscores:
 
 Use them ! It is very useful in 100k lines of code to specify what class method/attributes 
