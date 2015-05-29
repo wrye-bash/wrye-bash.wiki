@@ -1,18 +1,18 @@
 Previously Wrye Bash was packaged with a taglist.txt file for Bash Tag suggestions.  This was only made by the Wrye Bash team at the time of release.  As of 304.3 Wrye Bash was still using the BOSS API and gathering Bash Tags from the following 5 sources.
 
-taglist.txt
-userlist.txt
-masterlist.txt
-Plugin Header
-Manual Bash Tags. Manual bash tags override all 4 of the sources listed above.
+- taglist.txt
+- userlist.txt
+- masterlist.txt
+- Plugin Header
+- Manual Bash Tags. Manual bash tags override all 4 of the sources listed above.
 
 As of 305 Wrye Bash uses the LOOT API and gathers Bash Tags from the following 5 sources.
 
-taglist.yaml
-userlist.yaml
-masterlist.yaml
-Plugin Header
-Manual Bash Tags. Manual bash tags override all 4 of the sources listed above.
+- taglist.yaml
+- userlist.yaml
+- masterlist.yaml
+- Plugin Header
+- Manual Bash Tags. Manual bash tags override all 4 of the sources listed above.
 
 There are no end user scripts or files packaged with the release version of Wrye Bash.  The mktaglist.py file for 304.3 works with the BOSS masterlist.  The mktaglist.py file for 305 or higher works with the BOSS masterlist. Users can attempt to use the mktaglist.py to generate a new taglist however, this is not supported by the Wrye Bash team.  End users are expected to have working knowledge of the BOSS or LOOT API, Python, and be able to make all necessary changes to mktaglist.py when attempting to use it.
 
