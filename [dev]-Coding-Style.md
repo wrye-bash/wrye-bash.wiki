@@ -27,9 +27,9 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 * All Python files shebangs should be universally portable.
  Use this: `#!/usr/bin/env python`.
 
-Note on `globals()` and co: forbidden. Used in places in the code (most
+Note on `globals()` and co: _forbidden_. Used in places in the code (most
  notably in the patcher dialog and in liblo and co) but this is not to be imitated
-and actually those uses must be revisited.
+and actually those uses must be revisited. The liblo one is already pruned.
 
 Variable naming: do _not_ name your local variable (or even worse a class attribute)
 _data, items_ or for heaven's sake _list_. If in doubt do a search - if your newly
@@ -50,3 +50,11 @@ however is. In general:
 etc - good code health. Keep in mind that _internal API_ is in the making.
 - Trailing underscores: signal shadowing - bad code health.
 - Leading underscores in _method parameters_: monkey patches, WIP APIs etc - _very_ bad code health.
+
+#####General:
+
+- Patches with a negative line count will be preferred. _Less code
+more features_ is a great motto.
+- Code wrapping at 79 chars is a measurable code metric - a space after a
+comma is not. Prefer omitting the space than splitting the line.
+
