@@ -55,6 +55,7 @@ etc - good code health. Keep in mind that _internal API_ is in the making.
 
 - Patches with a negative line count will be preferred. _Less code
 more features_ is a great motto.
-- Code wrapping at 79 chars is a measurable code metric - a space after a
+- Code wrapping at 79 chars (and line count) is a measurable code metric - a space after a
 comma is not. Prefer omitting the space than splitting the line.
+- One line of code [equals](https://youtu.be/OSGv2VnC0go?t=45m58s) one sentence in English
 
