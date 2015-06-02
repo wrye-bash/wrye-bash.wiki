@@ -6,7 +6,8 @@ CBash, on the other hand, has access to ALL the mod files at once. Each patcher 
 
 And it's not like CBash couldn't be designed to be a drop in exact replacement for PBash, meaning no duplication of code. But, if that was done, CBash wouldn't be as efficient as it is. The end goal has always been to completely replace PBash with CBash, so the PBash code could be removed completely, and only keep somewhere in a deep dark corner for things like new games (Skyrim?). These plans never worked out quite right, but it's a good goal.
 
-If you want to venture more into this, check out classes "PatchFile" and "CBash_PatchFile" in bosh.py.
+If you want to venture more into this, check out classes "PatchFile" and "CBash_PatchFile" in
+https://github.com/wrye-bash/wrye-bash/blob/dev/Mopy/bash/patcher/patch_files.py.
 
 Re: long FormIds - originally from  DienesToo [here](http://forums.bethsoft.com/topic/1507008-relz-wrye-bash-thread-38/page-3#entry23819993)
 
