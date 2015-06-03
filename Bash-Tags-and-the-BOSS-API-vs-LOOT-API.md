@@ -19,5 +19,3 @@ As with all previous versions there are no end user scripts or files packaged wi
 The mktaglist.py file for 304.3 utilizes the BOSS masterlist.  The mktaglist.py file for 305 or higher utilizes the LOOT masterlist. Users can attempt to use the mktaglist.py to generate a new taglist however, this is not supported by the Wrye Bash team.  End users are expected to have working knowledge of the BOSS or LOOT API, Python, and be able to make all necessary changes to mktaglist.py when attempting to use it.
 
 All future versions of Wrye Bash starting with version 305 will include updated taglist.yaml files.  The same with previous versions new taglist files are not posted anywhere on the GitHub repository or on the Nexus.  The LOOT API will only look for its files therefore files like taglist.txt will be ignored by the API.  However, all BOSS sources are not needed and provide no additional benefit to Wrye Bash since all the same sources are available with LOOT and the LOOT API.
-
-One of the unfortunate consequences of the LOOT API is the virtual redundancy of great programs like the BOSS Userlist Manager.
