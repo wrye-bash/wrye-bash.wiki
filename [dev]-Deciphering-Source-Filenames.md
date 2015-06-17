@@ -1,6 +1,8 @@
 Bash's code is split into a jumble of oddly-named source files.
 This page should help you figure out what's where (originally by
 Lojack [here](http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#entry21320560)).
+Needs more work - as refactoring freezes please add remaining new modules and
+document down to the level of important classes
 
 ###Core Bash
 
@@ -53,6 +55,29 @@ Used to also contain PBash and CBash patchers - those are now into the
 
 [WIP](https://github.com/wrye-bash/wrye-bash/issues/124)
 
+#### cint.py
+CBash Python interface. Defines Python classes as wrappers around the CBash API. It's very hard to read, because it's been written in syntax to maximize performance everywhere possible, using statements like:
+
+`self.formID = FormID.EmptyFormID() if master is None else master.formID if isinstance(master, FormID) else FormID.RawFormID(master) if objectID is None else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path)) else None`
+
+Nuances of Python, statements like this actually evaluate faster than using traditional if/else blocks. Arguably though, just wrap that in parenthesis and Python's implicit line continuation in parenthesis would let you type that in a more readable manner:
+
+```Python
+   self.formID = (FormID.EmptyFormID() if master is None
+                  else master.formID if isinstance(master, formID)
+                  else FormID.RawFormID(master) if objectID is None
+                  else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path))
+                  else None)
+```
+
+Other tricks, like:
+
+`[(attr,reduce(getattr, attr.split('.'), self)) for parentRecord in parentRecords if reduce(getattr, attr.split('.'), self) != reduce(getattr, attr.split('.'), parentRecord)]`
+
+Are just sooo much faster than the "naive" way, it's ridiculous. 
+Contains both Oblivion and Fallout wrappers that should be split out in
+submodules and loaded dynamically.
+
 ### Modules
 
 Some of them should be packages too.
@@ -99,27 +124,6 @@ Some internets communication code/parsing of specific webpages.
 Specifically, parsing a TESNexus page for files available. Since
 items here will be used with the multiprocessing module, it needs
 to not have any dependencies on the rest of Wrye Bash's files.
-
-#### cint.py
-CBash Python interface. Defines Python classes as wrappers around the CBash API. It's very hard to read, because it's been written in syntax to maximize performance everywhere possible, using statements like:
-
-`self.formID = FormID.EmptyFormID() if master is None else master.formID if isinstance(master, FormID) else FormID.RawFormID(master) if objectID is None else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path)) else None`
-
-Nuances of Python, statements like this actually evaluate faster than using traditional if/else blocks. Arguably though, just wrap that in parenthesis and Python's implicit line continuation in parenthesis would let you type that in a more readable manner:
-
-```Python
-   self.formID = (FormID.EmptyFormID() if master is None
-                  else master.formID if isinstance(master, formID)
-                  else FormID.RawFormID(master) if objectID is None
-                  else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path))
-                  else None)
-```
-
-Other tricks, like:
-
-`[(attr,reduce(getattr, attr.split('.'), self)) for parentRecord in parentRecords if reduce(getattr, attr.split('.'), self) != reduce(getattr, attr.split('.'), parentRecord)]`
-
-Are just sooo much faster than the "naive" way, it's ridiculous. 
 
 #### game/oblivion, game/skyrim
 Everything that's game-specific should go in here. Currently, Bash isn't
