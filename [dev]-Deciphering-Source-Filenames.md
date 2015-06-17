@@ -6,9 +6,6 @@ Implements the Bash-specific parser for Wizards. Also implements the UI elements
 #### balt.py
 Common UI classes and other wx-wrapper classes. Examples are the hSizer, vSizer functions, which provide shorthand ways to define sizers and layouts. Other stuff like the askXXX() functions, and button() function. Most of these are thin-wrappers that just provide better default arguments, etc, although there are a few hard hitters, like balt.Tank
 
-#### bapi.py
-Python interface to the BOSS API (a.k.a. BAPI).
-
 #### barb.py
 Backup related code. Handles backing up and restoring settings.
 
@@ -33,7 +30,7 @@ frames.py         : subclasses of wx.Frame (except BashFrame)
 gui_patchers.py   : the gui patcher classes used by the patcher dialog
 patcher_dialog.py : the patcher dialog
 ```
-_Never_ import from this package.
+__Never__ import from this package.
 
 #### bashmon.py
 Console app, required for Wrye Morph. bashmon is a monitor program which handles requests from Breeze582000's OBSE extension. Current monitor commands are focused exclusively on shapeshifting the player.
@@ -80,8 +77,9 @@ Other tricks, like:
 
 Are just sooo much faster than the "naive" way, it's ridiculous. 
 
-#### oblivion.py, skyrim.py
-Everything that's game-specific should go in here. Currently, Bash isn't quite like that, but for Skyrim it is mostly true.
+#### game/oblivion, game/skyrim
+Everything that's game-specific should go in here. Currently, Bash isn't
+quite like that, but for Skyrim it is mostly true.
 
 #### libbsa.py
 Python wrapper for libbsa
