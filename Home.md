@@ -21,6 +21,9 @@ People willing to contribute to the code should read at least:
     <li>
       <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style">[dev] Coding Style</a></strong>
     </li>
+    <li>
+      <strong><a href="/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash">[dev] Set up Pycharm for wrye bash</a></strong>
+    </li>
   </ul>
 
 Content: 
