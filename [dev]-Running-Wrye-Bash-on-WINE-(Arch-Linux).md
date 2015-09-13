@@ -34,7 +34,7 @@ wine: configuration in '/home/utumno/.wine' has been updated.
 Wine cannot find the ncurses library (libncursesw.so.5).****
 ```
 
-Oops - despite those the ![installer run](images/wine/Screenshot_2015-09-12_21-34-13.png). The "C:" paths
+Oops - despite those the installer run ![installer on arch](images/wine/Screenshot_2015-09-12_21-34-13.png). The "C:" paths
 you see specified turns out are created inside the `/home/utumno/.wine/drive_c/` wine dir.
 Wine asked me to install some other packages which I did not do and this may be the root of my problems below. 
 
