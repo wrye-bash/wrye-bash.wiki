@@ -157,8 +157,28 @@ utumno@mrsd-arch ~ $ wine /home/utumno/.wine/drive_c/Python27/pythonw.exe /home/
 ```
 
 I finally saw a Tkinter window - note the stack overflow in `import wx.lib.iewin`- is this the reason it
-was the last time I saw this Tkinter window? The window contained an error on relative paths (finally 
-printed and not saved here) whose fix was to add to the bash.ini absolute paths to the 
+was the last time I saw this Tkinter window? The window contained an error on relative paths
+(misleading - just bash was not prepared to handle linux paths):
+
+```
+testing UAC
+Traceback (most recent call last):
+  File "Wrye Bash Launcher.pyw", line 88, in <module>
+  File "bash\bash.pyo", line 382, in main
+  File "bash\bash.pyo", line 364, in main
+  File "bash\bosh.pyo", line 10435, in initBosh
+  File "bash\bosh.pyo", line 10228, in initDirs
+bash.bolt.BoltError: Error creating required Wrye Bash directories.  Please check the settings for the following paths in your bash.ini, the drive does not exist:
+
+
+A path error was the result of relative paths.  The following paths are causing the errors, however usually a relative path should be fine.  Check your setup to see if you are using symbolic links or NTFS Junctions:
+
+\mnt\win\GAMES\TESIV\Oblivion Mods\Bash Mod Data
+\mnt\win\GAMES\TESIV\Oblivion Mods
+
+```
+
+whose fix was to add to the bash.ini absolute paths to the 
 "C:\" drive where to create the required Bash dirs:
 
 ```
