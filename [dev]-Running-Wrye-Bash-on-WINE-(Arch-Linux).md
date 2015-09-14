@@ -95,7 +95,7 @@ fixme:shell:check_flags Unsupported flags: 0038
 ```
 
 Really not sure about this one (__EDIT__: samba not required for Bash to run just squelches the
-`err:winediag:SECUR32_initNTLMSP ntlm_auth was not found or is outdated`):
+`err:winediag:SECUR32_initNTLMSP ntlm_auth was not found or is outdated`, `lib32-gnutls` not needed either just squelches `err:winediag:schan_imp_init Failed to load libgnutls`):
 
 ```
 [root@mrsd-arch utumno]# pacman -S samba
