@@ -53,11 +53,12 @@ These tag issues that are either rejected or need attention.
 * `review` - Once an issue is ready for review - whether work on it is complete
  or it is a long standing issue (such as a goal) that has reached a point that
  extra pairs of eyes are needed. This is not meant to be left on closed issues.
+* `invalid` - bugs reported that were the user's fault, enhancements already 
+implemented etc
+* `works for me` - Use this when closing a bug report that cannot be reproduced -
+like invalid but may worth revisiting (to mark `invalid`)
 * `wont fix` - Use this when closing a bug report of a real bug, but something
  that we won't fix (usually due to technical reasons).
-* `works for me` - Use this when closing a bug report that cannot be reproduced
-  or a bug that turned invalid. <We might have a label `invalid` (not a bug)
- but I think it is not needed>
 * `rejected` - Use this when closing a feature request that will not be
  implemented or for pull requests that were not merged eventually.
 * `duplicate` - Use this when closing an Issue because there is already one open
