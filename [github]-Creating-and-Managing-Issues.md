@@ -77,6 +77,8 @@ These labels do not affect the scripts in meta in any way.
 * `svn` - tags issues transfered from the svn tracker - very useful for
  classification purposes - should not be removed on closed issues.
 * `patcher` - tags issues related to the Bash patch.
+* `bain` - BAIN
+* `wx` - issues with wx _and only wx_
 
 Note that a few labels should supersede others. As an example, say a user
  submits a bug report. A dev reviews it, tags it with `bug`.  Later he starts
