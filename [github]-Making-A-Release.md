@@ -67,7 +67,10 @@ For commit message use the markdown changelog from meta, adding the Python versi
 
 Note that for the meta/readme repo it may be less commit noise to just squash your commits and merge with FF.
 
-Merge the `rel-` branch back to dev - the changes on the release branch we always want to keep (usually they would be just the changes in the Vesrion History html but also maybe some last minute quick fix, changes that do not affect the users such as build script would qualify).
+Merge the `rel-` branch back to dev - the changes on the release branch we always want
+to keep (usually they would be just the changes in the Version History html but also
+changes that do not affect the users, such as in the build script, would qualify - and there
+is always the chance of some last minute quick fix).
 
 
 ### 6. Create the Downloads
