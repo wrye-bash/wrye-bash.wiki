@@ -1,27 +1,16 @@
-__tl;dr__
+####Setting up your branches
 
-```
-# when ready to merge
-git checkout dev
-git pull # take in upstream changes
-git checkout yourbranch
-git rebase dev # ALWAYS, you may run to conflicts (you would not avoid anyway on merge)
-git checkout dev
-git merge yourbranch [--no-ff] # use --no-ff when you want to preserve the branch - not for
-# trivial branches with a couple of commits
-```
-__Longer version__:
-
-The standard procedure for contributing to the repo is branching off `dev`
+The standard procedure for contributing to the repo is branching off `dev`, wether you do it
+from your fork or you have write rights in wrye-bash/wrye-bash
 
 		git checkout dev # local branch set up to track remotes/origin/dev
 		git checkout -b devname-branchname
 
-In what follows `devname` stands for your devname-* branches but also for fix-* or feature-* branches you're working on _alone_. __Never rebase branches you've pushed and other people have used.__
+`devname` is your username in lowercase
 
-Get in the habit of rebasing your branches over `dev` frequently. This way you take latest fixes/features in, plus, in case conflicts arise<sup>1</sup>, you spot them early when they can be resolved more easily.
-
-___Wrong :___
+Get in the habit of rebasing your branches over `dev` frequently. This way you take latest
+fixes/features in, plus, in case conflicts arise<sup>1</sup>, you spot them early when they
+can be resolved more easily. So if you have:
 
 - Upstream
 
@@ -31,7 +20,33 @@ ___Wrong :___
 
 		dev* A - B  - C
 				       \
-		devname         D
+		devname         D - F
+
+
+To easily rebase:
+```
+git checkout dev
+git pull # take in upstream changes
+```
+
+		dev* A - B  - C - E
+				       \
+		devname         D - F
+
+Issue: `git rebase -i --onto dev C devname` to get:
+
+		dev A - B  - C - E
+				           \
+		devname*             D` - F`
+
+Do this often, even if no changes are made upstream, to cleanup your commits (see our [tips](https://github.com/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Tips) page for setting up an editor). However __never rebase branches you've pushed and other people have used.__
+
+Avoid unnecessary pull requests - just notify one of the releasers team in the relevant issue
+or by mentioning him in a commit note when your branch is ready to be merged.
+
+####Merging to dev (for wrye-bash/releasers)
+
+___Wrong :___
 
 - Merge (`git merge devname --no-ff`):
 
@@ -39,7 +54,7 @@ ___Wrong :___
 					  \ /
 		devname        D
 
-- Pull `development` _that is fetch and merge_ (`git pull`):
+- Pull `dev` _that is fetch and merge_ (`git pull`):
 
 		dev* A -  B - C - D' - E'	 # E' is the merge commit of your local dev branch and upstream one !
 				      \ /
@@ -68,7 +83,20 @@ Then merge devname to dev (if passed review) and push ` A B C E D'` if `D'` is a
 				           \ /
 		devname             D'
 
+__tl;dr__
 
-<sup>1</sup>: mostly due to working on the same code area one of the recent `dev` commits touched, we should avoid this.
+```
+# when ready to merge
+git checkout dev
+git pull # take in upstream changes
+git checkout yourbranch
+git rebase dev # ALWAYS, you may run to conflicts (you would not avoid anyway on merge)
+git checkout dev
+git merge yourbranch [--no-ff] # use --no-ff when you want to preserve the branch - not for
+# trivial branches with a couple of commits
+```
+
+
+<sup>1</sup>: mostly due to working on the same code area as the current `dev` commits.
 
 <sup>2</sup>: this is the point when conflicts may arise - good luck.
