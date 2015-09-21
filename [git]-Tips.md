@@ -1,5 +1,14 @@
 The commands bellow are typed in the msysgit Bash window.
 
+- __[Set up an editor for git Bash](http://stackoverflow.com/a/773973/281545)__
+
+ Do it! It is essential to use git rebase and if you can't use vi you won't be able.
+Essentially you just need to issue :
+
+        git config --global core.editor "'C:/Program Files/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"
+
+ (for Notepad++ for instance) but see [here](http://stackoverflow.com/questions/10564/how-can-i-set-up-an-editor-to-work-with-git-on-windows/773973#773973) for latest updates and more flexible ways.
+
 - __[Show all changed files between two commits](http://stackoverflow.com/a/1552353/281545)__
 
   `git diff --name-only SHA1 SHA2`
