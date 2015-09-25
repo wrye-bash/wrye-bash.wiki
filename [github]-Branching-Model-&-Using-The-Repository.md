@@ -1,5 +1,5 @@
 This page is for summarizing how this repository is to be used by developers and presenting its branching model. [Discussion](https://github.com/Wrye-Bashers/wrye_bash_refactoring/issues/21). It is intended for people who
-have write rights in the repository. If you want to contribute set up a fork and follow a similar scheme in your fork. When ready do not issue a pull request - contact instead a mention of the team in the relevant issue and let
+have write rights in the repository. If you want to contribute set up a fork and follow a similar scheme in your fork. When ready do not issue a pull request - contact instead a member of the team in the relevant issue and let
 them review. Then those branches can be pulled from the fork and integrated with upstream.
 
 ### Branches
