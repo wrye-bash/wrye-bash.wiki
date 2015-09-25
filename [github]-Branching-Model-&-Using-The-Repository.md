@@ -18,7 +18,7 @@ release metadata). The commit's subject should read 'Merge branch 'rel-###' into
 * `issue-*`: Those are semi-transitory branches (issue stands for the issue number, ex `200-argparse`), where two developers can work 
 together. An example would be an owner cherry picking commits from a fork addressing a particular issue - both to
 make them more visible and easier to merge on `dev`. The fork owner may then pull this branch and continue working
-from there. Those branches histories are at the discretion of their owners (in practice they're there to be
+from there. Those branches histories' are at the discretion of their owners (in practice they're there to be
 rebased ;)).
 
 
