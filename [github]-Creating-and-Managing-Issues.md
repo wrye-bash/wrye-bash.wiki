@@ -68,7 +68,8 @@ like invalid but may worth revisiting (to mark `invalid`)
  covering the same topic.  When closing the Issue, link to the open Issue
  that covers the same thing.
 * `backburner` - Use when closing an issue that is not rejected but won't be
- touched in the next few releases.
+ touched in the next few releases. Do not assign a release milestone to those,
+but you can assign them a generic one like 'Code Quality'
 
 #### Tagging labels
 These labels do not affect the scripts in meta in any way.
