@@ -48,10 +48,13 @@ After reviewing a new bug report or feature request, apply the applicable labels
  is for. If the Issue is applicable to all games, put no game label on it.
 
 #### Status labels
-These tag issues that are either rejected or need attention.
- Apart from `review` the rest are meant to tag closed issues.
+These tag issues that are either rejected or need attention. In general when
+closing an issue assign them current release milestone, unless noted otherwise.
+ Apart from `review` the rest are meant to tag closed issues, except for instance
+`regression`. 
 * `regression` - a bug that occurred in the dev branch and hopefully fixed before
-hitting master
+hitting master. Ideally those should not even be reported, but users do sometimes,
+and sometimes it's needed (when it proves a hard nut).
 * `needinfo`: maybe valid may be not - close it. Do not assign it a milestone till
 the info comes and you reopen
 * `review` - Once an issue is ready for review - whether work on it is complete
@@ -60,7 +63,7 @@ the info comes and you reopen
 * `invalid` - bugs reported that were the user's fault, enhancements already 
 implemented etc
 * `works for me` - Use this when closing a bug report that cannot be reproduced -
-like invalid but may worth revisiting (to mark `invalid`)
+like invalid but may worth revisiting (to mark `invalid`).
 * `wont fix` - Use this when closing a bug report of a real bug, but something
  that we won't fix (usually due to technical reasons).
 * `rejected` - Use this when closing a feature request that will not be
