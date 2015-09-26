@@ -1,4 +1,8 @@
-The commands bellow are typed in the msysgit Bash window.
+The commands are typed in the msysgit Bash window.
+
+- __[Compare two commits in gitk](http://stackoverflow.com/a/17549542/281545)__
+
+  ![gitk compare commits](http://i.stack.imgur.com/ovd60.jpg)
 
 - __[Set up an editor for git Bash](http://stackoverflow.com/a/773973/281545)__
 
