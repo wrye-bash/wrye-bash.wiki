@@ -91,13 +91,6 @@ Note that a few labels should supersede others. As an example, say a user
  tags the issue with `review`.  Someone else merges the work into `dev`,
  removes the `review` label, and closes the issue.
 
-Essentially, the only labels that should be left on closed issues are:
-* `bug` or `enhancement`.
-* `oblivion`, `skyrim`, `fallout`, `fnv` as applicable.
-* `duplicate`, `wont fix`, `works for me`, `rejected` for bugs or enhancements
- that will not be fixed or implemented.
-* `svn` or `docs` if applicable (the latter not for long ideally).
-
 #### Milestone usage
 Milestones will be used to track groups of Issues and work towards releases.
  For example, working towards a  305 release we should have a 305 Milestone.
