@@ -52,7 +52,8 @@ These tag issues that are either rejected or need attention.
  Apart from `review` the rest are meant to tag closed issues.
 * `regression` - a bug that occurred in the dev branch and hopefully fixed before
 hitting master
-* `needinfo`: maybe valid may be not - close it
+* `needinfo`: maybe valid may be not - close it. Do not assign it a milestone till
+the info comes and you reopen
 * `review` - Once an issue is ready for review - whether work on it is complete
  or it is a long standing issue (such as a goal) that has reached a point that
  extra pairs of eyes are needed. This is not meant to be left on closed issues.
