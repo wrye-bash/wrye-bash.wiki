@@ -4,12 +4,11 @@ References : The following page ( at time of posting ) is comprised of extracts 
 [STEP project WIKI - Mod Organizer - Third party programs](http://wiki.step-project.com/Guide:Mod_Organizer#Third_Party_Programs)
 
 
-When you use Mod Organizer ( MO ), all other programs that work with mods ( i.e., BOSS, Wrye Bash, Skyrim Launcher, SkyEdit, Creation Kit, etc. ) should be started from inside MO. The same is true for all launchers you may use ( e.g., SKSE, SBW ). Some of the well-known tools for the games supported by MO are automatically detected and added to your list of executables.
+When you use Mod Organizer ( MO ), all other programs that work with mods ( i.e., BOSS, Wrye Bash, Skyrim Launcher, SkyEdit, Creation Kit, etc. ) should be started from inside MO. The same is true for all launchers you may use ( e.g., SKSE, SBW ).
 
-Other tools must be added manually. To launch a game after it has been added to MO's list of executables, select the application from the drop-down list on the top right and click Run.
+Some of the well-known tools for the games supported by MO are automatically detected and added to your list of executables .. Other tools must be added manually. To launch a tool after it has been added to MO's list of executables, select the application from the drop-down list on the top right and click Run.
 
-* When you open MO's Modify Executables dialog by clicking the gears button, several fields present themselves:
-
+* To open MO's Modify Executables dialog by click the gears button, several fields then present themselves:
   * Title - This is the name for this application as displayed in the drop-down menu. You may use whatever name you wish.
   * Binary - The full path to the executable to run. Only files that end on .exe or .bat are executables! Other files like .jar or .py require an interpreter (e.g., Java, Python). In those cases you set up the interpreter as the binary here.
   * Start In - This is the working directory for the application. You can usually leave this empty. If you're running a .jar/.py file you may have to set this to the path of the .jar/.py file for it to work correctly.
