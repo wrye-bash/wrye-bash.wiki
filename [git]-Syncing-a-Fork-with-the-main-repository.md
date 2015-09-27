@@ -22,7 +22,9 @@ git remote add upstream https://github.com/wrye-bash/wrye-bash.git
 
 #### 1. Pull updates from upstream
 
-`git fetch upstream`
+```
+git fetch upstream
+```
 
 Fire up `gitk --all &` and have a look at the `remote\upstream\<branch>` that git Bash reported fetched.
 
