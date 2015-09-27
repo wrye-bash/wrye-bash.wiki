@@ -1,8 +1,11 @@
-Reporting Bugs: Try to give us enough information to diagnose your problem. The following information is useful to us:
+Reporting Bugs: Try to give us enough information to diagnose your problem. 
+The following information is useful to us:
 
-* What version of Wrye Bash are you using? If you're using a development version, be sure to include the commit SHA. Are you using Python Wrye Bash, or Wrye Bash Stand Alone exe ( WBSA ).
+* What version of Wrye Bash are you using? If you're using a development version, be sure to include the commit SHA.
+Are you using Python Wrye Bash, or Wrye Bash Stand Alone exe ( WBSA ) ?
 
-* What are all the symptoms? Be sure to include what you did (step-by-step is helpful), what you expected, and what happened.
+* What are all the symptoms? Be sure to include what you did (step-by-step is helpful),
+what you expected, and what happened.
 
 * What do you see? Error messages are very valuable to us.
 
