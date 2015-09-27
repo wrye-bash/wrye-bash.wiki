@@ -76,7 +76,7 @@ on a clean tre - refresh gitk (hit F5) before any `reset --hard` __there is no g
 
 Push your new local 200-argparse branch to your origin - almost always a force push in this case
 
-  In practice, you really only need to rebase the branches that you are working with at this time.  Usually this means rebase `dev` on upstream's `dev`, and then rebase your branches you're working on.
+  In practice, you really only need to rebase the branches that you are working with at this time.  Usually this means rebase `dev` on upstream's `dev`, and then rebase your branches.
 
 #### 4. Rebase your branches
 
