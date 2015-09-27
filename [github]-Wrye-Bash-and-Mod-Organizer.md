@@ -1,0 +1,1 @@
+Using Wrye Bash with Mod Organizer - http://www.nexusmods.com/skyrim/mods/1334/?
