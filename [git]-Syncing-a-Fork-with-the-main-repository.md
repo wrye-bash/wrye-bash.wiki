@@ -59,20 +59,20 @@ perform these extra steps:
 
 1. Checkout a new branch over your local branch just for backup purposes (you may omit this step)
 
-  ![clipboard02](https://cloud.githubusercontent.com/assets/1365079/10123058/e84dc04e-652d-11e5-9e7a-afc03032a9c3.jpg)
+  ![clipboard02](images/fork-guide/Clipboard02.jpg)
 
 2. checkout your local branch (step above omitted)
 
-  ![clipboard03](https://cloud.githubusercontent.com/assets/1365079/10123075/35418e62-652e-11e5-8f5b-44c75e362b8a.jpg)
+  ![clipboard03](images/fork-guide/Clipboard03.jpg)
 
 3. Right click on the upstream branch and choose Reset 200-argparse branch to here > Hard (_be sure to do this
 on a clean tre - refresh gitk (hit F5) before any `reset --hard` __there is no gong back___).
 
- ![clipboard05](https://cloud.githubusercontent.com/assets/1365079/10123096/06c635aa-652f-11e5-95e0-917c45537fdd.jpg)
+ ![clipboard05](images/fork-guide/Clipboard05.jpg)
 
 4. Done:
 
-  ![clipboard08](https://cloud.githubusercontent.com/assets/1365079/10123110/95d042e0-652f-11e5-9c7a-593f8d48722f.jpg)
+  ![clipboard08](images/fork-guide/Clipboard08.jpg)
 
 Push your new local 200-argparse branch to your origin - almost always a force push in this case
 
