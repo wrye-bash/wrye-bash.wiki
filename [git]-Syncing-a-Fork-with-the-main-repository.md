@@ -75,7 +75,7 @@ perform these extra steps:
   ![clipboard03](images/fork-guide/Clipboard03.jpg)
 
 3. Right click on the upstream branch and choose Reset 200-argparse branch to here > Hard (_be sure to do this
-on a clean tre - refresh gitk (hit F5) before any `reset --hard` __there is no gong back___).
+on a clean tre - refresh gitk (hit F5) before any `reset --hard` __there is no going back___).
 
  ![clipboard05](images/fork-guide/Clipboard05.jpg)
 
