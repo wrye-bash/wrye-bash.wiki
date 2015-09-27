@@ -47,4 +47,4 @@ Content:
     *   **[[z git svn] Working with git svn fetching the svn commits](/wrye-bash/wrye-bash/wiki/%5Bz-git-svn%5D-Working-with-git-svn---fetching-the-svn-commits)**
     *   **[[z git svn] Working with git svn pushing your work (draft)](/wrye-bash/wrye-bash/wiki/%5Bz-git-svn%5D-Working-with-git-svn---pushing-your-work-(draft))**
 *   **misc:**
-    *   **[Wrye Bash and Mod Organizer](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Wrye-Bash-and-Mod-Organizer)**
+    *   **[Wrye Bash and Mod Organizer](/wrye-bash/wrye-bash/wiki/Wrye-Bash-and-Mod-Organizer)**
