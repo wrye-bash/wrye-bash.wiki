@@ -54,14 +54,14 @@ Finally, you can push the updated `dev` branch to your fork.
 To be completely synced with `wrye-bash/wrye-bash`, you need to rebase every branch that exists locally and tracks
 an upstream branch (that had new commits fetched) in this way.
 
-If one of the upstream branches (say a `devname-` branch you track) had its history rewritten you may want to
+If one of the upstream branches (say `200-argparse`) had its history rewritten you may want to
 perform these extra steps:
 
 1. Checkout a new branch over your local branch just for backup purposes (you may omit this step)
 
   ![clipboard02](https://cloud.githubusercontent.com/assets/1365079/10123058/e84dc04e-652d-11e5-9e7a-afc03032a9c3.jpg)
 
-2. checkout your local branch (in this case `200-argparse`)
+2. checkout your local branch (step above omitted)
 
   ![clipboard03](https://cloud.githubusercontent.com/assets/1365079/10123075/35418e62-652e-11e5-8f5b-44c75e362b8a.jpg)
 
