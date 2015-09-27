@@ -6,7 +6,9 @@ References : The following page ( at time of posting ) is comprised of extracts 
 
 When you use Mod Organizer ( MO ), all other programs that work with mods ( i.e., BOSS, Wrye Bash, Skyrim Launcher, SkyEdit, Creation Kit, etc. ) should be started from inside MO. The same is true for all launchers you may use ( e.g., SKSE, SBW ).
 
-Some of the well-known tools for the games supported by MO are automatically detected and added to your list of executables .. Other tools must be added manually. To launch a tool after it has been added to MO's list of executables, select the application from the drop-down list on the top right and click Run.
+Some of the well-known tools for the games supported by MO are automatically detected and added to your list of executables .. Other tools must be added manually.
+
+To launch a tool after it has been added to MO's list of executables, select the application from the drop-down list on the top right of MO and click Run.
 
 * To open MO's Modify Executables dialog click the gears button, several fields then present themselves:
   * Title - This is the name for this application as displayed in the drop-down menu. You may use whatever name you wish.
