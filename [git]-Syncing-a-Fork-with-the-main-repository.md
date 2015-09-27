@@ -45,9 +45,10 @@ and choose 'Reset dev branch to here' > Hard (dev must be checked out - be sure 
 Then pull.
 
 Finally, you can push the updated `dev` branch to your fork.
-
-`git checkout dev # if not already`
-`git push origin dev # origin is your fork`
+```
+git checkout dev # if not already
+git push origin dev # origin is your fork
+```
 
 #### 3. Update other upstream branches
 
