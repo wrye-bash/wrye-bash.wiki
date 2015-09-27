@@ -24,6 +24,7 @@ This step only needs to be performed once.  After you have the remotes set up pr
 ```
 git remote add upstream https://github.com/wrye-bash/wrye-bash.git
 ```
+Now you need to perform steps 1-4 _in order_.
 
 #### 1. Pull updates from upstream
 
@@ -39,7 +40,7 @@ You now must sync your local `dev` branch with the upstream one - if you have no
 on your local dev this is as simple as:
 ```
 git checkout dev
-git pull upstream dev # will fast forward merge your (clean) local dev to upstream/dev
+git pull upstream dev # will fast-forward merge your (clean) local dev to upstream/dev
 ```
 You can issue above two commands instead of fetch if your dev is clean - be sure to always look at the tree with gitk
 _If however you have committed in your local dev __do not issue `git pull` as above___. First repair your local dev:
@@ -93,7 +94,7 @@ initially branched off of (usually `dev` but if you branched off a branch that w
 be sure to first rebase the local branch that tracks it).  For example, if you had a branched called `me-190-sizers`, you would first switch to the branch, then rebase, and force push to your fork.  In this case, a forced push is almost always required, because your local copy will now contain new commits from `dev`.
 
     git checkout me-190-sizers
-    git rebase --interactive dev # time to clean up - read up on the wiki - dev updated in step 2
+    git rebase --interactive dev # time to clean up - local dev updated in step 2
     git push -f origin me-190-sizers
 
 Another example - if you had a branch based on `utumno-wip` and this branch was rewritten upstream and you
