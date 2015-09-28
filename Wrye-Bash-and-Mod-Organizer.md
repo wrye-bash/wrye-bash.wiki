@@ -1,7 +1,9 @@
-Using Wrye Bash with Mod Organizer - http://www.nexusmods.com/skyrim/mods/1334/
+Using Wrye Bash with Mod Organizer
 
-References : The following page ( at time of posting ) is comprised of extracts from
-[STEP project WIKI - Mod Organizer - Third party programs](http://wiki.step-project.com/Guide:Mod_Organizer#Third_Party_Programs)
+References : 
+
+a) Mod Organizer - http://www.nexusmods.com/skyrim/mods/1334/
+b) [STEP project WIKI - Mod Organizer - Third party programs](http://wiki.step-project.com/Guide:Mod_Organizer#Third_Party_Programs)
 
 
 When you use Mod Organizer ( MO ), all other programs that work with mods ( i.e., BOSS, Wrye Bash, Skyrim Launcher, SkyEdit, Creation Kit, etc. ) should be started from inside MO. The same is true for all launchers you may use ( e.g., SKSE, SBW ).
