@@ -56,12 +56,13 @@ ___Wrong :___
 
 - Pull `dev` _that is fetch and merge_ (`git pull`):
 
+				         E ---  
+				       /      \
 		dev* A -  B - C - D' - E'	 # E' is the merge commit of your local dev branch and upstream one !
-				      \ /
-		devname        D
+				       \ /
+		devname         D
 		
-So that's a mess - you just rewrote the `dev` history to diverge from the upstream - no `E` commit anymore, and you
-would have to force push - happily this is forbidden.
+So that's a mess.
 
 ___Correct way :___
 
@@ -73,8 +74,8 @@ After those you have
 
 	A - B - C - E
 		         \
-		          D`	# notice the ` - it is not the D commit anymore, but has the same changes
-
+		          D'	# notice the ' - it is not the D commit anymore, but has the same changes
+		            	# plus any conflict resolution
 
 your branch is "rebased"<sup>2</sup> on the HEAD of `dev` - hence this command's name.
 
