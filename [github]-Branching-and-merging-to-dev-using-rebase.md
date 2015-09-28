@@ -60,7 +60,8 @@ ___Wrong :___
 				      \ /
 		devname        D
 		
-So that's a mess.
+So that's a mess - you just rewrote the `dev` history to diverge from the upstream - no `E` commit anymore, and you
+would have to force push - happily this is forbidden.
 
 ___Correct way :___
 
@@ -72,7 +73,7 @@ After those you have
 
 	A - B - C - E
 		         \
-		          D'	# notice the ' - it is not the D commit anymore, but has the same changes
+		          D`	# notice the ` - it is not the D commit anymore, but has the same changes
 
 
 your branch is "rebased"<sup>2</sup> on the HEAD of `dev` - hence this command's name.
@@ -90,7 +91,7 @@ __tl;dr__
 git checkout dev
 git pull # take in upstream changes
 git checkout yourbranch
-git rebase dev # ALWAYS, you may run to conflicts (you would not avoid anyway on merge)
+git rebase dev # ALWAYS, you may run to conflicts (you would not avoid anyway)
 git checkout dev
 git merge yourbranch [--no-ff] # use --no-ff when you want to preserve the branch - not for
 # trivial branches with a couple of commits
