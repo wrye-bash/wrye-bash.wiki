@@ -3,6 +3,7 @@ Using Wrye Bash with Mod Organizer
 References : 
 
 a) Mod Organizer - http://www.nexusmods.com/skyrim/mods/1334/
+
 b) [STEP project WIKI - Mod Organizer - Third party programs](http://wiki.step-project.com/Guide:Mod_Organizer#Third_Party_Programs)
 
 
