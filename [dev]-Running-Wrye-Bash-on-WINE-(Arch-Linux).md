@@ -1,7 +1,7 @@
-Latest [wip built](https://github.com/wrye-bash/wrye-bash/tree/utumno-163-wip)
-runs on WINE and I post this to detail my experience.
+Commits after [this merge](https://github.com/wrye-bash/wrye-bash/commit/124f314100e32a18cb3c339a17f6c434e48295f8)
+run on WINE and I post this to detail my experience.
 
-**DISCLAIMER**: I am a complete WINE newbie and the info below is copy pasted from a wonky terminal. Will redo this and clear it up but I find this info useful and certainly wine experts will make much more of it than me.
+**DISCLAIMER**: I am a complete WINE newbie and the info below is copy pasted from a wonky terminal.
 
 ####Install WINE
 
@@ -73,8 +73,10 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 
 ####Run Bash
-Make sure you are running from https://github.com/wrye-bash/wrye-bash/tree/utumno-163-wip- clone
-the repo and checkout this branch. Commits before <https://github.com/wrye-bash/wrye-bash/commit/9ac4dc5c448091d1603a398587b910c72b3ca6d0> would not run on WINE while commit 
+Make sure you are running from 
+https://github.com/wrye-bash/wrye-bash/commit/124f314100e32a18cb3c339a17f6c434e48295f8 onwards.
+Commits before https://github.com/wrye-bash/wrye-bash/commit/1a7f12bb2ff1b6aa846593fed592d69c205e2251 would not run on WINE while commit https://github.com/wrye-bash/wrye-bash/commit/e10ca695076e24e306511fa0dd3b697e0eea0146 fixes some problems I run
+across on first run.
  
 
 - First hiccup - liblo:
@@ -203,24 +205,6 @@ fixme:msvcrt:__clean_type_info_names_internal (0xcb39b58) stub
 ...
 ```
 
-####Run Bash from the Standalone
-
-Running Bash from the standalone is certainly possible but you lose the ability to edit the code - below i run it in a wine x32 prefix which did not help solving the broken stuff
-
-```
-$ WINEPREFIX=~/.wine32/ wine Wrye\ Bash.exe -o /mnt/win/GAMES/TESIV/Oblivion
-Wine cannot find the ncurses library (libncursesw.so.5).
-fixme:ole:RemUnknown_QueryInterface No interface for iid {00000019-0000-0000-c000-000000000046}
-4:16:02 AM: Debug: src/helpers.cpp(140): 'CreateActCtx' failed with error 0x00000103 (no more data available.).
-fixme:shell:check_flags Unsupported flags: 0024
-fixme:shell:check_flags Unsupported flags: 0038
-[2015-09-24 04:16:03.055115] [0x90000000] [trace]   Getting path to %LOCALAPPDATA%.
-fixme:msvcrt:MSVCRT__wsopen_s : pmode 0x01ff ignored
-fixme:ole:RemUnknown_QueryInterface No interface for iid {00000019-0000-0000-c000-000000000046}
-fixme:commctrl:TaskDialogIndirect 0x2187470, 0x213a508, 0x213a558, 0x213a5a8
-fixme:commctrl:TaskDialogIndirect dwCommonButtons=1 uType=0 ret=1
-```
-
 
 ####Broken
 
@@ -239,6 +223,24 @@ fixme:commctrl:TaskDialogIndirect dwCommonButtons=1 uType=0 ret=1
 
 - Other things that depend on comtypes do not work - see #240. Preferably add a patch in
 your report.
+
+####Run Bash from the Standalone
+
+Running Bash from the standalone is certainly possible but you lose the ability to edit the code - below i run it in a wine x32 prefix which did not help solving the broken stuff
+
+```
+$ WINEPREFIX=~/.wine32/ wine Wrye\ Bash.exe -o /mnt/win/GAMES/TESIV/Oblivion
+Wine cannot find the ncurses library (libncursesw.so.5).
+fixme:ole:RemUnknown_QueryInterface No interface for iid {00000019-0000-0000-c000-000000000046}
+4:16:02 AM: Debug: src/helpers.cpp(140): 'CreateActCtx' failed with error 0x00000103 (no more data available.).
+fixme:shell:check_flags Unsupported flags: 0024
+fixme:shell:check_flags Unsupported flags: 0038
+[2015-09-24 04:16:03.055115] [0x90000000] [trace]   Getting path to %LOCALAPPDATA%.
+fixme:msvcrt:MSVCRT__wsopen_s : pmode 0x01ff ignored
+fixme:ole:RemUnknown_QueryInterface No interface for iid {00000019-0000-0000-c000-000000000046}
+fixme:commctrl:TaskDialogIndirect 0x2187470, 0x213a508, 0x213a558, 0x213a5a8
+fixme:commctrl:TaskDialogIndirect dwCommonButtons=1 uType=0 ret=1
+```
 
 
 ####Appendix: fix wine warnings
