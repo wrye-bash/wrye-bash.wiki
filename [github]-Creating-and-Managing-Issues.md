@@ -84,6 +84,7 @@ These labels do not affect the scripts in meta in any way.
 * `patcher` - tags issues related to the Bash patch.
 * `bain` - BAIN
 * `wx` - issues with wx _and only wx_
+* `wine` - issues related to running Bash on WINE
 
 Note that a few labels should supersede others. As an example, say a user
  submits a bug report. A dev reviews it, tags it with `bug`.  Later he starts
