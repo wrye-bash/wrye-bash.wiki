@@ -23,4 +23,6 @@ before wx has taken over the launcher will crash on its face - meaning no consol
 outpout *at all*. You are in for a world of pain -
 see the @Supierce issue mentioned in the post above and in previous 20 posts.
 
+See also the comments by Lojack at [issue 67](https://github.com/wrye-bash/wrye-bash/issues/67#issuecomment-145300012)
+
   [1]: http://forums.bethsoft.com/topic/1525110-wrye-bash-thread-104/page-6#entry24308780
