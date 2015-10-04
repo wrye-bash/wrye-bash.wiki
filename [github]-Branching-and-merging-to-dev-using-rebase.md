@@ -44,6 +44,8 @@ Do this often, even if no changes are made upstream, to cleanup your commits (se
 Avoid unnecessary pull requests - just notify one of the releasers team in the relevant issue
 or by mentioning them in a commit note when your branch is ready to be merged.
 
+<br/>
+
 ####Merging to dev (for wrye-bash/releasers)
 
 _Never_ merge pull requests to dev - _always_ rebase merge. That keeps exactly and only the needed history, produces 
