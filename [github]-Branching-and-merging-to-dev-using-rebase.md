@@ -46,6 +46,13 @@ or by mentioning him in a commit note when your branch is ready to be merged.
 
 ####Merging to dev (for wrye-bash/releasers)
 
+_Never_ merge pull requests to dev - _always_ rebase merge. That keeps exactly and only the needed history, produces 
+a clean tree topology and _puts the code merged to context_ as pull requests are usually reviewed when merged not
+when submitted.
+
+A mixed up tree leads to _real bugs_ as for instance 305 displaying its version number as 304.4. So be sure to grok
+what follows:
+
 ___Wrong :___
 
 - Merge (`git merge devname --no-ff`):
