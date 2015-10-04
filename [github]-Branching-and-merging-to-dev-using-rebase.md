@@ -1,6 +1,6 @@
 ####Setting up your branches
 
-The standard procedure for contributing to the repo is branching off `dev`, wether you do it
+The standard procedure for contributing to the repo is branching off `dev`, whether you do it
 from your fork or you have write rights in wrye-bash/wrye-bash
 
 		git checkout dev # local branch set up to track remotes/origin/dev
@@ -42,7 +42,7 @@ Issue: `git rebase -i --onto dev C devname` to get:
 Do this often, even if no changes are made upstream, to cleanup your commits (see our [tips](https://github.com/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Tips) page for setting up an editor). However __never rebase branches you've pushed and other people have used.__
 
 Avoid unnecessary pull requests - just notify one of the releasers team in the relevant issue
-or by mentioning him in a commit note when your branch is ready to be merged.
+or by mentioning them in a commit note when your branch is ready to be merged.
 
 ####Merging to dev (for wrye-bash/releasers)
 
@@ -81,8 +81,8 @@ After those you have
 
 	A - B - C - E
 		         \
-		          D'	# notice the ' - it is not the D commit anymore, but has the same changes
-		            	# plus any conflict resolution
+		          D'	# notice the ' - it is not the D commit anymore, but has
+		            	# the same changes plus any conflict resolution
 
 your branch is "rebased"<sup>2</sup> on the HEAD of `dev` - hence this command's name.
 
