@@ -1,5 +1,7 @@
-This page is for summarizing how this repository is to be used by developers and presenting its branching model. [Discussion](https://github.com/Wrye-Bashers/wrye_bash_refactoring/issues/21). It is intended for people who
-have write rights in the repository. If you want to contribute set up a fork and follow a similar scheme in your fork. When ready do not issue a pull request - contact instead a member of the team in the relevant issue and let
+This page is for summarizing how this repository is to be used by developers and presenting its branching model. 
+It is intended for people who have write rights in the repository, or contributors and testers who need to grok
+what's going on where. If you want to contribute set up a fork and follow a similar scheme in your fork. When ready
+do not issue a pull request - contact instead a member of the team in the relevant issue and let
 them review. Then those branches can be pulled from the fork and integrated with upstream.
 
 ### Branches
@@ -43,3 +45,5 @@ In short
 <sup>1</sup>: of course you can and should branch off from wherever you want locally and even publish those local branches as `devname-*` ones.
 
 <sup>2</sup>: Yes if someone is assigned the related issue, works alone and has said so in the issue comments - if many people are working on the same fix/feature then No.
+
+[Discussion](https://github.com/Wrye-Bashers/wrye_bash_refactoring/issues/21). 
