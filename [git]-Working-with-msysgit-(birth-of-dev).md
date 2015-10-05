@@ -60,6 +60,7 @@ This stuff can also be done via the console but better safe than sorry - as the 
 
 ![rebase result](images/10 reset HARD result.jpg)
 
-Finally push. Did it via the gui this time - notice the force checkbox for master:
+Finally push. Did it via the gui this time - notice the force checkbox for master, for the first and last
+time _evah_:
 
 ![rebase result](images/11 PUSH FORCE.jpg)
