@@ -34,8 +34,8 @@ It's basically very close to the default but I do recommend you copy that over a
 this is the single most needed file you need to copy over - that is the formatting rules used for the code.
 You still have to hand edit wraps manually as seen in the code.
 - workspace.xml:
-is not versioned - you won't see it in the compare. This is your local settings (such as window
-sizes etc) - you keep those of course.
+is not versioned - you won't see it in the compare. This is your local settings (such as your local
+run configurations, opened files and their display state etc) - you keep those of course.
 - dictionaries:
 copy this over - a (crude but correct) script for merging pycharm dictionaries is here:
 https://github.com/Utumno/wrye-bash-pycharm/blob/26c3f68e52d522ec66a079f36003d6b5496a9fc5/merge%20dicts.py. Bash has a lot of stuff (like record names,
