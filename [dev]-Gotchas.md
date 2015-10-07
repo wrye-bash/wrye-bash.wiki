@@ -25,4 +25,28 @@ see the @Supierce issue mentioned in the post above and in previous 20 posts.
 
 See also the comments by Lojack at [issue 67](https://github.com/wrye-bash/wrye-bash/issues/67#issuecomment-145300012)
 
+Basically what crashes Bash to desktop on boot is
+`C:\path\to\Mopy>c:\_\Python27\pythonw.exe "Wrye Bash Launcher.pyw"`
+when there is a print + a flush before binding the stdout/stderr, as in:
+
+```python
+@@ -273,11 +273,13 @@ def dump_environment():
+ # Main ------------------------------------------------------------------------
+ def main():
+     bolt.deprintOn = opts.debug
+     if len(extra) > 0:
+         return
++    print 'CRASH'
+
++    sys.stdout.flush()
+     # useful for understanding context of bug reports
+     if opts.debug or hasattr(sys,'frozen'):
+         # Standalone stdout is NUL no matter what.   Redirect it to stderr.
+         # Also, setup stdout/stderr to the debug log if debug mode /
+         # standalone before wxPython is up
+```
+
+
+`C:\path\to\Mopy>c:\_\Python27\python.exe "Wrye Bash Launcher.pyw"` works just fine
+
   [1]: http://forums.bethsoft.com/topic/1525110-wrye-bash-thread-104/page-6#entry24308780
