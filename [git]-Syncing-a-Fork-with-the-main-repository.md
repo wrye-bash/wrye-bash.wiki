@@ -12,7 +12,7 @@ First off, just like in the main repo, you shouldn't be pushing commits to eithe
 ### Syncing with the main repository
 
 It can't be overstated that you should sync with the main repository (the 'upstream') _as soon as there are changes_.
-This way you can rebase your work on current dev (and any other branches you base off) _and solve conflicts
+This way you can rebase your work on current dev (and any other branches you branch off) _and solve conflicts
 early_.
 
 So you've been working on your branches, adding fixes and enhancements, but now you want to get all the good action
