@@ -5,7 +5,7 @@ The following information is useful to us:
 (ex C:\Program Files (x86)\Bethesda Softworks\Oblivion) _please_ install it somewhere else.
 This can cause lots of problems.
 
-* **Wrye Bash version!** Are you using Python Wrye Bash, or Wrye Bash Stand Alone exe ( WBSA ) ?
+* **Wrye Bash version!** Also specify if you are using Python Wrye Bash, or Wrye Bash Stand Alone exe ( WBSA ) ?
 If you're using a development version, be sure to include the commit SHA.
 
 * **Bug description** - be sure to include:
