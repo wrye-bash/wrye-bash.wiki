@@ -41,10 +41,6 @@ Content:
     *   **[[github] Branching Model & Using The Repository](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&-Using-The-Repository)**
     *   **[[github] Making A Release](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Making-A-Release)**
     *   **[[github] Reporting a bug](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Reporting-a-bug)**
-*   **archives:**
-    *   **[[z git svn] authors_with_emails.txt](/wrye-bash/wrye-bash/wiki/%5Bz-git-svn%5D-authors_with_emails.txt)**
-    *   **[[z git svn] Cleaning Up After Git SVN](/wrye-bash/wrye-bash/wiki/%5Bz-git-svn%5D-Cleaning-Up-After-Git-SVN)**
-    *   **[[z git svn] Working with git svn fetching the svn commits](/wrye-bash/wrye-bash/wiki/%5Bz-git-svn%5D-Working-with-git-svn---fetching-the-svn-commits)**
-    *   **[[z git svn] Working with git svn pushing your work (draft)](/wrye-bash/wrye-bash/wiki/%5Bz-git-svn%5D-Working-with-git-svn---pushing-your-work-(draft))**
+
 *   **misc:**
     *   **[Wrye Bash and Mod Organizer](/wrye-bash/wrye-bash/wiki/Wrye-Bash-and-Mod-Organizer)**
