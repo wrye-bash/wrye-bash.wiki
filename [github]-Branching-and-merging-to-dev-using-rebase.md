@@ -1,3 +1,21 @@
+First a heads up.
+
+You should **Never, Ever push directly to the dev branch. NEVER**. Umm, _never_.
+
+So you have to create your branch and push this. Your branch is your branch, you may delete it,
+rewrite history, merge commits, split commits _(the more the merrier)_ - the later three with
+`rebase -i`, which is a console thing and not a GUI one.
+
+You can create a new branch via the console:
+
+    $ git checkout -b utumno-163-wip
+
+The bad thing with this is you do not have a clear idea of where exactly the branch is in the tree. Enter gitk (comes with git):
+
+![add branch in gitk](images/gitk_adding_branch.bmp)
+
+Give it a [nice name](http://youtu.be/4XpnKHJAok8?t=41m27s), check it out (right click on the branch name > checkout this branch) and start committing
+
 ####Setting up your branches
 
 The standard procedure for contributing to the repo is branching off `dev`, whether you do it
