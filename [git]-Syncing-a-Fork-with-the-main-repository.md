@@ -91,7 +91,7 @@ Push your new local 200-argparse branch to your fork - almost always a force pus
 
 Now, you can finally rebase the branches you're working on.  You will want to rebase off whichever branch you
 initially branched off of (usually `dev` but if you branched off a branch that was forced updated upstream
-be sure to first rebase the local branch that tracks it).  For example, if you had a branched called `me-190-sizers`, you would first switch to the branch, then rebase, and force push to your fork.  In this case, a forced push is almost always required, because your local copy will now contain new commits from `dev`.
+be sure to first rebase the local branch that tracks it).  For example, if you had a branch called `me-190-sizers`, you would first switch to the branch, then rebase, and force push to your fork.  In this case, a forced push is almost always required, because your local `me-190-sizers` will now contain new commits from `dev`.
 
     git checkout me-190-sizers
     git rebase --interactive dev # time to clean up - local dev updated in step 2
