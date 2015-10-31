@@ -5,9 +5,9 @@ through mainly using the git Bash command window but you must at all times have 
 Some actions are much more easily (and correctly) performed by this wonderful tool.
 
 First off, just like in the main repo, you shouldn't be pushing commits to either
- `dev` or `master` ever.  This is even more true in your fork, as you should be
- merging your branches into the main repo's `dev` branch via pull requests, and
- not merging them into your own `dev` branch.
+ `dev` or `master` ever.  This is even more true in your fork, as you should have
+ your branches merged into the main repo's `dev` branch, and not into your own
+ `dev` branch.
 
 ### Syncing with the main repository
 
