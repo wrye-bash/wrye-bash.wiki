@@ -16,7 +16,7 @@ support an IDE can offer (as in _you introduce bugs_ if not using an IDE).
 #####Dissecting pycharm settings
 
 If you are already using pycharm for Wrye Bash you might want to merge your settings. This is _not_ needed
-if you are _just_ using Pycharm - the setting in repo in step two are not the "global" Pycharm settings,
+if you are _just_ using Pycharm - the settings in repo in step two are not the "global" Pycharm settings,
 so it won't mess up with your install.
 
 To merge your settings fire up your directory diff tool of preference (I use Beyond Compare) and compare your
