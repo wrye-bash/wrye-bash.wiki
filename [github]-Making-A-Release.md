@@ -51,9 +51,6 @@ be still open) and let you edit them and then will generate three files in the `
   * `Changelog - <rel>.txt` - This is what will be inserted into `Wrye Bash Version History.html`
 * Update `Wrye Bash Version History.html` with this change log - use the `generate_version_history` script in https://github.com/wrye-bash/meta. The script should copy this file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme") repository, provided you cloned it in the same root dir as the meta repo. Otherwise update manually.
 * Currently manual: Copy the remaining readme files from the main wrye-bash repository to the online readme repository.  This will sync any changes to ensure the online readme is current up to the most recent release.
-* Update `meta/scripts.values.ini` with the current and previous thread numbers.  This information is used by `generate_first_posts`.
-* Update the Skyrim/Oblivion/etc first posts with the new change log and version in the [meta](https://github.com/wrye-bash/meta "meta") repository using `generate_first_posts` script in meta repo.
-* Update the Skyrim/Oblivion/etc Nexus Description pages in [meta](https://github.com/wrye-bash/meta "meta") with the new change log and version using `generate_nexus_description` script.
 
 
 ### 5. Merge Your Changes into `master` (and `dev`)
@@ -72,6 +69,8 @@ Merge the `rel-` branch back to dev - the changes on the release branch we alway
 to keep (usually they would be just the changes in the Version History html but also
 changes that do not affect the users, such as in the build script - and there
 is always the chance of some last minute quick fix).
+
+Push.
 
 
 ### 6. Create the Downloads
@@ -102,7 +101,8 @@ Now we need to tag the release in the repository. It's easiest to do this at the
 ### 9. Update the Nexus
 We now need to upload the packages to the Nexus pages, and update the information there as well.  On the Nexus site for each game:
 * Update the version number.
-* Update the description (using the template you already updated in [meta](https://github.com/wrye-bash/meta "meta")).  Be sure to preview the changes here, as the Nexus webpage likes to drop off the ending list item elements `[/*]` between pasting and switching to preview mode.  It may take multiple switching between preview and bbcode mode to correct all the instances of this.
+* Update the Skyrim/Oblivion/etc Nexus Description pages in [meta](https://github.com/wrye-bash/meta "meta") with the new change log and version using `generate_nexus_description` script, then copy the updated descriptions to
+Nexus. Be sure to preview the changes here, as the Nexus webpage likes to drop off the ending list item elements `[/*]` between pasting and switching to preview mode.  It may take multiple switching between preview and bbcode mode to correct all the instances of this.
 * **NOTE:** The Nexus's new automatic virus scanning likes to flag the Installer as a virus.  When that happens, changes to the page get locked until their staff can review the files.  Make all *other* changes prior to uploading the Installer version.
 * Upload each of the generated packages.  Follow this naming convention for the `File name` field.  
  **Installer:** `Wrye Bash <version> - Installer`  
@@ -116,6 +116,8 @@ We now need to upload the packages to the Nexus pages, and update the informatio
 ### 10. Update the BethSoft Forums
 
 For each of Bash's threads:
+* Update `meta/scripts.values.ini` with the current and previous thread numbers.  This information is used by `generate_first_posts`.
+* Update the Skyrim/Oblivion/etc first posts with the new change log and version in the [meta](https://github.com/wrye-bash/meta "meta") repository using `generate_first_posts` script.
 * Make a post announcing the release, with a link to the game's applicable Nexus site, as well as the release URL from github.
 * Edit (or PM the thread starter) the OP with the updated information.  Use the template you already updated in the [meta](https://github.com/wrye-bash/meta "meta") repository.
 * Regenerate the second post running the `generate_second_posts` script from [meta](https://github.com/wrye-bash/meta "meta").  Edit (or PM the authors of those posts) to update with the newly generated second post.
