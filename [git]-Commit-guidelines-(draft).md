@@ -12,6 +12,9 @@ More detailed explanatory text, if necessary. Wrap it to about 72
 ```
 Hard max for git hub is 72 chars for the commit message (https://github.com/blog/926-shiny-new-commit-styles) so do not exceed this.
 
+If your commit has a message body terminate the title in `:` - looks better - be sure to limit the title
+at 72 chars or github will break it.
+
 ###Tips
 
 - Commit often, it'll save your butt. Fire up git gui and _select lines you want in your commit_.
