@@ -5,15 +5,24 @@ So you want to make a release? Just follow this handy guide.
 It's very important that you build everything with the correct Python version and dependencies installed,
 otherwise the Standalone will not be built with what we recommend running the source version on. In addition to the Python dependencies required to run Wrye Bash:
 * Ensure you're running the 32-bit Python 2.7.8+
-* Install py2exe. [Grab the 32-bit one](http://sourceforge.net/projects/py2exe/files/py2exe/0.6.9/py2exe-0.6.9.win32-py2.7.exe/download "py2exe"), you need it to create the Standalone.  If the last time you made a release was before version 305, you'll need to re-run this installer to restore a file we used to modify.
+* Install py2exe.
+[Grab the 32-bit one](http://sourceforge.net/projects/py2exe/files/py2exe/0.6.9/py2exe-0.6.9.win32-py2.7.exe/download "py2exe"),
+you need it to create the Standalone.  If the last time you made a release was before version 305, you'll need to re-run this
+installer to restore a file we used to modify.
 * Install [NSIS 3.0](http://nsis.sourceforge.net/Download "NSIS").  You need this to create the Installer.
-* Install [Inetc](http://nsis.sourceforge.net/Inetc_plug-in "Inetc").  This is a plugin for NSIS that is needed to download the Python installer.  To install, the unicode `inetc.dll` should be placed in your `NSIS\Plugins\x86-unicode` directory.  You may also place the ansi `inetc.dll` in your `NSIS\Plugins\x86-ansi` directory if you wish.
-* Install [PyGithub](https://github.com/jacquev6/PyGithub "PyGithub").  This one you'll need to generate the second posts (the bugs/enhancements lists).  The easiest way to install this is with pip (`pip install pygithub`). <UDUN: Couple more instructions here : I dropped C:_\Python27\Lib\ directory - module downloaded from https://github.com/jacquev6/PyGithub/releases/tag/v1.23.0>
-* Install [GitPython](https://pypi.python.org/pypi/GitPython/).  Again the easiest way to install is via pip (`pip install gitpython`).  This library is used to ensure only the repository files get included in the distributable packages.
+* Install [Inetc](http://nsis.sourceforge.net/Inetc_plug-in "Inetc").  This is a plugin for NSIS that is needed to download the
+Python installer.  To install, the unicode `inetc.dll` should be placed in your `NSIS\Plugins\x86-unicode` directory.  You may
+also place the ansi `inetc.dll` in your `NSIS\Plugins\x86-ansi` directory if you wish.
+* Install [PyGithub](https://github.com/jacquev6/PyGithub "PyGithub").  This one you'll need to generate the second posts (the
+bugs/enhancements lists).  The easiest way to install this is with pip (`pip install pygithub`). <UDUN: Couple more instructions here : I dropped C:_\Python27\Lib\ directory - module downloaded from https://github.com/jacquev6/PyGithub/releases/tag/v1.23.0>
+* Install [GitPython](https://pypi.python.org/pypi/GitPython/).  Again the easiest way to install is via pip
+(`pip install gitpython`).  This library is used to ensure only the repository files get included in the distributable packages.
 
 
 ### 2. Check, Double Check, and Check Again
-Make sure *every* commit that you want included in your release has been merged into `dev`.  The best way to do this is to open the [Issue Tracker](https://github.com/wrye-bash/wrye-bash/issues?milestone=&page=1&state=open "Issues"), select the Milestone for your release, and ensure all Issues are closed.
+Make sure *every* commit that you want included in your release has been merged into `dev`.  The best way to do this is to open
+the [Issue Tracker](https://github.com/wrye-bash/wrye-bash/issues?milestone=&page=1&state=open "Issues"), select the Milestone
+for your release, and ensure all Issues are closed.
 
 
 ### 3. Prepare the Repositories
