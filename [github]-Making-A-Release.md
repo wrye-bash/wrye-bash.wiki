@@ -8,18 +8,8 @@ otherwise the Standalone will not be built with what we recommend running the so
 * Install py2exe. [Grab the 32-bit one](http://sourceforge.net/projects/py2exe/files/py2exe/0.6.9/py2exe-0.6.9.win32-py2.7.exe/download "py2exe"), you need it to create the Standalone.  If the last time you made a release was before version 305, you'll need to re-run this installer to restore a file we used to modify.
 * Install [NSIS 3.0](http://nsis.sourceforge.net/Download "NSIS").  You need this to create the Installer.
 * Install [Inetc](http://nsis.sourceforge.net/Inetc_plug-in "Inetc").  This is a plugin for NSIS that is needed to download the Python installer.  To install, the unicode `inetc.dll` should be placed in your `NSIS\Plugins\x86-unicode` directory.  You may also place the ansi `inetc.dll` in your `NSIS\Plugins\x86-ansi` directory if you wish.
-* Install [PyGithub](https://github.com/jacquev6/PyGithub "PyGithub").  This one you'll need to generate the second posts (the bugs/enhancements lists). <UDUN: Couple more instructions here : I dropped C:_\Python27\Lib\ directory - module downloaded from https://github.com/jacquev6/PyGithub/releases/tag/v1.23.0>
-* Grab [GitPython](https://pypi.python.org/pypi/GitPython/), version 0.2 or newer.  Instructions for installing this one are below.  This library is used to ensure only the repository files get included in the distributable packages.
-
-##### 1.1 Installing GitPython
-The easiest way to accomplish this is using Python's built in setuptools and process.  If you get [GitPython 0.2](https://pypi.python.org/pypi/GitPython/0.2.0-beta1), you can actually skip this, and just manually place the `git` folder of the release archive into your `Lib/site-packages` directory.  The rest of these instructions are for installing the "Python way".
-* Download [ez_setup](https://pypi.python.org/pypi/ez_setup)
-* Extract the ez_setup package to a working directory, navigate to that location via the command prompt, then further to the `ez-setup-0.9` subdirectory.
-* Install via the command line.  It is highly recommended to use Python Launcher for Windows (comes with Python 3.3+), this way you can ensure these scripts are run on the correct Python version.  
-  `> py -2.7-32 ez_setup.py`  
-* Extract the GitPython package to a working directory, navigate to that location via the command prompt.
-* Install via the command line (this will also install any additional dependencies needed).  
-  `> py -2.7-32 setup.py install`  
+* Install [PyGithub](https://github.com/jacquev6/PyGithub "PyGithub").  This one you'll need to generate the second posts (the bugs/enhancements lists).  The easiest way to install this is with pip (`pip install pygithub`). <UDUN: Couple more instructions here : I dropped C:_\Python27\Lib\ directory - module downloaded from https://github.com/jacquev6/PyGithub/releases/tag/v1.23.0>
+* Install [GitPython](https://pypi.python.org/pypi/GitPython/).  Again the easiest way to install is via pip (`pip install gitpython`).  This library is used to ensure only the repository files get included in the distributable packages.
 
 
 ### 2. Check, Double Check, and Check Again
