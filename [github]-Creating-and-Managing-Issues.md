@@ -42,8 +42,8 @@ After reviewing a new bug report or feature request, apply the applicable labels
  to it, so the script for generating the second post can pick it up correctly.
 * `bug` - The Issue is a bug report
 * `enhancement` - The Issue is an Enhancement/Feature Request
-* `oblivion`, `skyrim`, `fallout`, `fnv`, `morrowind` - If the Bug/Feature is only
- for a specific game, tag it with the games as applicable.  This will make the
+* `oblivion`, `skyrim`, `fallout3`, `fallout4`, `fnv`, `morrowind` - If the Bug/Feature
+ is only for a specific game, tag it with the game as applicable.  This will make the
  second post script only include it if it's applicable to the game the second post
  is for. If the Issue is applicable to all games, put no game label on it.
 
