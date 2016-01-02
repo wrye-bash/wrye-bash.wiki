@@ -19,7 +19,7 @@ So you've been working on your branches, adding fixes and enhancements, but now 
 that's been going on in the main repository as well.  How do you do this?
 
 #### 0. Setup wrye-bash/wrye-bash as a remote for your repository.
-This step only needs to be performed once.  After you have the remotes set up properly, only steps 1-3 below need to be performed.
+This step only needs to be performed once.  After you have the remotes set up properly, only steps 1-4 below need to be performed.
 
 ```
 git remote add upstream https://github.com/wrye-bash/wrye-bash.git
@@ -103,4 +103,4 @@ have a local branch, say 'me-on-utumno-wip', you can (and should) rebase your br
 
     git rebase --interactive --onto utumno-wip <SHA1> me-on-utumno-wip
 
-where commits SHA1 (excluded) to the HEAD of me-on-utumno-wip will be rebased only. read up on rebase and good luck with conflicts - _rebase often_ ;)
+where commits SHA1 (excluded) to the HEAD of me-on-utumno-wip will be rebased only. Read up on rebase and good luck with conflicts - _rebase often_ ;)
