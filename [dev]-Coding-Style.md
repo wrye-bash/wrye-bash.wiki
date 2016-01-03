@@ -26,6 +26,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
  [`six.py`](https://pypi.python.org/pypi/six) might be an option we might consider.
 * All Python files shebangs should be universally portable.
  Use this: `#!/usr/bin/env python`.
+* Prefer single quotes for strings, except when the string contains single quotes.
 
 Note on `globals()` and co: _forbidden_. Used in places in the code (most
  notably in the patcher dialog and in liblo and co) but this is not to be imitated
