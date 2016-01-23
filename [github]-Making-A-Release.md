@@ -16,7 +16,11 @@ also place the ansi `inetc.dll` in your `NSIS\Plugins\x86-ansi` directory if you
 * Install [PyGithub](https://github.com/jacquev6/PyGithub "PyGithub").  This one you'll need to generate the second posts (the
 bugs/enhancements lists).  The easiest way to install this is with pip (`pip install pygithub`). <UDUN: Couple more instructions here : I dropped C:_\Python27\Lib\ directory - module downloaded from https://github.com/jacquev6/PyGithub/releases/tag/v1.23.0>
 * Install [GitPython](https://pypi.python.org/pypi/GitPython/).  Again the easiest way to install is via pip
-(`pip install gitpython`).  This library is used to ensure only the repository files get included in the distributable packages.
+(`pip install gitpython`) on windows:
+
+        >c:\Python27\python.exe -m pip install gitpython
+
+This library is used to ensure only the repository files get included in the distributable packages.
 
 
 ### 2. Check, Double Check, and Check Again
