@@ -14,7 +14,7 @@ If you're using a development version, be sure to include the commit SHA.
  - what happened.
 
 * Any and every **error message** you encounter. `stdout/stderr` window that pops up with errors is especially
-useful - but if you produced a bugdump you won't see this - the errors will go to the bugdump (preferred).
+useful - but if you produced a [bugdump](https://github.com/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Reporting-a-bug) you won't see this - the errors will go to the bugdump (preferred).
 
 * Are you using a **bash.ini** ? If so, include its contents (in spoiler tags, please!).
 
