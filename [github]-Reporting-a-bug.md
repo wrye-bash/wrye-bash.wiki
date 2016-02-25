@@ -13,8 +13,8 @@ If you're using a development version, be sure to include the commit SHA.
  - what you expected, and 
  - what happened.
 
-* Any and every **error message** you encounter. `stdout/stderr` window that pops up with errors is especially
-useful - but if you produced a [bugdump](https://github.com/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Reporting-a-bug) you won't see this - the errors will go to the bugdump (preferred).
+* Any and every **error message** you encounter: please produce the BashBugDump.log (see the section [below](https://github.com/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Reporting-a-bug)). Failing to do so will hinder debugging - post
+at least the contents of any `stdout/stderr` window that pops up with errors (python tracebacks).
 
 * Are you using a **bash.ini** ? If so, include its contents (in spoiler tags, please!).
 
