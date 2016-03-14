@@ -26,6 +26,10 @@ Essentially you just need to issue :
   `git diff --stat SHA1 SHA2`
  the SHAs can actually be branch names as in `git diff --stat master dev`
 
+ Bonus: [Exclude a directory from git diff](http://stackoverflow.com/a/29374503/281545):
+
+  `git diff --stat dev -- . ':!/Mopy/Docs/*'`  
+
 - Sometimes (sometimes) ___line ending differences___ occur in the working tree that one can't stash, reset [etc](http://stackoverflow.com/questions/21122094/git-line-endings-cant-stash-reset-and-now-cant-rebase-over-spurious-line-en). Then (__only__ if you understand what the commands bellow are doing)
 
   ```
