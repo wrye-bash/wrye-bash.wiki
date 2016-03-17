@@ -1,5 +1,12 @@
 The commands are typed in the msysgit Bash window.
 
+- **[Enable git rerere](https://medium.com/@porteneuve/fix-conflicts-only-once-with-git-rerere-7d116b2cec67#.3y5c11hd3)** (stands for [reuse recorded resolution](https://www.kernel.org/pub/software/scm/git/docs/git-rerere.html)):
+
+        git config --global rerere.enabled true
+
+ This will remember the resolution you made for a conflict and reapply it when you perform
+an identical rebase. If you recorded one wrong resolution you can always [forget it](http://stackoverflow.com/a/5521483/281545).
+
 - __[Compare two commits in gitk](http://stackoverflow.com/a/17549542/281545)__
 
   ![gitk compare commits](http://i.stack.imgur.com/ovd60.jpg)
