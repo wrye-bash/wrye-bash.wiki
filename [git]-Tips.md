@@ -64,7 +64,13 @@ Essentially you just need to issue :
   to cherry pick the merge commit on dev . However, the merge commit
   had me as the author. [Fix](http://stackoverflow.com/a/10237105/281545):
 
-       git commit -C <sha-of-pull-request-commit> --amend # on dev
+      git commit -C <sha-of-pull-request-commit> --amend # on dev
+
+- #####Excluding files locally
+
+  You may want to exclude files or directories locally - use the `.git/info/exclude` file. It has exactly the same syntax as the .gitignore file and comes very handy when you have files you want to exclude locally. You can copy paste the filename from git gui as above (where the file will appear as untracked) and issue:
+
+         echo "junk filename with spaces" >> .git/info/exclude
   
 
 - #####Recovering from a (mild) upstream rebase
@@ -113,10 +119,6 @@ Essentially you just need to issue :
   Notice you can easily copy the path to the file from git gui:
   ![git gui copy filename](images/git gui copy filename.jpg)
 
-- #####Excluding files locally
-
-  You may want to exclude files or directories locally - use the `.git/info/exclude` file. It has exactly the same syntax as the .gitignore file and comes very handy when you have files you want to exclude locally. You can copy paste the filename from git gui as above (where the file will appear as untracked).
-
 - #####Lola
 
   I do recommend `gitk --all &` for viewing the tree but for the shell crowd there is [lola](http://blog.kfish.org/2010/04/git-lola.html). Just copy the following into ~/.gitconfig for your full color git lola action:
@@ -132,6 +134,10 @@ Essentially you just need to issue :
 
 - A [handy way](http://stackoverflow.com/a/785534/281545) to __delete all `.pyc` files__ from the git-bash command line:
 
-  `find . -name "*.pyc" -exec rm {} \;`
+         `find . -name "*.pyc" -exec rm {} \;`
 
 - [Github Secrets] (https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
+
+- **[Find any file deleted in any commit in the tree](http://stackoverflow.com/a/36117840/281545)**:
+
+         git log --diff-filter=D --summary | grep "delete mode 100" | cut -c 21- | sort > deleted.txt
