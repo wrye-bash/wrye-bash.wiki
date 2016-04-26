@@ -15,6 +15,11 @@ Hard max for git hub is 72 chars for the commit message (https://github.com/blog
 If your commit has a message body terminate the title in `:` - looks better - be sure to limit the title
 at 72 chars or github will break it.
 
+Commits should be **self contained**, that is they must not break _any_ existing functionality and be focused -
+doing one thing, clearly documented in the commit message and with the least number of changes. Do _not_ include formatting
+changes in your commit. The reviewer needs to spend time to check every line in there and the realization that _hey those_
+_lines just differ in formatting_ will make him/her very impatient with your patch.
+
 ###Tips
 
 - Commit often, it'll save your butt. Fire up git gui and _select lines you want in your commit_.
