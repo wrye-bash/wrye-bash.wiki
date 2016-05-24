@@ -51,7 +51,13 @@ however is. In general:
 etc - good code health. Keep in mind that _internal API_ is in the making.
 - Trailing underscores: signal shadowing - bad code health.
 - Leading underscores in _method parameters_: monkey patches, WIP APIs etc - _very_ bad code health.
-Except if the method parameter is indeed only used inside the class, which is just bad health.
+Except if the method parameter is indeed only used inside the class, which may be good.
+
+#####Forbidden variable/attributes names
+
+Builtins and (expect the list to grow)
+
+    data item selected refresh attr 
 
 #####General:
 
