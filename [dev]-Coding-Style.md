@@ -57,7 +57,7 @@ Except if the method parameter is indeed only used inside the class, which may b
 
 Builtins and (expect the list to grow)
 
-    data item(s) selected refresh attr 
+    data item(s) selected refresh attr(s)
 
 #####General:
 
