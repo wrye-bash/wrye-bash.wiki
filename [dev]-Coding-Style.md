@@ -55,9 +55,9 @@ Except if the method parameter is indeed only used inside the class, which may b
 
 #####Forbidden variable/attributes names
 
-Builtins and (expect the list to grow)
+Builtins - like `file, dir, type` - and (expect the list to grow)
 
-    data item(s) selected refresh attr(s) mtime size
+    data item(s) selected refresh attr(s) mtime size path
 
 #####General:
 
