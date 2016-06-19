@@ -57,7 +57,7 @@ Except if the method parameter is indeed only used inside the class, which may b
 
 Builtins - like `file, dir, type` - and (expect the list to grow)
 
-    data item(s) selected refresh attr(s) mtime size path
+    data item(s) selected refresh attr(s) mtime size path name choice(s)
 
 
 #####Exceptions
