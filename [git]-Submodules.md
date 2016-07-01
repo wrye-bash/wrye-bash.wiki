@@ -65,6 +65,8 @@ $ cd comp
 $ git reflog expire --expire=now --all                                          
 $ git gc --prune=now --aggressive
 ```
+The .git folder is at 24,485,155 bytes - so the 52 commits in this repo account for the 33%
+of the repo. Great.
 
 Remove origin, renamed dev to master and:
 
