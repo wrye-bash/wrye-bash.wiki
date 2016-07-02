@@ -78,3 +78,34 @@ Remove origin, renamed dev to master and:
     git fetch . +refs/original/*:*
 )
 
+##### 3. Add the submodule
+
+```
+$ git rm -r Mopy/bash/compiled/
+rm 'Mopy/bash/compiled/7z.dll'
+rm 'Mopy/bash/compiled/7z.exe'
+rm 'Mopy/bash/compiled/CBash.dll'
+rm 'Mopy/bash/compiled/libbsa32.dll'
+rm 'Mopy/bash/compiled/libbsa64.dll'
+rm 'Mopy/bash/compiled/loot32.dll'
+rm 'Mopy/bash/compiled/lzma.exe'
+$ git submodule add git@github.com:wrye-bash/compiled.git Mopy/bash/compiled
+Cloning into 'Mopy/bash/compiled'...
+remote: Counting objects: 184, done.
+remote: Total 184 (delta 0), reused 0 (delta 0), pack-reused 184
+Receiving objects: 100% (184/184), 23.33 MiB | 353.00 KiB/s, done.
+Resolving deltas: 100% (111/111), done.
+Checking connectivity... done.
+warning: LF will be replaced by CRLF in .gitmodules.
+The file will have its original line endings in your working directory.
+```
+
+As you see there is a line endings warning. So before adding the submodule tack a
+
+    *.gitmodules text eol=lf
+
+line in the .gitattributes file.
+
+Unfortunately github will _not_ include the submodule contents in the zip file - I sent them
+a support ticket let's see what they say.
+
