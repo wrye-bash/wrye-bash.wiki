@@ -29,8 +29,8 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 * Prefer single quotes for strings, except when the string contains single quotes.
 
 Note on `globals()` and co: _forbidden_. Used in places in the code (most
- notably in the patcher dialog and in liblo and co) but this is not to be imitated
-and actually those uses must be revisited. The liblo one is already pruned.
+ notably in the patcher dialog and in setting the game) but this is not to be imitated
+and actually those uses must be revisited.
 
 Variable naming: do _not_ name your local variable (or even worse a class attribute)
 _data, items_ or for heaven's sake _list_. If in doubt do a search - if your newly
@@ -57,7 +57,7 @@ Except if the method parameter is indeed only used inside the class, which may b
 
 Builtins - like `file, dir, type` - and (expect the list to grow)
 
-    data item(s) selected refresh attr(s) mtime size path name choice(s) text help
+    data item(s) selected refresh attr(s) mtime size path name choice(s) text help ini
 
 
 #####Exceptions
