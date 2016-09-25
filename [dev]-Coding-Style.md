@@ -19,7 +19,8 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 * Prepend unused variables with an underscore (see
  [here](http://stackoverflow.com/questions/5477134/how-can-i-get-around-declaring-an-unused-variable-in-a-for-loop)).
 * _Append_ an underscore to built in symbols that you use as names of local
- variables. Do not name your variable `file`. Name it `file_`.
+ variables. Do not name your variable `file`. Name it ~~`file_`~~ - actually name it somethig
+unique and descriptive as target_ini_file - go ahead and rename variables with appended underscores.
 * `_` in general is reserved for the translation function or an undefined
  variable as python sometimes uses it in iterations.
 * Where possible, write Python 3 compatible code. Ask a developer if unsure, as
