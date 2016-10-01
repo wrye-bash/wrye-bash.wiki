@@ -23,6 +23,10 @@ at least the contents of any `stdout/stderr` window that pops up with errors (py
   * Your Bashed Tags (in spoiler tags). Right click on a column header in the Mods tab > 'List Bash Tags...'.
   * Your Bashed Patch config (in spoiler tags). Right click on a column header in the Mods tab > 'List Patch Config...'.
 
+ To increase your chances your BP bug is fixed (to a number greater than 0) be sure to supply **the minimal load order**
+**and patch options that reproduce your bug**. That is, unselect all batch patch options and deactivate all the mods then
+try to pin down which options and which mods trigger the bug.
+
 * If you think you've found an error using WBSA, be sure to uninstall ALL python components and test it again first,
 to be sure we get an accurate report. Having python installed can sometimes trick the WBSA into thinking that it has
 all of the files it requires, even if it really doesn't.
