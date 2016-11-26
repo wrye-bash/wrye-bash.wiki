@@ -34,11 +34,31 @@ Note on `globals()` and co: _forbidden_. Used in places in the code (most
 and actually those uses must be revisited.
 
 Variable naming: do _not_ name your local variable (or even worse a class attribute)
-_data, items_ or for heaven's sake _list_. If in doubt do a search - if your newly
+_data, items_ or, for heaven's sake, _list_. If in doubt do a search - if your newly
 named variable has some 100 occurrences you are doing it wrong. There are a couple
 thousand occurrences of the word _data_ and half a thousand _items_ in the code. Always
-choose a descriptive name for your variable/attribute (data ? items ?) and never a
-widely used python builtin/method.
+choose a descriptive name for your variable/attribute (data ? items ?) and **never** a
+python builtin/method.
+
+#####PEP8 naming
+
+Currently Bash uses mixed style - for the greater part the APIs I introduced in 306 and
+the code I write to these APIs use pep8_style while older code traditionalBashStyle.
+I did it this way cause initially I just mimicked the coding style of surrounding code but
+as the APIs matured I started using new_style. This gives an historical perspective which,
+trust me, helps in groking the code. Camel case regions is code which is not (heavily) rewritten
+and should probably be revisited.
+Another issue is wx - MethodsAreLikeThis - so one part of Bash should/can _not_ be PEP8'd anyway.
+Bottom line:
+- new code you contribute should be PEP8 as far as _naming_ is concerned. If you go
+ahead and edit old code you can _after the essential changes are reviewed_ PEP8 the API you rewrote,
+meaning the method/functions/classes names - PEP8'ing local variables will just add noise.
+- code you edit you can PEP8 as you go of course, down to variable names - it's "new code"
+- if in doubt follow dev commits and ask
+- once the refactoring freezes we might consider PEP8'ing - not trivial due to the around 8k (!)
+PEP8 warnings currently emitted, but most importantly due to wx. The end goal (in the far future)
+is to be able to judge by the CodeStyle of methods alone if the code at hand is directly or indirectly
+wx bound or pure Python.
 
 #####Underscores:
 
@@ -56,9 +76,10 @@ Except if the method parameter is indeed only used inside the class, which may b
 
 #####Forbidden variable/attributes names
 
-Builtins - like `file, dir, type` - and (expect the list to grow)
+Builtins - like `file, dir, type, format, buffer` - and (expect the list to grow)
 
-    data item(s) selected refresh attr(s) mtime size path name choice(s) text help ini archive(s)
+    data item(s) selected refresh attr(s) mtime size path name choice(s) text help ini
+    archive(s) sort
 
 
 #####Exceptions
