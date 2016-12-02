@@ -79,8 +79,7 @@ Except if the method parameter is indeed only used inside the class, which may b
 Builtins - like `file, dir, type, format, buffer` - and (expect the list to grow)
 
     data item(s) selected refresh attr(s) mtime size path name choice(s) text _text help ini
-    archive(s) sort
-
+    archive(s) sort setting(s)
 
 #####Exceptions
 
