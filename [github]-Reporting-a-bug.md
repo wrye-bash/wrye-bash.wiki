@@ -37,7 +37,8 @@ The `bashbugdump.log` contains precious information on your python install, enco
 _you must add this to your report._ To generate it:
 
 
-######Python version
+######**Python version**
+
 Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigate to Mopy and issue:
 
     C:\path\to\Mopy>c:\path\to\Python27\python.exe "Wrye Bash Launcher.pyw" -d
@@ -45,7 +46,7 @@ Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigat
  `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` won't work.
 
 
-######Standalone version
+######**Standalone version**
 
 Fire up a command prompt, which will look similar to this:
 
