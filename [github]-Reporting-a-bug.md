@@ -43,13 +43,27 @@ Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigat
 
  `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` won't work.
 
-######WBSA version
+######Standalone version
 
-Fire up a command prompt, navigate to Mopy and issue:
+Fire up a command prompt, which will look similar to this:
 
-    C:\path\to\Mopy>"Wrye Bash.exe" -d
+    C:\Users\Username>
 
-This way the output will be redirected to Mopy/bashbugdump.log and no more stdout/stderr windows will pop up.
+ensure you know the full path to your Wrye Bash installation, and type ( changing path\to\mopy accordingly ) :
+
+    chdir /D "C:\path\to\Mopy"
+
+Your command prompt should now read ..
+
+    C:\path\to\Mopy>
+
+Now type:
+
+    "Wrye Bash.exe" -d
+
+Wrye Bash should now launch, and doing it this way the output of errors will be redirected to Mopy/bashbugdump.log and no more stdout/stderr windows will pop up.
+
+The bashbugdump.log is a text file ( loads into Windows Notepad ), and the contents can be pasted into forum posts.
 
 <br/>
 
