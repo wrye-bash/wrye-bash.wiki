@@ -36,12 +36,14 @@ all of the files it requires, even if it really doesn't.
 The `bashbugdump.log` contains precious information on your python install, encodings etc -
 _you must add this to your report._ To generate it:
 
+
 ######Python version
 Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigate to Mopy and issue:
 
     C:\path\to\Mopy>c:\path\to\Python27\python.exe "Wrye Bash Launcher.pyw" -d
 
  `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` won't work.
+
 
 ######Standalone version
 
