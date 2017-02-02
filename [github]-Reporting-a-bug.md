@@ -1,3 +1,9 @@
+> **NOTE:** Before posting an issue, **be sure to ask at the official thread** (links
+in the readme [front page readme](https://github.com/wrye-bash/wrye-bash)), maybe the
+> bug is already fixed in some development version or you are doing something wrong.
+> Post an issue on github **ONLY** after doing so and making sure the bug is not already
+> on the bug tracker.
+
 Try to give us enough information to diagnose your problem.
 The following information is useful to us:
 
@@ -5,7 +11,7 @@ The following information is useful to us:
 (ex C:\Program Files (x86)\Bethesda Softworks\Oblivion) _please_ install it somewhere else.
 This can cause lots of problems.
 
-* **Wrye Bash version!** Also specify if you are using Python Wrye Bash, or Standalone Wrye Bash exe ( WBSA ).
+* **Wrye Bash version!** _Also_ specify if you are using Python Wrye Bash, or Standalone Wrye Bash exe ( WBSA ).
 If you're using a development version, be sure to include the commit SHA.
 
 * **Bug description** - be sure to include:
