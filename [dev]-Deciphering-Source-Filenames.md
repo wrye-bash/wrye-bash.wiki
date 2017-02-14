@@ -1,3 +1,5 @@
+2017.02.14 14.24 HEAVILY DEPRECATED - PLEASE REWRITE
+
 Bash's code is split into a jumble of oddly-named source files.
 This page should help you figure out what's where (originally by
 Lojack [here](http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#entry21320560)).
