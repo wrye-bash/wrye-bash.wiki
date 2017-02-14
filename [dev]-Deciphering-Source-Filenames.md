@@ -1,4 +1,4 @@
-2017.02.14 14.24 HEAVILY DEPRECATED - PLEASE REWRITE
+**2017.02.14 14.24 HEAVILY DEPRECATED - PLEASE REWRITE**
 
 Bash's code is split into a jumble of oddly-named source files.
 This page should help you figure out what's where (originally by
@@ -130,12 +130,6 @@ to not have any dependencies on the rest of Wrye Bash's files.
 #### game/oblivion, game/skyrim
 Everything that's game-specific should go in here. Currently, Bash isn't
 quite like that, but for Skyrim it is mostly true.
-
-#### libbsa.py
-Python wrapper for libbsa
-
-#### liblo.py
-Python wrapper for liblo
 
 #### ScriptParser.py
 Code for necessary parsing of text into a script language. No keywords,functions,etc are defined here, this is just the framework for a parser (so it's pretty well refactored out of the main Bash code already).
