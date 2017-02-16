@@ -37,13 +37,14 @@ that pops up with errors (python tracebacks).
 The rest of the info we need is also contained in **`bashbugdump.log`**. In
 particular we need to know:
 
-* **Your operating system!** If on windows and UAC is enabled and the game is in
-the default directory (ex C:\Program Files (x86)\Bethesda Softworks\Oblivion) _please_ install it somewhere else.
-This can cause lots of problems.
+* **Your operating system!** If on Windows Vista or later and the game is in
+the default directory (ex: *C:\Program Files (x86)\Bethesda Softworks\Oblivion*),
+please install it somewhere else (like *C:\Games\Oblivion*). This can cause
+lots of problems, due to UAC (User Account Control).
 
 * **Wrye Bash version!** _Also_ specify if you are using Python Wrye Bash, or
 Standalone Wrye Bash exe ( WBSA ). If you're using a development version, be
-sure to include the commit SHA.
+sure to include the *commit SHA*.
 
 ## **The bashbugdump.log**
 
@@ -57,7 +58,8 @@ Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigat
 
     C:\path\to\Mopy>c:\path\to\Python27\python.exe "Wrye Bash Launcher.pyw" -d
 
- `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` won't work.
+NB: `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` alone won't work. You need to
+include the full path to the python executable.
 
 
 ######Standalone version
@@ -66,11 +68,12 @@ Fire up a command prompt, which will look similar to this:
 
     C:\Users\Username>
 
-ensure you know the full path to your Wrye Bash installation, and type ( changing path\to\mopy accordingly ) :
+Ensure you know the full path to your Wrye Bash installation, and type
+(changing `C:\path\to\mopy` accordingly):
 
     chdir /D "C:\path\to\Mopy"
 
-Your command prompt should now read ..
+Your command prompt should now read the equivalent of ..
 
     C:\path\to\Mopy>
 
@@ -78,9 +81,11 @@ Now type:
 
     "Wrye Bash.exe" -d
 
-Wrye Bash should now launch, and doing it this way the output of errors will be redirected to Mopy/bashbugdump.log and no more stdout/stderr windows will pop up.
+Wrye Bash should now launch, and doing it this way the output of errors will be
+redirected to `Mopy/bashbugdump.log` and no more stdout/stderr windows will pop up.
 
-The bashbugdump.log is a text file ( loads into Windows Notepad ), and the contents can be pasted into forum posts.
+The **bashbugdump.log** is a text file (loads into Windows Notepad), and the
+contents can be pasted into forum posts.  (Please use "spoiler tags".)
 
 
 #####Bash log files:
