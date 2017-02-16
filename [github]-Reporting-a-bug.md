@@ -1,26 +1,26 @@
-> **NOTE:** Before posting an issue, **be sure to ask at the official thread** (links
-in the [front page readme](https://github.com/wrye-bash/wrye-bash)), maybe the
-> bug is already fixed in some development version or you are doing something wrong.
-> Post an issue on github **ONLY** after doing so and making sure the bug is not already
-> on the bug tracker.
+**IMPORTANT**: Before posting an issue, be sure to ask at the official thread (linked
+under [Questions & Feedback](https://github.com/wrye-bash/wrye-bash#questions--feedback-)
+on our front page readme); maybe the bug is already fixed in some development version
+or you are doing something wrong. Post an issue on github **ONLY** after doing so
+and then making sure the bug is not already on the bug tracker by searching on
+the key elements of your problem.
+See the GitHub [Searching issues](https://help.github.com/articles/searching-issues/)
+article for more ideas.
 
-Try to give us enough information to diagnose your problem.
-The following information is useful to us:
+#### Posting issues guidelines
 
-* **Your operating system!** If on windows and UAC is enabled and the game is in the default directory
-(ex C:\Program Files (x86)\Bethesda Softworks\Oblivion) _please_ install it somewhere else.
-This can cause lots of problems.
-
-* **Wrye Bash version!** _Also_ specify if you are using Python Wrye Bash, or Standalone Wrye Bash exe ( WBSA ).
-If you're using a development version, be sure to include the commit SHA.
+When asking for help (initially at the official forums thread linked to above)
+please provide all of the following info:
 
 * **Bug description** - be sure to include:
  - what you did (_step-by-step_),
- - what you expected, and 
+ - what you expected, and
  - what happened.
 
-* Any and every **error message** you encounter: please produce the **BashBugDump.log** (see the section [below](https://github.com/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Reporting-a-bug)). Failing to do so will hinder debugging - post
-at least the contents of any `stdout/stderr` window that pops up with errors (python tracebacks).
+* Any and every **error message** you encounter: please produce the
+**BashBugDump.log** (see the section [below](#the-bashbugdumplog)). Failing to do so
+will hinder debugging - post at least the contents of any `stdout/stderr` window
+that pops up with errors (python tracebacks).
 
 * Are you using a **bash.ini** ? If so, include its contents (in spoiler tags, please!).
 
@@ -29,13 +29,25 @@ at least the contents of any `stdout/stderr` window that pops up with errors (py
   * Your Bashed Tags (in spoiler tags). Right click on a column header in the Mods tab > 'List Bash Tags...'.
   * Your Bashed Patch config (in spoiler tags). Right click on the Bashed patch in the Mods tab > 'List Patch Config...'.
 
- To increase your chances your BP bug is fixed (to a number greater than 0) be sure to supply **the minimal load order**
-**and patch options that reproduce your bug**. That is, unselect all batch patch options and deactivate all the mods then
-try to pin down which options and which mods trigger the bug.
+ To increase your chances your BP bug is fixed (to a number greater than 0) be
+ sure to supply the **minimal load order and patch options that reproduce your
+ bug.** That is, deselect all batch patch options and deactivate all the mods
+ then try to pin down which options and which mods trigger the bug.
+
+The rest of the info we need is also contained in **`bashbugdump.log`**. In
+particular we need to know:
+
+* **Your operating system!** If on windows and UAC is enabled and the game is in
+the default directory (ex C:\Program Files (x86)\Bethesda Softworks\Oblivion) _please_ install it somewhere else.
+This can cause lots of problems.
+
+* **Wrye Bash version!** _Also_ specify if you are using Python Wrye Bash, or
+Standalone Wrye Bash exe ( WBSA ). If you're using a development version, be
+sure to include the commit SHA.
 
 ## **The bashbugdump.log**
 
-The `bashbugdump.log` contains precious information on your python install, encodings etc -
+The `BashBugDump.log` contains precious information on your python install, encodings etc -
 _you must add this to your report._ To generate it:
 
 
@@ -70,17 +82,17 @@ Wrye Bash should now launch, and doing it this way the output of errors will be 
 
 The bashbugdump.log is a text file ( loads into Windows Notepad ), and the contents can be pasted into forum posts.
 
-<br/>
 
 #####Bash log files:
 
-Apart from the bashbugdump.log Bash may create a couple other log files in the Mopy directory:
+Apart from the `bashbugdump.log` Bash may create a couple other log files in the Mopy directory:
 
-- `bashbugdump_startup.log` - if using  `Wrye Bash Debug.bat` all info before we redirect it to the bashbugdump.log
-ends up here - and it is usually not very important.
-- `bash.log` - some logging info from BAIN, you may ignore this too
-- If something goes wrong with the Standalone Wrye Bash before we redirect to bashbugdump.log you may see a message from windows
-reading:
+* `bashbugdump_startup.log` - if using `Wrye Bash Debug.bat` all info before we
+redirect it to the bashbugdump.log ends up here - and it is usually not very
+important.
+* `bash.log` - some logging info from BAIN, you may ignore this too
+* If something goes wrong with the Standalone Wrye Bash before we redirect to
+`bashbugdump.log` you may see a message from windows reading:
 
  ```
 Errors occurred
