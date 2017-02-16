@@ -33,10 +33,6 @@ at least the contents of any `stdout/stderr` window that pops up with errors (py
 **and patch options that reproduce your bug**. That is, unselect all batch patch options and deactivate all the mods then
 try to pin down which options and which mods trigger the bug.
 
-* If you think you've found an error using Standalone Wrye Bash, be sure to uninstall ALL python components and test it again first,
-to be sure we get an accurate report. Having python installed can sometimes trick the Standalone Wrye Bash into thinking that it has
-all of the files it requires, even if it really doesn't.
-
 ## **The bashbugdump.log**
 
 The `bashbugdump.log` contains precious information on your python install, encodings etc -
@@ -81,8 +77,7 @@ The bashbugdump.log is a text file ( loads into Windows Notepad ), and the conte
 Apart from the bashbugdump.log Bash may create a couple other log files in the Mopy directory:
 
 - `bashbugdump_startup.log` - if using  `Wrye Bash Debug.bat` all info before we redirect it to the bashbugdump.log
-ends up here - and it is usually not very important (has a stray loot (?) print also:
-`[2015-10-04 15:20:30.941645] [0x80000126] [trace]   Getting path to %LOCALAPPDATA%.`)
+ends up here - and it is usually not very important.
 - `bash.log` - some logging info from BAIN, you may ignore this too
 - If something goes wrong with the Standalone Wrye Bash before we redirect to bashbugdump.log you may see a message from windows
 reading:
