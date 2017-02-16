@@ -1,5 +1,5 @@
 > **NOTE:** Before posting an issue, **be sure to ask at the official thread** (links
-in the readme [front page readme](https://github.com/wrye-bash/wrye-bash)), maybe the
+in the [front page readme](https://github.com/wrye-bash/wrye-bash)), maybe the
 > bug is already fixed in some development version or you are doing something wrong.
 > Post an issue on github **ONLY** after doing so and making sure the bug is not already
 > on the bug tracker.
