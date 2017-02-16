@@ -6,7 +6,7 @@ them review. Then those branches can be pulled from the fork and integrated with
 
 ### Branches
 
-Developers should make a new branch off the `dev` branch for any work they do. Don't just start committing into an existing branch. Branching off and merging back to `dev` are discussed in the [wiki](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Contributing:-branching-and-merging-to-dev-using-rebase)
+Developers should make a new branch off the `dev` branch for any work they do. Don't just start committing into an existing branch. Branching off and merging back to `dev` are discussed in the [wiki](https://github.com/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Contributing:-branching-and-merging-to-dev-using-rebase)
 
 Only the releasers team should ever merge to `dev` and `master` branches.
 
@@ -37,10 +37,10 @@ In short
 | Branch        | Rewrite history| Branch off permanent<sup>1</sup> |Merged into   | Forked from |
 | :-------------|:--------------:| :-----------------------------:| :--------:| :----------:|
 | dev           | No             | rel-| never | master      |
-| master      | No  |   No | never | [svn 3177](https://github.com/wrye-bash/wrye-bash/tree/SVN-3177-dev-fork)
-| rel-* | No  |    No | master and dev | dev
-| issue-* | Depends<sup>2</sup>  |    No | dev or rel-* | dev or rel-*
-| devname-* | Yes  |    No | dev | any
+| master      | No  |   No | never | [svn 3177](https://github.com/wrye-bash/wrye-bash/tree/SVN-3177-dev-fork) |
+| rel-* | No  |    No | master and dev | dev |
+| issue-* | Depends<sup>2</sup>  |    No | dev or rel-* | dev or rel-* |
+| devname-* | Yes  |    No | dev | any |
 
 <sup>1</sup>: of course you can and should branch off from wherever you want locally and even publish those local branches as `devname-*` ones.
 
