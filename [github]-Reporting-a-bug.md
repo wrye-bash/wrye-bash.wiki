@@ -7,15 +7,15 @@ the key elements of your problem.
 See the GitHub [Searching issues](https://help.github.com/articles/searching-issues/)
 article for more ideas.
 
-#### Posting issues guidelines
+### Posting issues guidelines
 
 When asking for help (initially at the official forums thread linked to above)
 please provide all of the following info:
 
 * **Bug description** - be sure to include:
- - what you did (_step-by-step_),
- - what you expected, and
- - what happened.
+  * what you did (_step-by-step_),
+  * what you expected, and
+  * what happened.
 
 * Any and every **error message** you encounter: please produce the
 **BashBugDump.log** (see the section [below](#the-bashbugdumplog)). Failing to do so
@@ -52,7 +52,7 @@ The `BashBugDump.log` contains precious information on your python install, enco
 _you must add this to your report._ To generate it:
 
 
-######Python version
+##### Python version
 
 Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigate to Mopy and issue:
 
@@ -62,7 +62,7 @@ NB: `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` alone won't work. You need to
 include the full path to the python executable.
 
 
-######Standalone version
+##### Standalone version
 
 Fire up a command prompt, which will look similar to this:
 
@@ -88,7 +88,7 @@ The **bashbugdump.log** is a text file (loads into Windows Notepad), and the
 contents can be pasted into forum posts.  (Please use "spoiler tags".)
 
 
-#####Bash log files:
+#### Bash log files:
 
 Apart from the `bashbugdump.log` Bash may create a couple other log files in the Mopy directory:
 
