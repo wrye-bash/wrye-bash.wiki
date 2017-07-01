@@ -13,3 +13,13 @@ Navigate to your `.git` folder, and delete the `index` file.  Then re-checkout t
 Another solution is to issue `git rm -r . --cached -q && git reset --hard` - see our git tips page for an alias. _Be sure you have no changes you want to keep !_
 
 What's going on here is conflicting `.gitattributes` files between the two different branches.  When you swap to the other branch, the `.gitattributes` file isn't fully re-scanned.  For example, TortoiseGit seems to reparse it, so the files all have the 'non-modified' overlay icon.  However the git executable still thinks they're modified.  As stated above, even doing a revert on the files does not exit out the changes.  This is because the part of git that is responsible for handling the line endings is still going off the old `.gitattributes` file that was previously loaded (the information is cached in the `index` file, that's why we deleted it), for checking the files out, but is going off of the new one for detecting changes.  Deleting `.git/index` forces git to rescan all the local files and use the `.gitattributes` file that is in the current branch to do so.  This will let you do what you intended initiall: merge, checkout, etc.
+
+### Another possible solution
+
+(Note: this has only been tested on Linux so far, and with plain commandline git.)
+
+1. Open the `.gitattributes` file and find the line that matches the file with the broken line endings. If this is an html file, the line probably looks something like `*.html text`.
+2. Change the `text` part in that line to the line endings the file in question actually has, for example `eol=crlf`, so the line looks like `*.html eol=crlf`. Another option might be `*.html eol=lf`. See  for [the gitattributes docs](https://git-scm.com/docs/gitattributes#_effects) more info.
+3. Save the file and run `git status`. This should get git to reload the gitattributes file and the broken file should not show as modified. If it still shows, try another `eol=` value.
+4. Revert the changes to the `.gitattributes` file.
+5. _Avoid the broken file like the plague! In some editors, even opening it will trigger git to flag it again and you'll have to do this all over again._
