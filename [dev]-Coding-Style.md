@@ -9,7 +9,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 * Whitespace: do not follow PEP8 two newlines between classes guideline - _one_ newline
  (existing convention + we really can't make the files even bigger). 
  _Do follow PEP8_ on the rest on newlines (including avoiding them as hell). 
- If you miss blank lines time to consider helper methods. All files should end in 
+ If you miss blank lines, time to consider helper methods. All files should end in 
  **one** newline
  ([see also](https://stackoverflow.com/questions/729692/why-should-files-end-with-a-newline)).
  No trailing spaces.
@@ -19,7 +19,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 * Prepend unused variables with an underscore (see
  [here](http://stackoverflow.com/questions/5477134/how-can-i-get-around-declaring-an-unused-variable-in-a-for-loop)).
 * _Append_ an underscore to built in symbols that you use as names of local
- variables. Do not name your variable `file`. Name it ~~`file_`~~ - actually name it somethig
+ variables. Do not name your variable `file`. Name it ~~`file_`~~ - actually name it something
 unique and descriptive as target_ini_file - go ahead and rename variables with appended underscores.
 * `_` in general is reserved for the translation function or an undefined
  variable as python sometimes uses it in iterations.
@@ -33,14 +33,14 @@ Note on `globals()` and co: _forbidden_. Used in places in the code (most
  notably in the patcher dialog and in setting the game) but this is not to be imitated
 and actually those uses must be revisited.
 
-Variable naming: do _not_ name your local variable (or even worse a class attribute)
+Variable naming: do _not_ name your local variable (or even worse, a class attribute)
 _data, items_ or, for heaven's sake, _list_. If in doubt do a search - if your newly
 named variable has some 100 occurrences you are doing it wrong. There are a couple
 thousand occurrences of the word _data_ and half a thousand _items_ in the code. Always
 choose a descriptive name for your variable/attribute (data ? items ?) and **never** a
 python builtin/method.
 
-#####PEP8 naming
+### PEP8 naming
 
 Currently Bash uses mixed style - for the greater part the APIs I introduced in 306 and
 the code I write to these APIs use pep8_style while older code traditionalBashStyle.
@@ -60,9 +60,9 @@ PEP8 warnings currently emitted, but most importantly due to wx. The end goal (i
 is to be able to judge by the CodeStyle of methods alone if the code at hand is directly or indirectly
 wx bound or pure Python.
 
-#####Underscores:
+### Underscores
 
-Use them ! It is very useful in 100k lines of code to specify what class method/attributes 
+Use them! It is very useful in 100k lines of code to specify what class method/attributes 
 are supposed to be used by clients and what is an implementation detail. 
 Plus sorts well in
 the debugger. Unfortunately Bash was not written with encapsulation in mind - new code
@@ -74,14 +74,14 @@ etc - good code health. Keep in mind that _internal API_ is in the making.
 - Leading underscores in _method parameters_: monkey patches, WIP APIs etc - _very_ bad code health.
 Except if the method parameter is indeed only used inside the class, which may be good.
 
-#####Forbidden variable/attributes names
+### Forbidden variable/attributes names
 
-Builtins - like `file, dir, type, format, buffer` - and (expect the list to grow)
+Builtins - like `file, dir, type, format, buffer` - and (expect the list to grow):
 
     data item(s) selected refresh attr(s) mtime size path name choice(s) text _text help ini
     archive(s) sort setting(s) master(s) abs_path
 
-#####Exceptions
+### Exceptions
 
 Do _not_ base your control flow on exceptions. [Google c++ style guide](https://google.github.io/styleguide/cppguide.html#Exceptions) forbids exceptions - in python we can't quite, but certainly avoid them in your
 methods. Exception throwing methods are difficult to reason about - unfortunately,
@@ -90,11 +90,10 @@ confusion - as a lot of methods (including some std ones) throw undocumented exc
 Plus Bash exceptions were well defined in the beginning to get blurred up later (like the rest of the code).
 We need an exception module but that's later.
 
-#####General:
+### General
 
 - Patches with a negative line count will be preferred. _Less code
 more features_ is a great motto.
 - Code wrapping at 79 chars (and line count) is a measurable code metric - a space after a
 comma is not. Prefer omitting the space than splitting the line.
 - One line of code [equals](https://youtu.be/OSGv2VnC0go?t=45m58s) one sentence in English
-
