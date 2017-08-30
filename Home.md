@@ -42,5 +42,8 @@ Content:
     *   **[[github] Making A Release](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Making-A-Release)**
     *   **[[github] Reporting a bug](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Reporting-a-bug)**
 
+*   **guides:**
+    *   **[[guide] Installing and managing BodySlide with Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-installing-bodyslide-with-wrye-bash)**
+
 *   **misc:**
     *   **[Wrye Bash and Mod Organizer](/wrye-bash/wrye-bash/wiki/Wrye-Bash-and-Mod-Organizer)**
