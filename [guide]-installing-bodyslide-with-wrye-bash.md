@@ -1,4 +1,4 @@
-##Wrye Bash 307 BodySlide Installation
+## Wrye Bash 307 BodySlide Installation
 
 
 Wrye Bash 307 and greater has the ability to manage [BodySlide and Outfit Studio](http://www.nexusmods.com/skyrim/mods/49015/?) like any other mod package, allowing you to install and uninstall BodySlide data with the same level of control you have come to expect with Wrye Bash.
@@ -31,13 +31,13 @@ Notice the executble files have been skipped: as a measure of security, Wrye Bas
 15. BodySlide should now run as usual. ![BodySlide Running](images/guide/bodyslide-install/wb-bs-bodyslide-bs-app.png)
 
 ---
-######Congratulations, you now have a working installation of BodySlide / Outfit Studio!
+###### Congratulations, you now have a working installation of BodySlide / Outfit Studio!
 *Pro-Tip:* You can create a shortcut to BodySlide x64.exe (or bodyslide.exe) and drag it into the `mopy\apps` directory to create a shortcut which will allow you to start BodySlide from within Wrye Bash. The icon will appear on the bottom bar with all of the other utility icons.
 
 **NOTE:** after your first run of BodySlide, Wrye Bash will detect the changes in the BodySlide settings and log files. This is completely normal since technically the stock file has been overwritten by your custom settings. You can disegard the yellow square icon as long as the entire name of the package does not have a yellow highlight.
 
 ---
-####BONUS - Adding mods containing Bodyslide Data
+#### BONUS - Adding mods containing Bodyslide Data
 
 Wrye Bash also supports mods that include BodySlide data such as armor and custom shape mods. These are managed as part of the mod just like any other package. No manual copying is needed for mods that include regular BodySlide shape and slider data.
 
