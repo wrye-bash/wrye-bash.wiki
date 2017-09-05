@@ -23,7 +23,7 @@ The example screenshots in this document show Wrye Bash for Skyrim Legendary Edi
 
 6. After you have verified everything is ready to install, right click the package, select "Install" and wait for the installation to complete. 
 
-7. ![BS Installing](images/guide/bodyslide-install/wb-bs-installing.png)
+![BS Installing](images/guide/bodyslide-install/wb-bs-installing.png)
 
 8. Once the installer completes, you will now need to install the executable files that are skipped. Right-click the BodySlide package and select "Open" (or double-click) to open it in your compressed archive manager. This example uses 7Zip, but the process is similar in WinRAR and other utilities.
 
