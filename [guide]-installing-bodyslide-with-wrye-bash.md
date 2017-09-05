@@ -9,25 +9,40 @@ The example screenshots in this document show Wrye Bash for Skyrim Legendary Edi
 
 #### Installing BodySlide and Outfit Studio
 1. To begin installation, download [Bodyslide](http://www.nexusmods.com/skyrim/mods/49015/?) from the Nexus and place it in your `Bash Installers` folder for the game you will be installing it for.
+
 2. Launch Wrye Bash for the target game and select your Installers tab.
+
 3. Locate the BodySlide BAIN package and move it into your preferred install position. It is recommended that you place it under it's own marker so you can locate it and other BodySlide-related packages in your mod list more easily.
+
 4. Select the package and review the information in the package details panel.![Package Details Panel](images/guide/bodyslide-install/wb-bs-details.png) 
-In this example the `00 Bodyslide` package that contains the main Bodyslide files, `02 UUNP` for the Universal UNP Bodyslide shape data, and `Physics UUNP` to install the SKSE plugins necessary for physics support have been selected. This will vary slightly for FO4 and SSE of course due to differences in package contents.
+  In this example the `00 Bodyslide` package that contains the main Bodyslide files, `02 UUNP` for the Universal UNP Bodyslide shape data, and `Physics UUNP` to install the SKSE plugins necessary for physics support have been selected. This will vary slightly for FO4 and SSE of course due to differences in package contents.
+
 5. Review the Skips tab in the package info panel.
-![Package skip info](images/guide/bodyslide-install/wb-bs-skipped.png)
-Notice the executble files have been skipped: as a measure of security, Wrye Bash does not install executable files. Therefore the two .exe files will need to be installed manually.
-6. After you have verified everything is ready to install, right click the package, select "Install" and wait for the installation to complete. ![BS Installing](images/guide/bodyslide-install/wb-bs-installing.png)
-7. Once the installer completes, you will now need to install the executable files that are skipped. Right-click the BodySlide package and select "Open" (or double-click) to open it in your compressed archive manager. This example uses 7Zip, but the process is similar in WinRAR and other utilities.![open BS package](images/guide/bodyslide-install/wb-bs-open.png)
-8. Once the archive opens in your manager, find the `00 Bodyslide` folder, drill down from that folder to the `Bodyslide` folder, and open it.![drill down into the package](images/guide/bodyslide-install/wb-bs-7zip-bs-folder.png)
-9. Once you find the Bodyslide.exe files listed above, you're in the right spot. Leave your archive manager running and Alt+Tab back to your Windows desktop.
-10. Use Windows Explorer file manager to open your game folder and navigate to the Data folder. You will need to drill down from there to find where BodySlide lives.
-![Skyrim Data Folder](images/guide/bodyslide-install/wb-bs-bodyslide-folder.png) 
+  ![Package skip info](images/guide/bodyslide-install/wb-bs-skipped.png)
+  Notice the executble files have been skipped: as a measure of security, Wrye Bash does not install executable files. Therefore the two .exe files will need to be installed manually.
+
+6. After you have verified everything is ready to install, right click the package, select "Install" and wait for the installation to complete. 
+
+7. ![BS Installing](images/guide/bodyslide-install/wb-bs-installing.png)
+
+8. Once the installer completes, you will now need to install the executable files that are skipped. Right-click the BodySlide package and select "Open" (or double-click) to open it in your compressed archive manager. This example uses 7Zip, but the process is similar in WinRAR and other utilities.
+
+   ![open BS package](images/guide/bodyslide-install/wb-bs-open.png)
+
+9. Once the archive opens in your manager, find the `00 Bodyslide` folder, drill down from that folder to the `Bodyslide` folder, and open it.
+
+   ![drill down into the package](images/guide/bodyslide-install/wb-bs-7zip-bs-folder.png)
+
+10. Once you find the Bodyslide.exe files listed above, you're in the right spot. Leave your archive manager running and Alt+Tab back to your Windows desktop.
+
+11. Use Windows Explorer file manager to open your game folder and navigate to the Data folder. You will need to drill down from there to find where BodySlide lives.
+   ![Skyrim Data Folder](images/guide/bodyslide-install/wb-bs-bodyslide-folder.png) 
  - In Skyrim LE and SSE, this will be in `Data\CalienteTools\BodySlide\`
  - In Fallout 4, this will be in `Data\Tools\BodySlide`
 11. Once you arrive at your BodySlide folder, it should look similar to the above with no exe files present. Leave the window open and Alt-Tab back to your archive manager.
 12. Drag and drop the BodySlide executables into the BodySlide folder. ![Drag and drop](images/guide/bodyslide-install/wb-bs-getting-ready-to-drag.png)
-13.  Once the files copy in from the archive, your BodySlide installation is complete.![Drag and drop result](images/guide/bodyslide-install/wb-bs-final.png)
-14.  You can now run BodySlide to complete the initial game selection setup. Double-click either the 64-bit executable (BodySlide x64.exe) or the regular 32-bit executable and select the game you are installing for. ![select your game](images/guide/bodyslide-install/wb-bs-choose-game.png)
+13. Once the files copy in from the archive, your BodySlide installation is complete.![Drag and drop result](images/guide/bodyslide-install/wb-bs-final.png)
+14. You can now run BodySlide to complete the initial game selection setup. Double-click either the 64-bit executable (BodySlide x64.exe) or the regular 32-bit executable and select the game you are installing for. ![select your game](images/guide/bodyslide-install/wb-bs-choose-game.png)
 15. BodySlide should now run as usual. ![BodySlide Running](images/guide/bodyslide-install/wb-bs-bodyslide-bs-app.png)
 
 ---
@@ -42,3 +57,6 @@ Notice the executble files have been skipped: as a measure of security, Wrye Bas
 Wrye Bash also supports mods that include BodySlide data such as armor and custom shape mods. These are managed as part of the mod just like any other package. No manual copying is needed for mods that include regular BodySlide shape and slider data.
 
 ![adding sliders is easy](images/guide/bodyslide-install/wb-bs-adding-sliders.png)
+
+
+#### Keeping your BodySlide executable files safe
