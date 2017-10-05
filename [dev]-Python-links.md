@@ -34,3 +34,4 @@ Misc python links - do not edit this page
 - [PyCharm include and modify External library in project](https://stackoverflow.com/q/21970771/281545)
 - [Type Hinting in PyCharm](https://www.jetbrains.com/help/pycharm/type-hinting-in-pycharm.html#legacy)
 - [PyCharm forum](https://intellij-support.jetbrains.com/hc/en-us/community/topics/200379535-PyCharm)
+- [Editing remote files](https://blog.jetbrains.com/pycharm/2015/06/feature-spotlight-editing-remote-files/)
