@@ -8,8 +8,25 @@ Misc python links - do not edit this page
 
 #### exceptions
 
-[5. Built-in Exceptions — Python 3.5.4 documentation](https://docs.python.org/3.5/library/exceptions.html#os-exceptions)
+- [5. Built-in Exceptions — Python 3.5.4 documentation](https://docs.python.org/3.5/library/exceptions.html#os-exceptions)
+- [Alex Martelli - Exception and error handling in Python 2 and Python 3 - PyCon 2016](https://www.youtube.com/watch?v=frZrBgWHJdY&feature=youtu.be&t=3m46s)
 
 #### struct
 
 - [breaking a 32-bit number into individual fields](https://stackoverflow.com/q/2139377/281545)
+
+#### iterators performance
+
+- [Python: Why is list comprehension slower than for loop](https://stackoverflow.com/q/27905965/281545)
+- [Why is this genexp performing worse than a list comprehension?](https://stackoverflow.com/q/2173845/281545)
+
+#### misc
+
+- [ The code that definitely won't have bugs is the code that isn't there - __lt__ instead of __cmp__ - Stack Overflow](https://stackoverflow.com/a/1061350/281545)
+- [Hidden features of Python [closed]](https://stackoverflow.com/q/101268/281545)
+
+#### pycharm
+
+- [PyCharm include and modify External library in project](https://stackoverflow.com/q/21970771/281545)
+- [Type Hinting in PyCharm](https://www.jetbrains.com/help/pycharm/type-hinting-in-pycharm.html#legacy)
+- [PyCharm forum](https://intellij-support.jetbrains.com/hc/en-us/community/topics/200379535-PyCharm)
