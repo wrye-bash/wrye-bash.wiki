@@ -10,6 +10,9 @@ Misc python links - do not edit this page
 
 - [5. Built-in Exceptions — Python 3.5.4 documentation](https://docs.python.org/3.5/library/exceptions.html#os-exceptions)
 - [Alex Martelli - Exception and error handling in Python 2 and Python 3 - PyCon 2016](https://www.youtube.com/watch?v=frZrBgWHJdY&feature=youtu.be&t=3m46s)
+- ["Inner exception" (with traceback) in Python? - Stack Overflow](http://stackoverflow.com/questions/1350671/inner-exception-with-traceback-in-python/1350981#1350981)
+- [Re-raising Exceptions](http://www.ianbicking.org/blog/2007/09/re-raising-exceptions.html)
+
 
 #### struct
 
