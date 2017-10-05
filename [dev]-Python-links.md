@@ -22,6 +22,7 @@ Misc python links - do not edit this page
 
 - [Python: Why is list comprehension slower than for loop](https://stackoverflow.com/q/27905965/281545)
 - [Why is this genexp performing worse than a list comprehension?](https://stackoverflow.com/q/2173845/281545)
+- [!!! python - sorted() using Generator Expressions Rather Than Lists](https://stackoverflow.com/q/4154571/281545)
 
 #### misc
 
