@@ -38,4 +38,5 @@ Misc python links - do not edit this page
 
 #### cookbok
 
-[Convert hex string to int in Python](https://stackoverflow.com/a/37221971/281545)
+- [Convert hex string to int in Python](https://stackoverflow.com/a/37221971/281545)
+- [Convert bytes to a Python string](https://stackoverflow.com/a/12073686/281545)
