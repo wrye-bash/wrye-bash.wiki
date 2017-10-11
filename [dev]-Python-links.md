@@ -35,3 +35,7 @@ Misc python links - do not edit this page
 - [Type Hinting in PyCharm](https://www.jetbrains.com/help/pycharm/type-hinting-in-pycharm.html#legacy)
 - [PyCharm forum](https://intellij-support.jetbrains.com/hc/en-us/community/topics/200379535-PyCharm)
 - [Editing remote files](https://blog.jetbrains.com/pycharm/2015/06/feature-spotlight-editing-remote-files/)
+
+#### cookbok
+
+[Convert hex string to int in Python](https://stackoverflow.com/a/37221971/281545)
