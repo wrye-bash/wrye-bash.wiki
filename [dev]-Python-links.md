@@ -26,7 +26,7 @@ Misc python links - do not edit this page
 
 #### misc
 
-- [ The code that definitely won't have bugs is the code that isn't there - __lt__ instead of __cmp__ - Stack Overflow](https://stackoverflow.com/a/1061350/281545)
+- [ The code that definitely won't have bugs is the code that isn't there - `__lt__` instead of `__cmp__` - Stack Overflow](https://stackoverflow.com/a/1061350/281545)
 - [Hidden features of Python [closed]](https://stackoverflow.com/q/101268/281545)
 
 #### pycharm
