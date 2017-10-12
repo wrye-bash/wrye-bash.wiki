@@ -13,7 +13,6 @@ Misc python links - do not edit this page
 - ["Inner exception" (with traceback) in Python? - Stack Overflow](http://stackoverflow.com/questions/1350671/inner-exception-with-traceback-in-python/1350981#1350981)
 - [Re-raising Exceptions](http://www.ianbicking.org/blog/2007/09/re-raising-exceptions.html)
 
-
 #### struct
 
 - [breaking a 32-bit number into individual fields](https://stackoverflow.com/q/2139377/281545)
@@ -23,6 +22,14 @@ Misc python links - do not edit this page
 - [Python: Why is list comprehension slower than for loop](https://stackoverflow.com/q/27905965/281545)
 - [Why is this genexp performing worse than a list comprehension?](https://stackoverflow.com/q/2173845/281545)
 - [!!! python - sorted() using Generator Expressions Rather Than Lists](https://stackoverflow.com/q/4154571/281545)
+
+#### argparse
+
+- [In Python, using argparse, allow only positive integers](https://stackoverflow.com/a/14117511/281545)
+- [Python argparse integer condition (>=12)](https://stackoverflow.com/a/18700817/281545) - as above but using a
+custom action too ;)
+- [Case insensitive argparse choices](https://stackoverflow.com/a/27628376/281545) (without losing the case info)
+- [Python argparse: default value or specified value](https://stackoverflow.com/a/15301183/281545)
 
 #### misc
 
