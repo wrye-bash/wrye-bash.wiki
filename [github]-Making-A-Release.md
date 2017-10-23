@@ -20,7 +20,8 @@ bugs/enhancements lists).  The easiest way to install this is with pip (`pip ins
 
         >c:\Python27\python.exe -m pip install gitpython
 
-This library is used to ensure only the repository files get included in the distributable packages.
+  This library is used to ensure only the repository files get included in the distributable packages.
+* install latest [scandir](https://pypi.python.org/pypi/scandir) - see [this](https://github.com/wrye-bash/wrye-bash/issues/371#issuecomment-327755484) for dependencies.
 
 
 ### 2. Check, Double Check, and Check Again
