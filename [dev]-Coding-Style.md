@@ -78,8 +78,26 @@ Except if the method parameter is indeed only used inside the class, which may b
 
 Builtins - like `file, dir, type, format, buffer` - and (expect the list to grow):
 
-    data item(s) selected refresh attr(s) mtime size path name choice(s) text _text help ini
-    archive(s) sort setting(s) master(s) abs_path
+    data # a bane in 305, mostly fixed now
+    item(s) # similar to data, in the Tanks/List code
+    selected # see above, Links code + mods (now active and co)
+    refresh
+    attr(s)
+    mtime
+    size # nasty one - rename local variables to more descriptive names
+    size_ # reserved for loadData
+    path
+    name 
+    choice(s) 
+    text
+    _text
+    help 
+    ini
+    archive(s)
+    sort(ed) # builtin status, hey
+    setting(s)
+    master(s)
+    abs_path
 
 ### Exceptions
 
