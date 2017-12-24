@@ -76,7 +76,7 @@ Except if the method parameter is indeed only used inside the class, which may b
 
 ### Forbidden variable/attributes names
 
-Builtins - like `file, dir, type, format, buffer` - and (expect the list to grow):
+Builtins - like `file, dir, type, format, buffer` - and things like (expect the list to grow):
 
     data # a bane in 305, mostly fixed now
     item(s) # similar to data, in the Tanks/List code
@@ -98,6 +98,8 @@ Builtins - like `file, dir, type, format, buffer` - and (expect the list to grow
     setting(s)
     master(s)
     abs_path
+    settings
+    merged, imported (with or without leading underscore(s))
 
 ### Exceptions
 
