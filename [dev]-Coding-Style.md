@@ -40,6 +40,33 @@ thousand occurrences of the word _data_ and half a thousand _items_ in the code.
 choose a descriptive name for your variable/attribute (data ? items ?) and **never** a
 python builtin/method.
 
+#### Forbidden variable/attributes names
+
+Builtins - like `file, dir, type, format, buffer` - and things like (expect the list to grow):
+
+    data # a bane in 305, mostly fixed now
+    item(s) # similar to data, in the Tanks/List code
+    selected # see above, Links code + mods (now active and co)
+    refresh
+    attr(s)
+    mtime
+    size # nasty one - rename local variables to more descriptive names
+    size_ # reserved for loadData
+    path
+    name 
+    choice(s) 
+    text
+    _text
+    help 
+    ini
+    archive(s)
+    sort(ed) # builtin status, hey
+    setting(s)
+    master(s)
+    abs_path
+    settings
+    merged, imported (with or without leading underscore(s))
+
 ### PEP8 naming
 
 Currently Bash uses mixed style - for the greater part the APIs I introduced in 306 and
@@ -73,33 +100,6 @@ etc - good code health. Keep in mind that _internal API_ is in the making.
 - Trailing underscores: signal shadowing - bad code health.
 - Leading underscores in _method parameters_: monkey patches, WIP APIs etc - _very_ bad code health.
 Except if the method parameter is indeed only used inside the class, which may be good.
-
-### Forbidden variable/attributes names
-
-Builtins - like `file, dir, type, format, buffer` - and things like (expect the list to grow):
-
-    data # a bane in 305, mostly fixed now
-    item(s) # similar to data, in the Tanks/List code
-    selected # see above, Links code + mods (now active and co)
-    refresh
-    attr(s)
-    mtime
-    size # nasty one - rename local variables to more descriptive names
-    size_ # reserved for loadData
-    path
-    name 
-    choice(s) 
-    text
-    _text
-    help 
-    ini
-    archive(s)
-    sort(ed) # builtin status, hey
-    setting(s)
-    master(s)
-    abs_path
-    settings
-    merged, imported (with or without leading underscore(s))
 
 ### Exceptions
 
