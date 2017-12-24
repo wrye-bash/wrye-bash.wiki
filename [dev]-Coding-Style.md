@@ -108,7 +108,6 @@ methods. Exception throwing methods are difficult to reason about - unfortunatel
 unlike Java's, python's exceptions are not required to be caught or declared in the method signature leading to even more
 confusion - as a lot of methods (including some std ones) throw undocumented exceptions.
 Plus Bash exceptions were well defined in the beginning to get blurred up later (like the rest of the code).
-We need an exception module but that's later.
 
 ### General
 
