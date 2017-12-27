@@ -66,6 +66,8 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     abs_path
     settings
     merged, imported (with or without leading underscore(s))
+    fullpath
+    factory
 
 ### PEP8 naming
 
