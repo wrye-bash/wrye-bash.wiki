@@ -23,6 +23,23 @@ bugs/enhancements lists).  The easiest way to install this is with pip (`pip ins
   This library is used to ensure only the repository files get included in the distributable packages.
 * install latest [scandir](https://pypi.python.org/pypi/scandir) - see [this](https://github.com/wrye-bash/wrye-bash/issues/371#issuecomment-327755484) for dependencies.
 
+### (Optional) Update the loot API
+If the loot API was updated without any breaking changes it can in theory be updated by copying to new `loot_api.dll` and `loot_apy.pyd` files into the `Mopy` folder, overwriting the old ones. It is better, however, to also update the `install_loot_api.py` script found in the `scripts` folder. Assuming you use PyCharm:
+1. Copy the new `loot_api.dll` and `loot_apy.pyd` files into the `Mopy` folder.
+2. We need to find out the new loot API Wrappers version and revision. Open a Python Console and run
+   ```
+   >>> import sys
+   >>> sys.path.append('Mopy')
+   >>> import loot_api
+   >>> loot_api.WrapperVersion.string()
+   u'3.0.0'
+   >>> loot_api.WrapperVersion.revision
+   u'1275a11'
+   ```
+3. Edit `scripts\install_loot_api.py` updating the variables `lootApiWrapperVersion` and `lootApiWrapperRevision` at the top of the file to the new values.
+4. Delete `loot_api.dll` and `loot_apy.pyd` from the `Mopy` folder.
+5. Run `scripts\install_loot_api.py`. If everything worked it will have downloaded the correct loot API version into the `Mopy` folder. Now every Dev can update the loot api version by deleting those two files and running the script.
+6. Commit the changes.
 
 ### 2. Check, Double Check, and Check Again
 Make sure *every* commit that you want included in your release has been merged into `dev`.  The best way to do this is to open
@@ -48,6 +65,7 @@ Commit the changes in `dev`.
 
 ### 4. Make Changes to Your Release Branch
 This entails quite a bit.
+* Update the Taglists. Run the script `mktaglist.py` from the `scripts` folder of the main repo. This will update the `taglist.yaml` files is the `Mopy\Bash Patches\<Game Name>\` folders.
 * Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/meta.  This will download the closed issues from github (the milestone for the current release must
 be still open) and let you edit them and then will generate three files in the `ChangeLogs` directory, 
   * `Changelog - <rel>.bbcode.txt` - This you will use for updating the Nexus and Bethesda Forums posts.
@@ -55,7 +73,6 @@ be still open) and let you edit them and then will generate three files in the `
   * `Changelog - <rel>.txt` - This is what will be inserted into `Wrye Bash Version History.html`
 * Update `Wrye Bash Version History.html` with this change log - use the `generate_version_history` script in https://github.com/wrye-bash/meta. The script should copy this file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme") repository, provided you cloned it in the same root dir as the meta repo. Otherwise update manually.
 * Currently manual: Copy the remaining readme files from the main wrye-bash repository to the online readme repository.  This will sync any changes to ensure the online readme is current up to the most recent release.
-
 
 ### 5. Merge Your Changes into `master` (and `dev`)
 
