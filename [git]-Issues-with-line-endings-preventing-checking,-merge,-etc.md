@@ -23,3 +23,20 @@ What's going on here is conflicting `.gitattributes` files between the two diffe
 3. Save the file and run `git status`. This should get git to reload the gitattributes file and the broken file should not show as modified. If it still shows, try another `eol=` value.
 4. Revert the changes to the `.gitattributes` file.
 5. _Avoid the broken file like the plague! In some editors, even opening it will trigger git to flag it again and you'll have to do this all over again._
+
+### Solution #3
+
+(Note: this has only been tested on Linux so far, and with plain commandline git.)
+
+Not a permanent solution but a quick fix that works 99% of the time:
+
+1. Take note of the file extensions of these annoying files.
+2. Open the `.gitattributes` file and, at the end of the file, add each file extension in a separate line as such: `*.txt binary`, replacing `txt` with the correct extension.
+3. Save and close the `.gitattributes` file.
+4. Run `git status` and make sure the only change left is the `.gitattributes`.
+5. Now run `git checkout -- .` to reset all changes.
+6. Quickly rebase and avoid git rescanning your files!
+
+### Final Solution
+
+If all else fails, commit those pesky files, rebase without editing this last commit (keep it at the end!) and when you're done rebasing run `git reset HEAD^` to get rid of it. This is the least permanent solution but is guaranteed to work.
