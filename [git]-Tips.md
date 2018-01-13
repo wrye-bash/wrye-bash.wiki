@@ -136,7 +136,7 @@ Essentially you just need to issue :
 
          `find . -name "*.pyc" -exec rm {} \;`
 
-- [Github Secrets] (https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
+- [Github Secrets](https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
 
 - **[Find any file deleted in any commit in the tree](http://stackoverflow.com/a/36117840/281545)**:
 
@@ -145,3 +145,17 @@ Essentially you just need to issue :
 - **[Create a branch from git stash](https://git-scm.com/book/en/v1/Git-Tools-Stashing#Creating-a-Branch-from-a-Stash)**
 
         $ git stash branch testchanges
+
+- Advanced: **[Git interactive rebase: instruct git to resolve conflicts keeping the HEAD version](https://stackoverflow.com/q/37764407/281545)**. As torek the great [comments](https://stackoverflow.com/questions/37764407/git-interactive-rebase-any-way-to-instruct-git-to-resolve-conflicts-keeping-th#comment63003532_37765047) dump the cryptic script from the linked answer:
+
+	```
+	git ls-files -u | cut -f2- | uniq | git checkout-index --stdin --stage=all \
+	| while read base ours theirs path; do
+	        git merge-file --ours \
+	                -L "$path" -L o/"$path" -L b/"$path" \
+	                -- $ours $base $theirs
+	        mv $ours "$path"
+	        rm $base $theirs
+	done
+	```
+   run `git rebase -i`, and whenever it stops with conflicts, run the script. Very handy to quickly resolve conflicts from a branch that failed out of sync with upstream
