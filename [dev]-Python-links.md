@@ -31,9 +31,13 @@ custom action too ;)
 - [Case insensitive argparse choices](https://stackoverflow.com/a/27628376/281545) (without losing the case info)
 - [Python argparse: default value or specified value](https://stackoverflow.com/a/15301183/281545)
 
+#### regexes
+
+- [Is it worth using Python's re.compile?](https://stackoverflow.com/q/452104/281545)
+
 #### misc
 
-- [ The code that definitely won't have bugs is the code that isn't there - `__lt__` instead of `__cmp__` - Stack Overflow](https://stackoverflow.com/a/1061350/281545)
+- [The code that definitely won't have bugs is the code that isn't there - `__lt__` instead of `__cmp__` - Stack Overflow](https://stackoverflow.com/a/1061350/281545)
 - [Hidden features of Python [closed]](https://stackoverflow.com/q/101268/281545)
 
 #### pycharm
