@@ -4,7 +4,7 @@ The commands are typed in the msysgit Bash window.
 
         git config --global rerere.enabled true
 
- This will remember the resolution you made for a conflict and reapply it when you perform
+  This will remember the resolution you made for a conflict and reapply it when you perform
 an identical rebase. If you recorded one wrong resolution you can always [forget it](http://stackoverflow.com/a/5521483/281545).
 
 - __[Compare two commits in gitk](http://stackoverflow.com/a/17549542/281545)__
@@ -13,27 +13,27 @@ an identical rebase. If you recorded one wrong resolution you can always [forget
 
 - __[Set up an editor for git Bash](http://stackoverflow.com/a/773973/281545)__
 
- Do it! It is essential to use git rebase and if you can't use vi you won't be able.
+  Do it! It is essential to use git rebase and if you can't use vi you won't be able.
 Essentially you just need to issue :
 
         git config --global core.editor "'C:/Program Files/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"
 
- (for Notepad++ for instance) but see [here](http://stackoverflow.com/questions/10564/how-can-i-set-up-an-editor-to-work-with-git-on-windows/773973#773973) for latest updates and more flexible ways.
+  (for Notepad++ for instance) but see [here](http://stackoverflow.com/questions/10564/how-can-i-set-up-an-editor-to-work-with-git-on-windows/773973#773973) for latest updates and more flexible ways.
 
 - __[Show all changed files between two commits](http://stackoverflow.com/a/1552353/281545)__
 
-  `git diff --name-only SHA1 SHA2`
+   `git diff --name-only SHA1 SHA2`
 
- [If you want also to see the status](http://stackoverflow.com/a/822859/281545) (modified, deleted, added)
+  [If you want also to see the status](http://stackoverflow.com/a/822859/281545) (modified, deleted, added)
 
   `git diff --name-status SHA1 SHA2`
 
- [And to see lines added or deleted](http://stackoverflow.com/questions/4822471/count-number-of-lines-in-a-git-repository)
+  [And to see lines added or deleted](http://stackoverflow.com/questions/4822471/count-number-of-lines-in-a-git-repository)
 
   `git diff --stat SHA1 SHA2`
- the SHAs can actually be branch names as in `git diff --stat master dev`
+  the SHAs can actually be branch names as in `git diff --stat master dev`
 
- Bonus: [Exclude a directory from git diff](http://stackoverflow.com/a/29374503/281545):
+  Bonus: [Exclude a directory from git diff](http://stackoverflow.com/a/29374503/281545):
 
   `git diff --stat dev -- . ':!/Mopy/Docs/*'`  
 
@@ -52,7 +52,7 @@ Essentially you just need to issue :
   ```
   Now just issue `git crlf` in git bash.
 
-- #####Copying commit information
+- ##### Copying commit information
 
   I had to merge an old pull request - after I created a merge commit
   (with parents the dev branch and the pull request commit)
@@ -66,14 +66,14 @@ Essentially you just need to issue :
 
       git commit -C <sha-of-pull-request-commit> --amend # on dev
 
-- #####Excluding files locally
+- ##### Excluding files locally
 
   You may want to exclude files or directories locally - use the `.git/info/exclude` file. It has exactly the same syntax as the .gitignore file and comes very handy when you have files you want to exclude locally. You can copy paste the filename from git gui as above (where the file will appear as untracked) and issue:
 
          echo "junk filename with spaces" >> .git/info/exclude
   
 
-- #####Recovering from a (mild) upstream rebase
+- ##### Recovering from a (mild) upstream rebase
 
   I had to recover from an upstream rebase (the #78) and I hadn't done this before. `git pull` by default force updates the local refs to the remote branches.
 
@@ -86,7 +86,7 @@ Essentially you just need to issue :
 
   I had to manually reset my local tracking branches to the remote ones - I did it conveniently in gitk (encountered line endings spurious diffs, used the `git rm cached && reset` tip to overcome). In the process I realized that I had a lot of stale remote branches - [to clear them](http://stackoverflow.com/a/3184742/281545):
 
-- #####Clear (aka prune) deleted remote branches
+- ##### Clear (aka prune) deleted remote branches
 
 	```
 	$ git remote prune origin --dry-run
@@ -98,9 +98,9 @@ Essentially you just need to issue :
 	```
   `--dry-run` is always a good idea - omit it and go for it. Other solutions described [here](http://stackoverflow.com/a/3184742/281545) - `git branch -rd origin/branchname` would come handy.  
   In most cases `git pull --prune` would suffice.  
- To actually delete a _remote branch_ (in github) [use](http://stackoverflow.com/questions/2003505/delete-a-git-branch-both-locally-and-remotely) `git push origin --delete <branchName>`
+  To actually delete a _remote branch_ (in github) [use](http://stackoverflow.com/questions/2003505/delete-a-git-branch-both-locally-and-remotely) `git push origin --delete <branchName>`
 
-- #####Alias for running gitk & git gui at once
+- ##### Alias for running gitk & git gui at once
 
   If you find yourself using gitk and git gui commands a lot (you should!) [here is an alias](http://stackoverflow.com/questions/17549670/git-alias-for-starting-gitk-and-git-gui-in-the-background) you could use (in your `~/.gitconfig` file):
 
@@ -108,7 +108,7 @@ Essentially you just need to issue :
 	[alias]
 		gg = !sh -c ": ; (gitk --all &) ; (git gui &)"
 	```
-- #####Alias for running notepad++ right from git Bash
+- ##### Alias for running notepad++ right from git Bash
 
   You should add this to your "C:\Users\User\\.bash_profile":
 
@@ -119,7 +119,7 @@ Essentially you just need to issue :
   Notice you can easily copy the path to the file from git gui:
   ![git gui copy filename](images/git gui copy filename.jpg)
 
-- #####Lola
+- ##### Lola
 
   I do recommend `gitk --all &` for viewing the tree but for the shell crowd there is [lola](http://blog.kfish.org/2010/04/git-lola.html). Just copy the following into ~/.gitconfig for your full color git lola action:
 
@@ -141,3 +141,7 @@ Essentially you just need to issue :
 - **[Find any file deleted in any commit in the tree](http://stackoverflow.com/a/36117840/281545)**:
 
          git log --diff-filter=D --summary | grep "delete mode 100" | cut -c 21- | sort > deleted.txt
+
+- **[Create a branch from git stash](https://git-scm.com/book/en/v1/Git-Tools-Stashing#Creating-a-Branch-from-a-Stash)**
+
+        $ git stash branch testchanges
