@@ -1,5 +1,9 @@
 The commands are typed in the msysgit Bash window.
 
+- **List files**:
+
+        git ls-tree -r dev --name-only
+
 - **[Enable git rerere](https://medium.com/@porteneuve/fix-conflicts-only-once-with-git-rerere-7d116b2cec67#.3y5c11hd3)** (stands for [reuse recorded resolution](https://www.kernel.org/pub/software/scm/git/docs/git-rerere.html)):
 
         git config --global rerere.enabled true
