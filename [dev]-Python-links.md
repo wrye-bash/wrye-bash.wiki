@@ -34,6 +34,8 @@ custom action too ;)
 #### regexes
 
 - [Is it worth using Python's re.compile?](https://stackoverflow.com/q/452104/281545)
+- [Why does this regular expression kill the Java regex engine?](https://stackoverflow.com/a/289676/281545) - aka [Catastrophic Backtracking](https://www.regular-expressions.info/catastrophic.html)
+- [Perl Compatible Regular Expression (PCRE) in Python](https://stackoverflow.com/a/7066413/281545) with a rundown of the regex module
 
 #### misc
 
