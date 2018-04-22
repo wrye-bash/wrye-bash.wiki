@@ -7,9 +7,9 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 * Wrap your code: new code should conform to the PEP8 79 characters
  rule - [discussion](https://github.com/wrye-bash/wrye-bash/issues/74).
 * Whitespace: do not follow PEP8 two newlines between classes guideline - _one_ newline
- (existing convention + we really can't make the files even bigger). 
- _Do follow PEP8_ on the rest on newlines (including avoiding them as hell). 
- If you miss blank lines, time to consider helper methods. All files should end in 
+ (existing convention + we really can't make the files even bigger).
+ _Do follow PEP8_ on the rest on newlines (including avoiding them as hell).
+ If you miss blank lines, time to consider helper methods. All files should end in
  **one** newline
  ([see also](https://stackoverflow.com/questions/729692/why-should-files-end-with-a-newline)).
  No trailing spaces.
@@ -53,11 +53,13 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     size # nasty one - rename local variables to more descriptive names
     size_ # reserved for loadData
     path
-    name 
-    choice(s) 
+    name
+    choice(s)
     text
+    pack
+    unpack
     _text
-    help 
+    help
     ini
     archive(s)
     sort(ed) # builtin status, hey
@@ -92,8 +94,8 @@ wx bound or pure Python.
 
 ### Underscores
 
-Use them! It is very useful in 100k lines of code to specify what class method/attributes 
-are supposed to be used by clients and what is an implementation detail. 
+Use them! It is very useful in 100k lines of code to specify what class method/attributes
+are supposed to be used by clients and what is an implementation detail.
 Plus sorts well in
 the debugger. Unfortunately Bash was not written with encapsulation in mind - new code
 however is. In general:
