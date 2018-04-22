@@ -68,6 +68,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     merged, imported (with or without leading underscore(s))
     fullpath
     factory
+    group
 
 ### PEP8 naming
 
