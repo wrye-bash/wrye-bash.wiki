@@ -68,7 +68,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     merged, imported (with or without leading underscore(s))
     fullpath
     factory
-    group
+    group # an Installer attribute (yak) - and there is re.group...
 
 ### PEP8 naming
 
