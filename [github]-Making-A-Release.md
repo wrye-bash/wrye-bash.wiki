@@ -23,7 +23,7 @@ bugs/enhancements lists).  The easiest way to install this is with pip (`pip ins
   This library is used to ensure only the repository files get included in the distributable packages.
 * install latest [scandir](https://pypi.python.org/pypi/scandir) - see [this](https://github.com/wrye-bash/wrye-bash/issues/371#issuecomment-327755484) for dependencies.
 
-### (Optional) Update the loot API
+### Update the loot API
 If the loot API was updated without any breaking changes it can in theory be updated by copying to new `loot_api.dll` and `loot_apy.pyd` files into the `Mopy` folder, overwriting the old ones. It is better, however, to also update the `install_loot_api.py` script found in the `scripts` folder. Assuming you use PyCharm:
 1. Copy the new `loot_api.dll` and `loot_apy.pyd` files into the `Mopy` folder.
 2. We need to find out the new loot API Wrappers version and revision. Open a Python Console and run
@@ -40,6 +40,8 @@ If the loot API was updated without any breaking changes it can in theory be upd
 4. Delete `loot_api.dll` and `loot_apy.pyd` from the `Mopy` folder.
 5. Run `scripts\install_loot_api.py`. If everything worked it will have downloaded the correct loot API version into the `Mopy` folder. Now every Dev can update the loot api version by deleting those two files and running the script.
 6. Commit the changes.
+
+You must additionally update the `taglist.yaml` files for all supported games by running `scripts/mktaglist.py`
 
 ### 2. Check, Double Check, and Check Again
 Make sure *every* commit that you want included in your release has been merged into `dev`.  The best way to do this is to open
