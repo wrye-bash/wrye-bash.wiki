@@ -67,7 +67,6 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     setting(s)
     master(s)
     abs_path
-    settings
     merged, imported (with or without leading underscore(s))
     fullpath
     factory
@@ -109,9 +108,10 @@ Except if the method parameter is indeed only used inside the class, which may b
 
 ### Exceptions
 
-Do _not_ base your control flow on exceptions. [Google c++ style guide](https://google.github.io/styleguide/cppguide.html#Exceptions) forbids exceptions - in python we can't quite, but certainly avoid them in your
+Do _not_ base your control flow on exceptions. [Google c++ style guide](https://google.github.io/styleguide/cppguide.html#Exceptions)
+forbids exceptions - in python we can't quite, but certainly avoid them in your
 methods. Exception throwing methods are difficult to reason about - unfortunately,
-unlike Java's, python's exceptions are not required to be caught or declared in the method signature leading to even more
+unlike Java's, Python's exceptions are not required to be caught or declared in the method signature leading to even more
 confusion - as a lot of methods (including some std ones) throw undocumented exceptions.
 Plus Bash exceptions were well defined in the beginning to get blurred up later (like the rest of the code).
 
