@@ -28,6 +28,7 @@ unique and descriptive as target_ini_file - go ahead and rename variables with a
 * All Python files shebangs should be universally portable.
  Use this: `#!/usr/bin/env python`.
 * Prefer single quotes for strings, except when the string contains single quotes.
+* Inner functions must start with an underscore.
 
 Note on `globals()` and co: _forbidden_. Used in places in the code (most
  notably in the patcher dialog and in setting the game) but this is not to be imitated
