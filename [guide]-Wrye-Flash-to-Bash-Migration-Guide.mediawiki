@@ -25,7 +25,7 @@ However, the "Restore" function is currently broken in WB307, so be sure you bac
 :* [GameDir]\Data\Bash Patches || Contains CSV files used by the import/export functions. Back up any CSV files you've exported and want to keep.
 :* [GameDir]\Data\Docs || Contains installed mod "readmes". Doesn't need backing up.
 :* [GameDir]\Data\INI Tweaks || Contains "[Game] INI tweak files". Only needs backing up if you've added custom INI tweaks directly.
-:* [Game] Mods (may be in the same folder as [GameDir], but should not be under "Data") || Contains "Bash Installers" and "Bash Mod Data" sub-folders. It is important to back this up.
+:* [Game] Mods (may be in the same folder as [GameDir], but should not be under "Data") || Contains "Bash Installers" and "Bash Mod Data" sub-folders. It is important to back this up.  Note there may be some differences in these folder names between versions of "WF17" and "WB307" folders.  For instance: "Fallout 3 Mods" and "Fallout New Vegas Mods" for WF17, and "Fallout3 Mods" and "FalloutNV Mods" for WB307.  You can rename the WB17 folders to match the WB307 ones for consistency but be sure to update the appropriate "bash_default.ini" file to reflect the change.
 :* [Game] Mods\Bash Installers || Contains BAIN packages and "Bash" sub-folder. It is important to back this up.
 :* [Game] Mods\Bash Installers\Bash || Contains "Installers.dat", "Converters.dat".  (BAIN Markers are stored there as well as package install order, installed status, etc.).
 :* [Game] Mods\Bash Mod Data || Contains "Table.dat".(Installed plugins which are loaded into "Mods" tab.)
@@ -33,28 +33,19 @@ However, the "Restore" function is currently broken in WB307, so be sure you bac
 :* [Users]\AppData\Local\[Game] || Contains "Plugins.*", "NVDLCList.*". (lists "active" plugins, from the "Mods" tab. Load order information is based on current file 'modification' times.)
 
 * Open your current "Legacy" version of Wrye Bash (e.g. "Wrye Flash v17.7" or later).
-
 * Select the 'Installer' (BAIN) tab and then <Right-click> on the 'Package' field header.  Then select ' "List Packages" | "Only Show Installed?" ' and choose "No" to select your entire list of packages whether installed or not.  Note this includes any "Markers" you may have added.  Copy from the popup window into your Windows Clipboard and then save to a text file (e.g. "WF17-7 BAIN Packages_<date>-Game.txt") for reference.
-
 * Select the 'Mods' tab' and disabled/uncheck the "Bashed Patch" file.  Re-enable any deactivated plugins so everything except the BP is "active".  Then <Right-click> on the "File" field header and select "List Mods".  Note the popup window only lists "Active Mod Files", which is why it was necessary to disable the BP.  Copy from the popup window into your Windows Clipboard and then save to a text file (e.g. "WF17-7 Mod Plugins_<date>-Game.txt") for reference later.
-
 * At least until the Fallout patchers are integrated into WB307+, you have to perform a "side-by-side" install of both WF17 and WB307.  It can be done but the complexity depends upon which type of build ("Standalone" or "Python") of WF17 you installed, and whether it was into the game folder.  You may want to install the opposite type of build for WB to ensure complete separation of the two: i.e. if the WF17 installed was the "Standalone" version, then you want to install the Python version of WB307; or vice versa.  Regardless, installation to a separate folder from the game folder or any previous WB/WF install is recommended.  If you desire to test the WB development test builds are they are released, then you will want the Python version.  The "Standalone" version is compiled much less frequently, generally only when a formal "beta" version is released.  (You probably could install two versions of the same type ("Standalone" or "Python") to different folders outside of the game folder, but that was not tested in writing this document.)  The potential problems can arise where both WF17 and WB307 use (write to) the same locations.
-
 :* If installing the Python version, then install all the Wrye Bash related Python packages first.  The script "install_python.cmd" will do this in the correct sequence.  Just adjust the "set srcpath=" variable line to point to where you have downloaded the relevant files.  The "destpath=" line is not actually used, but you might want to set it for reference as to where you installed the Python files.  Everything except the "VCForPython27" files will go into that one folder.
-
 * Create a "Wrye Bash" folder outside of the game folder path.  Something relatively high level in the path such as "C:\Games\Wrye Bash".  Unpack the current version of FO3/FNV supported Wrye Bash v307 (or later) archive into that folder.  You don't want any subfolders with version names like "wrye-bash-150-fo3-fnv-support" under that folder as they will just make for a longer command line.  All you should have are "Wrye Bash\Mopy" and "Wrye Bash\scripts" and the default loose files:
 :* ".gitattributes"
 :* ".gitignore"
 :* "Contributing.md"
 :* "issue_template.md"
 :* "Readme.md"
-
 * Create a shortcut to the "Wrye Bash\Mopy\Wrye Bash Launcher.pyw" file.  It's "Start In" field should be the same folder path.
-
 * Copy the "bash_default.ini" file as "bash.ini" in the same folder.  (If you haven't made any manual adjustments to this file, the default install of WB will probably find everything just fine.  But if it doesn't, you might lose some information.  Best to play it safe.)  Then edit the following to point to your existing WF17 folders so WB307 will find your existing BAIN and "Mods" tab data.  Use the existing "Oblivion" variable names for all game versions.  These variable names are the only ones WB307 will recognize.
-
 * By default if you don't set these, WB307 will set and create the folders under the same "<install path>" to the [GameDir] (e.g. "C:\Games\Steam\steamapps\common\[Game] Mods".
-
 :* sOblivionMods=C:\Games\[Game] Mods  (up to but excluding "Bash Installers" folder (which WB adds); contains mod "packages").
 :* sBashModData=C:\Games\[Game] Mods\Bash Mod Data (contains "Table.dat": Installed packages loaded into BAIN tab.)
 :* sInstallersData=C:\Games\[Game] Mods\Bash Installers\Bash (contains "Installers.dat": contains markers for BAIN tab.)
@@ -65,7 +56,6 @@ However, the "Restore" function is currently broken in WB307, so be sure you bac
 :* bSteamInstall=True
 :* iKeepLog=1
 :* sLogFile=Mopy\bash.log
-
 : Failure to set up the "bash.ini" file correctly is likely to result in WB307 failing to recognize needed files, and create new ones without your existing data: overwriting the existing ones.  If you failed to back them up, you will have no choice but to rebuild the information by hand, referring to the "reference" files created earlier (e.g.:)
 :* "WF17-7 BAIN Packages_<date>-Game.txt"
 :* "WF17-7 Mod Plugins_<date>-Game.txt"
