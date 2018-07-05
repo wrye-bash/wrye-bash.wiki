@@ -104,7 +104,7 @@ If the markers are present, then you can enable the "Installers" from the "Insta
 
 See the "Wrye Bash General Readme" file "Backing Up & Restoring Settings" section for the locations used by WB307 related files.
 
-== Switching from WB307 back to WF17 9and vice versa) ==
+== Switching from WB307 back to WF17 (and vice versa) ==
 The "Load Order" should all be present, but likely is not sorted in "load order sequence".  This is easily corrected by just "< Left-click >" on the "Load Order" column label at the tob of the window, just under the tabs.  (Each time you click on this column header it will reverse the sort order.  This applies to all headers that can be sorted.)
 
 The same thing can occur upon switching to the "Installers" (BAIN) tab.  Here just "< Left-click >" on the "Order" column label.
