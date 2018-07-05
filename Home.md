@@ -45,6 +45,7 @@ Content:
 
 *   **guides:**
     *   **[[guide] Installing and managing BodySlide with Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-installing-bodyslide-with-wrye-bash)**
+	*   **[[guide] Wrye Flash to Bash Migration Guide](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-Wrye-Flash-to-Bash-Migration-Guide)**
 
 *   **misc:**
     *   **[Wrye Bash and Mod Organizer](/wrye-bash/wrye-bash/wiki/Wrye-Bash-and-Mod-Organizer)**
