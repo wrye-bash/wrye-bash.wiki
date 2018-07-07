@@ -8,7 +8,7 @@ This "migration guide" assumes you already have a valid, functioning installatio
 
 ## Preparation
 
-* Backup any folders you are using to test with.  The script file "[WFProfile.cmd](https://github.com/wrye-bash/wrye-bash/wiki/Script---WFProfile.cmd)" will enable you to switch between several **Wrye Flash** save game 'profiles' by renaming "Users\\[YourAccountName]\AppData\Local\FalloutNV", "Users\Saves", "Bash Installers\Bash", "Bash Mod Data", and the game "Data" folders as appropriate.  See the "**Wrye Bash** General Readme" file "Troubleshooting - Backing Up & Restoring Settings" section for the locations used by WB307 you need to manually backup those files.
+* Backup any folders you are using to test with.  The script file "[WFProfile.cmd](https://github.com/wrye-bash/wrye-bash/wiki/Script---WFProfile.cmd)" will enable you to switch between several **Wrye Flash** save game 'profiles' by renaming "Users\\\<YourAccountName>\AppData\Local\FalloutNV", "Users\Saves", "Bash Installers\Bash", "Bash Mod Data", and the game "Data" folders as appropriate.  See the "**Wrye Bash** General Readme" file "Troubleshooting - Backing Up & Restoring Settings" section for the locations used by WB307 you need to manually backup those files.
 
   However, the "Restore" function is currently broken in WB307, so be sure you backup the WF17 version of these WB related files manually; especially "Installers.dat".  On closing "Bash Installers" that file gets overwritten and if you didn't get the path to the "Bash Installers" folder correct, WB307 will write out only the markers or an empty file.
 
