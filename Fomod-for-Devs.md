@@ -1,11 +1,9 @@
-# Fomod And You
-
 This document aims to be a comprehensive guide on installing packages
 with the _fomod_ format. It is divided into three sections, __Structure__,
 __Metadata__ and __Installation__, with the __Installation__ section
 further subdivided into stages that must be followed sequentially.
 
-## Structure
+# Structure
 
 The mandatory structure for a fomod installation is quite simple. A basic
 example is shown here:
@@ -27,7 +25,7 @@ ignored by the installer.
 Everything else is up to the user, with no limitations on where plugins or data
 files are located, even within the `fomod` folder.
 
-## Metadata
+# Metadata
 
 All metadata for the installlation should be collected from the `info.xml`
 file. It's recommended this collection be done alongside the installation
@@ -48,12 +46,12 @@ The most common tags present in `info.xml` are:
 
 The values are all in each element's text.
 
-## Installation
+# Installation
 
-### Installation Requirements
+## Installation Requirements
 
-### Pre-GUI
+## Pre-GUI
 
-### GUI
+## GUI
 
-### Post-GUI
+## Post-GUI
