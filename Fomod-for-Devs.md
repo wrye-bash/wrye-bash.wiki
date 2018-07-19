@@ -50,7 +50,20 @@ The values are all in each element's text.
 # Installation
 
 The installation procedure is entirely contained in the `ModuleConfig.xml`
-file and is governed by a schema.
+file and is governed by a schema. Everything is under a `config` tag, whose job
+is to serve as the root element and nothing else. This tag can have up to 6
+child-tags, each one can be used at most once:
+
+- `moduleName`
+- `moduleImage`
+- `moduleDependencies` - see [Installation
+  Requirements](#installation-requirements)
+- `requiredInstallFiles` - see [Pre-GUI](#pre-gui)
+- `installSteps` - see [GUI](#gui)
+- `conditionalFileInstalls` - see [Post-GUI](#post-gui)
+
+Only `moduleName` is required to always appear, but without at least some of the
+others the installer does nothing.
 
 The `moduleName` tag is required and it's up to the installer's author whether
 to use this tag's text or `info.xml`'s `Name` for the package's name. This tag
@@ -125,6 +138,19 @@ Both `file` and `folder` tags have the exact same attributes:
 - __priority__ - accepts integers, default _0_. A higher number indicates the
   file or folder should be installed AFTER the items with lower priorities.
 
+#### Ordered List
+
+The tags `installSteps`, `optionalFileGroups` and `plugins` follow this
+structure.
+
+This structure is essentially just an ordered list of a given child tag. The
+child tag varies but their order is given by the __order__ attribute, possible
+values are _Ascending_, _Descending_ and _Explicit_, defaults to _Ascending_.
+
+The children are ordered by their __name__ attribute: alphabetically if
+_Ascending_, reverse alphabetical if _Descending_ and whatever order their in
+in the xml file if _Explicit_.
+
 ## Installation Requirements
 
 The `moduleDependencies` tag holds a set of requirements to start the
@@ -140,5 +166,77 @@ The `requiredInstallFiles` tag is a [File List](#file-list), which files are
 always installed regardless of the user's choices in the GUI.
 
 ## GUI
+
+The `installSteps` tag is the only portion of the installer that needs user
+interaction and, therefore, a GUI. This is an [Ordered List](#ordered-list) of
+installer pages, or _steps_ (`installStep`).
+
+Each `installStep` should therefore be treated as single page in the installer.
+To know whether it should be rendered (or even parsed) it may have the `visible`
+child tag - this is a [Dependencies Check](#dependencies-check) and this page
+should be shown to the user whenever it evaluates true.
+
+Since `installStep` is the child of an [Ordered List](#ordered-list), it has a
+__name__ attribute - it's a simple string that could also be used for a page
+title.
+
+Lastly, it has the `optionalFileGroups` child - another [Ordered
+List](#ordered-list), this time of `group`s. These are a subdivision of the
+choices whithin page, they're quite useful for having a user make several
+choices in a single page.
+
+`group`, expectedly, has a __name__ attribute similar to `installStep`'s. It
+also has a __type__ attribute, whose value determines the type of choice the
+user has to make in this group. They're mostly self-explanatory:
+
+- _SelectAtLeastOne_ - checkboxes are useful, make sure the user has selected at
+  least one.
+- _SelectAtMostOne_ - more checkboxes, add some logic to uncheck all other boxes
+  on selection.
+- _SelectExactlyOne_ - radio buttons are your friends.
+- _SelectAll_ - No need to give the user any choice here, auto select and lock
+  all checkboxes.
+- _SelectAny_ - checkboxes with no restrictions.
+
+Finally, `group` has the `plugins` child - one last [Ordered
+List](#ordered-list), this time of, you guessed it, `plugin`s. These are the
+choices available to the user and there are many useful and interesting
+children here.
+
+Let's get the attribute out of the way, __name__, same deal here. So, first
+child, `description`, its text is the choice's description. `image`, optional,
+has an attribute __path__ that contains the relative path (from the package's
+root) to the image associated with the choice. `files`, a [File
+List](#file-list). And now, `conditionFlags`.
+
+Remember the flags mentioned in `flagDependency` back there in [Dependencies
+Check](#dependencies-check)? This is where you set them. It has the `flag`
+children, where the attribute __name__ (a string) provides the flag's name and
+the text provides the value. An empty text is also valid (unsets the flag). Be
+sure to store the flags and values globally, they'll also be used later in
+[Post-Gui](#post-gui).
+
+At least one of either `files` or `conditionFlags` should be present for the
+choice to matter (otherwise even if the user chooses it, nothing happens).
+
+`typeDescriptor`, where it's decided the type of the choice, such as whether
+the user even has a choice (it could be unusable or required). The possible
+types are:
+
+- _Required_ - this choice MUST be made. It's pre-selected and the user can't
+  unselect it.
+- _Optional_ - the regular variety, choice is up to the user.
+- _Recommended_ - it's pre-selected, but user can unselect. It's left up to the
+  implementation the behaviour in case there are multiple recommended in an
+  _SelectExactlyOne_ group.
+- _NotUsable_ - user cannot choose this, lock this choice.
+- _CouldBeUsable_ - choosing this should give the user a warning to check
+  whether or not this option is safe to use.
+
+It may have one of two children:
+
+- `dependencyType`
+- `type` - the thankfully simple one, has the attribute __name__ which
+  straightforwardly sets the type.
 
 ## Post-GUI
