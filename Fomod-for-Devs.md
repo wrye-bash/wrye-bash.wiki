@@ -235,8 +235,38 @@ types are:
 
 It may have one of two children:
 
-- `dependencyType`
 - `type` - the thankfully simple one, has the attribute __name__ which
   straightforwardly sets the type.
+- `dependencyType` - here the choice's type can be decided via patterns.
+
+On `dependencyType` choices, the author doesn't set the type directly but
+has it depend on a number of factors. The two children this tag has are
+`defaultType`, where you set the type (exactly like in `type`) to be used when
+no pattern matches, and `patterns`, which is just a list of `pattern`s.
+
+Each of these `pattern`s has two children: `dependencies`, a [Dependencies
+Check](#dependencies-check), and `type`, same as the `type` before, which is
+the type to set for this choice when `dependencies` evaluates to true. You
+should take this list of `pattern`s explicitly and go down the list, evaluate
+each and set the type to the first one that matches.
+
+All that's all for the GUI stage of the installer. For a quick recap:
+
+1. Get the page list and order them;
+2. For each page:
+   1. Check if it should be rendered;
+   2. If so:
+      1. Get the page name;
+      2. Get the group list and order them.
+3. For each group:
+   1. Get the name and type;
+   2. Get the choice list and order them.
+4. For each choice:
+   1. Get the name, description and image;
+   2. Get the type;
+   3. If the choice is selectable, get the files to install and the flags to
+      (un)set.
+5. At the end of this stage, you should have a list of files/folders to install
+   and flag/value key-value pairs.
 
 ## Post-GUI
