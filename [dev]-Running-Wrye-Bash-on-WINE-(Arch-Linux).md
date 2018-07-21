@@ -3,9 +3,9 @@ run on WINE and I post this to detail my experience.
 
 **DISCLAIMER**: I am a complete WINE newbie and the info below is copy pasted from a wonky terminal.
 
-####Install WINE
+### Install WINE
 
-#####Uninstall
+#### Uninstall
 
 Because I had to redo the process
 I also needed to cleanly uninstall. WINE leaves a lot of cruft behind when uninstalled
@@ -21,7 +21,7 @@ $ rm ~/.local/share/applications/mimeinfo.cache
 $ update-desktop-database ~/.local/share/applications/
 ```
 
-#####Install
+#### Install
 Install WINE from the official repositories.
 
 ```
@@ -40,7 +40,7 @@ issues below._
 You may want to disable WINE's bad habit of messing with your file associations - [do it
 from the beginning](http://wiki.winehq.org/FAQ#head-c847a3ded88bac0e61aae0037fa7dbd4c7ae042a)
 
-####Install Pyhton prerequisites
+### Install Pyhton prerequisites
 
 While Bash's installer runs fine under WINE the recommended way to run bash on WINE is
 by the python source. One reason is that installing python via the installer will work
@@ -72,7 +72,8 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> ^D
 ```
 
-####Run Bash
+### Run Bash
+
 Make sure you are running from 
 https://github.com/wrye-bash/wrye-bash/commit/124f314100e32a18cb3c339a17f6c434e48295f8 onwards.
 Commits before https://github.com/wrye-bash/wrye-bash/commit/1a7f12bb2ff1b6aa846593fed592d69c205e2251 would not run on WINE while commit https://github.com/wrye-bash/wrye-bash/commit/e10ca695076e24e306511fa0dd3b697e0eea0146 fixes some problems I run
@@ -81,7 +82,7 @@ across on first run.
 
 - First hiccup - liblo:
 
-  ```
+```
 utumno@mrsd-arch ~/.wine/drive_c/_/Python27 $ wine python.exe /mnt//win/Users/MrD/Desktop/ZZZ/wrye-bash/Mopy/Wrye\ Bash\ Launcher.pyw -o /mnt/win/GAMES/TESIV/Oblivion
 # wine fixmes....
 [2015-09-23 02:11:37.668962] [0x90000000] [trace]   Getting path to %LOCALAPPDATA%.
@@ -103,15 +104,16 @@ Traceback (most recent call last):
     raise LibloError(result)
 ImportError: caused by <LibloError: u'LIBLO_ERROR_INVALID_ARGS:Given local data path "C:\\users\\utumno\\Local Settings\\Application Data\\Oblivion" is not a valid directory.'>
 ```
- Fix it:
 
- ```
+- Fix it:
+
+```
 utumno@mrsd-arch ~/.wine/drive_c/_/Python27 $ mkdir ~/.wine/drive_c/users/utumno/Local\ Settings/Application\ Data/Oblivion
 ```
 
 - Second hiccup (no fix yet) - comtypes on first run cause a stack overflow in `import wx.iewin`:
 
- ```
+```
 utumno@mrsd-arch ~/.wine/drive_c/_/Python27 $ wine python.exe /mnt//win/Users/MrD/Desktop/ZZZ/wrye-bash/Mopy/Wrye\ Bash\ Launcher.pyw -o /mnt/win/GAMES/TESIV/Oblivion
 wine: ....
 testing UAC
@@ -185,7 +187,7 @@ ImportError: caused by ImportError(u'caused by ImportError(u\'caused by ImportEr
 
 - Well third's the charm:
 
- ```
+```
 $ wine python.exe /mnt//win/Users/MrD/Desktop/ZZZ/wrye-bash/Mopy/Wrye\ Bash\ Launcher.pyw -o /mnt/win/GAMES/TESIV/Oblivion
 wine: cannot find L"C:\\windows\\system32\\winemenubuilder.exe"
 err:wineboot:ProcessRunKeys Error running cmd L"C:\\windows\\system32\\winemenubuilder.exe -a -r" (2)
@@ -205,16 +207,15 @@ fixme:msvcrt:__clean_type_info_names_internal (0xcb39b58) stub
 ...
 ```
 
-
-####Broken
+### Broken
 
 - Maybe because comtypes fell on its face askContinue dialogs in Bash are broken:
 
   ![broken-dialogs](https://cloud.githubusercontent.com/assets/1365079/9976292/cae1fc54-5edf-11e5-97cf-45afce238cc6.png)
 
- To fix this one edit balt.py:
+- To fix this one edit balt.py:
 
- ```
+```
 @@ -666,3 +666,3 @@ def askNumber(parent,message,prompt=u'',title=u'',value=0,min=0,max=10000):
  import windows
 -canVista = windows.TASK_DIALOG_AVAILABLE
@@ -224,7 +225,7 @@ fixme:msvcrt:__clean_type_info_names_internal (0xcb39b58) stub
 - Other things that depend on comtypes do not work - see #240. Preferably add a patch in
 your report.
 
-####Run Bash from the Standalone
+### Run Bash from the Standalone
 
 Running Bash from the standalone is certainly possible but you lose the ability to edit the code - below i run it in a wine x32 prefix which did not help solving the broken stuff
 
@@ -243,7 +244,7 @@ fixme:commctrl:TaskDialogIndirect dwCommonButtons=1 uType=0 ret=1
 ```
 
 
-####Appendix: fix wine warnings
+### Appendix: fix wine warnings
 
 In my first iterations I tried to fix some wine warnings but those do not seem to
 be necessary to run bash. After a fair amount of googling (for instance [1](https://bbs.archlinux.org/viewtopic.php?id=195878),
