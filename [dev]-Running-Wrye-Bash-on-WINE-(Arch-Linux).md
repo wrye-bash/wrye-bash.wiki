@@ -80,36 +80,7 @@ Commits before https://github.com/wrye-bash/wrye-bash/commit/1a7f12bb2ff1b6aa846
 across on first run.
  
 
-- First hiccup - liblo:
-
-```
-utumno@mrsd-arch ~/.wine/drive_c/_/Python27 $ wine python.exe /mnt//win/Users/MrD/Desktop/ZZZ/wrye-bash/Mopy/Wrye\ Bash\ Launcher.pyw -o /mnt/win/GAMES/TESIV/Oblivion
-# wine fixmes....
-[2015-09-23 02:11:37.668962] [0x90000000] [trace]   Getting path to %LOCALAPPDATA%.
-fail bash\load_order.py
-Traceback (most recent call last):
-  File "/mnt//win/Users/MrD/Desktop/ZZZ/wrye-bash/Mopy/Wrye Bash Launcher.pyw", line 88, in <module>
-    bash.main()
-  File "Z:\mnt\win\Users\MrD\Desktop\ZZZ\wrye-bash\Mopy\bash\bash.py", line 366, in main
-    opts.oblivionPath, bashIni)
-  File "bash\bosh.py", line 10441, in initBosh
-    import load_order ##: move it from here - also called from restore settings
-  File "/mnt//win/Users/MrD/Desktop/ZZZ/wrye-bash/Mopy/Wrye Bash Launcher.pyw", line 63, in load_module
-    mod = imp.load_source(fullname,filename+ext,fp)
-  File "bash\load_order.py", line 324, in <module>
-    bosh.dirs['userApp'].s)
-  File "bash\liblo.py", line 309, in __init__
-    _Clo_create_handle(byref(self._DB),game,_enc(gamePath),_enc(userPath))
-  File "bash\liblo.py", line 215, in LibloErrorCheck
-    raise LibloError(result)
-ImportError: caused by <LibloError: u'LIBLO_ERROR_INVALID_ARGS:Given local data path "C:\\users\\utumno\\Local Settings\\Application Data\\Oblivion" is not a valid directory.'>
-```
-
-- Fix it:
-
-```
-utumno@mrsd-arch ~/.wine/drive_c/_/Python27 $ mkdir ~/.wine/drive_c/users/utumno/Local\ Settings/Application\ Data/Oblivion
-```
+- First hiccup was in liblo - not present in Bash anymore so you should upgrade to 307 (beta 3 at the time of writing)!
 
 - Second hiccup (no fix yet) - comtypes on first run cause a stack overflow in `import wx.iewin`:
 
