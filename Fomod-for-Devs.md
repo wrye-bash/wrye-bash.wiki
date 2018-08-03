@@ -270,3 +270,14 @@ All that's all for the GUI stage of the installer. For a quick recap:
    and flag/value key-value pairs.
 
 ## Post-GUI
+
+Once the user has made their choices, the last stage is with the
+`conditionalFileInstalls`. This stage will install files based on multiple
+conditions and works essentially like a matrix.
+
+The `conditionalFileInstalls` tag requires the `patterns` tag which holds an
+explicit list of `pattern` children. Much like with `typeDescriptor`, the
+installer should go through each of these `pattern`s in order, try to match
+their `dependencies` child (a [Dependencies Check](#dependencies-check)) and
+if it evaluates to true, install the files in the `files` child (a [File
+List](#file-list)).
