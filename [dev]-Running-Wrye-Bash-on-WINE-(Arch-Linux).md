@@ -266,3 +266,78 @@ I am not sure I got it right but still this is a WIP.
 TODO: properly rewrite/cleanup this.
 See page history for my initial attempt
 
+# Ganda's Turn
+
+Which surprisingly, is quite short (so far). Running on wine 3.13.
+
+## Install
+
+Enable multilib first
+([ArchWiki](https://wiki.archlinux.org/index.php/Official_repositories#multilib)),
+then install WINE from the official repositories.
+
+```
+$ pacman -Syu wine
+```
+
+If you're new to wine, __READ THE WIKI PAGE__. Seriously, it will save a lot of
+[headaches](https://wiki.archlinux.org/index.php/Wine#Tips_and_tricks) later.
+
+### Install Python prerequisites
+
+Here you'll install all the necessary python packages and such to run
+wrye bash. Another warning, __ALL OF IT NEEDS TO BE 32BIT__, doesn't matter if
+your system is 64bit, if your wine install is 64bit, get the 32bit version
+__FOR EVERYTHING__. You will not believe the amount of times I needed to redo
+this because I got distracted or forgot and got one of the packages in 64bit
+and then nothing worked.
+
+All the packages are in the readme: https://github.com/wrye-bash/wrye-bash
+
+In my example I download everything to a specific folder and then install. It's
+just simpler this way but _shouldn't_ make a difference. _Shouldn't_.
+
+You should see something like this:
+
+```
+$ cd ~/wbreqs
+$ wine msiexec /i python-2.7.15.msi
+$ wine wxPython2.8-win32-unicode-2.8.12.1-py27.exe
+$ wine pywin32-223.win32-py2.7.exe
+$ wine comtypes-0.6.2.win32.exe
+$ cd ~/.wine/drive_c/Python27/
+$ wine python.exe
+Python 2.7.15 (v2.7.15:ca079a3ea3, Apr 30 2018, 16:22:17) [MSC v.1500 32 bit (Intel)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import wx
+>>> wx.version()
+'2.8.12.1 (msw-unicode)'
+```
+
+The important part is at the end, if running python, import wx and checking
+its version is like above, then you did it right. 
+
+### Install Steam and the Game[s]
+
+If you have the Game[s] installed on a windows partition then that _should_ work, so
+you can skip this. For the purists, go get steam
+[here](https://store.steampowered.com/about/), make sure to download the windows
+installer and:
+
+```
+$ wine SteamSetup.exe
+```
+
+This will be just like if you were on windows, so install steam, go to the
+Game[s] store page, start downloading/installing that and relax for a bit.
+
+Once that is done you should be all set!
+
+## Running Wrye Bash
+
+Unlike Utumno, Bash runs just fine for me (so far).
+
+```
+$ cd ~/.wine/drive_c/Python27/
+$ wine python.exe ~/git/wrye-bash/Mopy/Wrye\ Bash\ Launcher.pyw -o ../Program\ Files\ \(x86\)/Steam/steamapps/common/$GAME  #$GAME is obviously, the Game
+```
