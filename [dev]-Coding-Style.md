@@ -92,6 +92,12 @@ PEP8 warnings currently emitted, but most importantly due to wx. The end goal (i
 is to be able to judge by the CodeStyle of methods alone if the code at hand is directly or indirectly
 wx bound or pure Python.
 
+2018-11-28: Holy cow - what I intended doing is discussed by Joel Spolsky in
+[Making Wrong Code Look Wrong](https://www.joelonsoftware.com/2005/05/11/making-wrong-code-look-wrong/):
+
+> This is the real art: making robust code by literally inventing conventions that make
+> errors stand out on the screen.
+
 ### Underscores
 
 Use them! It is very useful in 100k lines of code to specify what class method/attributes
