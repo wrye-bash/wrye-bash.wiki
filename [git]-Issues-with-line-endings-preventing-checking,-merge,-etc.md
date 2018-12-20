@@ -26,7 +26,7 @@ What's going on here is conflicting `.gitattributes` files between the two diffe
 
 ### Solution #3
 
-(Note: this has only been tested on Linux so far, and with plain commandline git.)
+(Note: this has been tested on Linux (Ubuntu and Arch) and Windows and plain commandline git.)
 
 Not a permanent solution but a quick fix that works 99% of the time:
 
