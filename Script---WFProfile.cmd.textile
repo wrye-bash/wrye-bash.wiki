@@ -2,11 +2,12 @@
 ::REM v1.1 Adds some additional checks and messages to confirm moves/renames worked correctly.
 ::REM Renames "BashINI-" folders to "GPrfINI-" in "Users" to more accurately reflect
 ::REM   contents as "Game Profile INI" files.  Actually unrelated to Bash.
-::REM   If these folders exist, manually rename before running this version.
+::REM   If these folders exist from previous version, manually rename before running this version.
 
 ::REM This script is public domain.  It works as designed for the original author.
 ::REM Reference document:
 ::REM  "Windows NT Shell Scripting" by Tim Hill, McMillan Technical Publishing, ©1998; ISBN: 1-57870-047-7
+
 ::REM Everything that needs to be editted are grouped together under the ':INIT' label.
 ::REM Use at your own risk.  Make backups.  No support or warranty is offered.
 ::REM Run from the Windows "command prompt" line or a shortcut with the command line:
@@ -54,9 +55,9 @@
 ::REM   sLocalAppDataPath= Contains "Plugins.*", "NVDLCList.*".
 setlocal
 cls
-:: Check for necessary Windows version so script works correctly.
+::REM Check for necessary Windows version so script works correctly.
 set ERRMSG=This version of Windows is not supported
-if not %OS%~==Windows_NT~  goto :ABORT
+if not "Windows_NT"=="%%OS%%"  goto :ABORT
 
 :INIT
 set ERRMSG=INIT Unexpected error
