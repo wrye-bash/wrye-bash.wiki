@@ -1,3 +1,4 @@
+```
 @echo off
 ::REM v1.1 Adds some additional checks and messages to confirm moves/renames worked correctly.
 ::REM Renames "BashINI-" folders to "GPrfINI-" in "Users" to more accurately reflect
@@ -11,7 +12,7 @@
 ::REM Everything that needs to be editted are grouped together under the ':INIT' label.
 ::REM Use at your own risk.  Make backups.  No support or warranty is offered.
 ::REM Run from the Windows "command prompt" line or a shortcut with the command line:
-::REM   "%comspec% /k <path>\WFProfile.cmd".
+::REM   "%comspec% /k < path >\WFProfile.cmd".
 ::REM Note: Only the first 6 chars of ':Label' names are significant in MS-DOS.
 ::REM   Does not apply to Windows CMD shell.  Max line length is 8191 in WinXP or later.
 ::REM 'tee' is an (optional) GnuWin32 version of the Unix utility.
@@ -53,17 +54,18 @@
 ::REM [Users]\AppData\Local\[Game]: (lists "active" plugins, from the "Mods" tab.
 ::REM   Load order information is based on current file 'modification' times.)
 ::REM   sLocalAppDataPath= Contains "Plugins.*", "NVDLCList.*".
+
 setlocal
 cls
 ::REM Check for necessary Windows version so script works correctly.
 set ERRMSG=This version of Windows is not supported
-if not "Windows_NT"=="%%OS%%"  goto :ABORT
+if not "Windows_NT"=="%OS%"  goto :ABORT
 
 :INIT
 set ERRMSG=INIT Unexpected error
 ::REM DBug: 0-2; "> zero" displays more detailed messages, but doesn't actually execute commands.
 ::REM DBug: "> 1" causes normally fatal condition results to be ignored so testing continues.
-set DBug=0
+set DBug=1
 
 ::REM Change these variables as required for your situation.
 set sOblivionMods=E:\Games\FalloutNV Mods
@@ -1198,3 +1200,4 @@ pause
 popd
 endlocal
 exit
+```
