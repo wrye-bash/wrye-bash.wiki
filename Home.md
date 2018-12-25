@@ -28,6 +28,7 @@ Content:
     *   **[[dev] The types of refreshes](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-The-types-of-refreshes)**
     *   **[[dev] Unicode Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines)**
     *   **[[dev] Python links](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Python-links)**
+    *   **[[dev] Fomod for Devs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fomod-for-Devs)**
 *   **git:**
     *   **[[git] Commit guidelines (draft)](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Commit-guidelines-(draft))**
     *   **[[git] Solving conflicts](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Solving-conflicts)**
