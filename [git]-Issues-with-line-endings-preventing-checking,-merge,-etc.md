@@ -1,3 +1,18 @@
+**EDIT 2018.12.26**
+
+New commits after 393cd1dff92ba3b3375db9bd4dfd05a959de9571 should work but checking
+out older may result in those unresetable line endings - especially on linux/macosx
+`git rm -r . --cached -q && git reset --hard` does not do anything. Solution:
+
+```
+$ cat .git/info/attributes
+"Mopy/Docs/Bash Readme Template.html" -text
+```
+
+and rest of files as needed. See my answer [here](https://stackoverflow.com/a/53937415/281545) for details
+
+----
+
 I recently had this issue myself.  The symptoms:
 - Text-type files that you have made no changes to, show up as having changes and needing committing.  When viewed in a diff however, no changes are noted.
 - Attempting to switch to a different branch returns an error, telling you to `git stash` your local changes before switching.
