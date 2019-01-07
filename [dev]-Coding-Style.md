@@ -59,8 +59,9 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     text
     pack
     unpack
-    _text
+    _text # ONLY used for ItemLink's private attribute
     help
+    _help # ONLY used for ItemLink's private attribute
     ini
     archive(s)
     sort(ed) # builtin status, hey
