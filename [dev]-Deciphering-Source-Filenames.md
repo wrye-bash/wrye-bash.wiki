@@ -93,26 +93,12 @@ Command line arguments definitions and parsing.
 #### bash.py
 Startup code
 
-#### bashmon.py
-Console app, required for Wrye Morph. bashmon is a monitor
-program which handles requests from Breeze582000's OBSE extension.
-Current monitor commands are focused exclusively on shapeshifting the player.
-
 #### bass.py
 global app-wide constants. Used to avoid circular dependencies.
 Could probably move a bit of important constants here.
 
 #### belt.py
 Implements the Bash-specific parser for Wizards. Also implements the UI elements for Wizards. Could be split into two files possibly, but the two components are inter-dependent, so it might be easier to just leave it.
-
-#### bish.py
-Pretty much developer/modder command line tools. Contents are never
-guaranteed to remain the same, or even work. Sort of the trash bin
-for random code that shouldn't be part of Wrye Bash for most end users,
-but can be very useful for developers or advanced modders (in fact one
-function is needed for generating the Oblivion_ids.pkl and Skyrim_ids.pkl
-files). Luckily, this file doesn't get picked up by py2exe, so it's not
-included in the Standalone version. Consider dropping it (move to meta repo).
 
 #### brec.py
 most of the modfile generic reading writing code (a little is still in
