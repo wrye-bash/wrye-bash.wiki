@@ -1,3 +1,13 @@
+*Note: These attempts are in chronological order, so you may want to look at the most recent ones first.
+Please also only add new attempts in chronological order.*
+
+# Table of Contents
+1. [Utumno's Turn](#utumnos-turn)
+2. [Ganda's Turn](#gandas-turn)
+3. [Infernio's Turn](#infernios-turn)
+
+# Utumno's Turn
+
 Commits after [this merge](https://github.com/wrye-bash/wrye-bash/commit/124f314100e32a18cb3c339a17f6c434e48295f8)
 run on WINE and I post this to detail my experience.
 
@@ -406,6 +416,6 @@ Finally, run Wrye Bash:
 WINEPREFIX=~/.wine-bash wine python $BASH_LOC/Mopy/Wrye\ Bash\ Launcher.pyw -o $GAME_LOC
 ```
 
-For me, most things work. A list of the things that don't follows (will update as I encounter more issues):
+For me, most things work. No `canVista` changes were necessary (so far). A list of the things that don't follows (will update as I encounter more issues):
  - Dragging and dropping a mod in the Mods tab crashes ([Crash Dump](https://gist.github.com/Infernio/e8d6b6c474e727500cf97a112a13c6b0), BashBugDump is completely empty since this crashes outside Bash code).
    - May need to report this to the Wine devs?
