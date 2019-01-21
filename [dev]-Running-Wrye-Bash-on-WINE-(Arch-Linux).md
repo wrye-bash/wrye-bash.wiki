@@ -341,3 +341,71 @@ Unlike Utumno, Bash runs just fine for me (so far).
 $ cd ~/.wine/drive_c/Python27/
 $ wine python.exe ~/git/wrye-bash/Mopy/Wrye\ Bash\ Launcher.pyw -o ../Program\ Files\ \(x86\)/Steam/steamapps/common/$GAME  #$GAME is obviously, the Game
 ```
+
+# Infernio's Turn
+Third time's a charm :P
+
+ - Distro: Arch Linux
+ - Wine used: Staging 4.0-rc7
+   - *Note: I've also tried regular 4.0-rc7, but that doesn't seem to affect anything.*
+ - Wrye Bash used: Python version, commit SHA: `c34fcab61837e34a7c76fa582fa3f00f3436aac3`
+
+## Wine Setup
+Make a new 32-bit prefix:
+
+```bash
+export WINEARCH=win32 # I have this in my /etc/profile, so all my prefixes are automatically 32-bit
+WINEPREFIX=~/.wine-bash winecfg
+```
+
+> If you're curios, the upside of using new prefixes for stuff like this is that:
+> 1. To uninstall (and reinstall) stuff, you can just `rm -rf` a prefix.
+> 2. Some programs actually break when you install certain DLLs into a prefix, while others need those DLLs.
+> 3. You can have both 32-bit and 64-bit prefixes, allowing you to use 32-bit only when necessary.
+
+Anyways, you should now have `winecfg` open.
+On the Libaries tab, add an entry for `winemenubuilder.exe` and set it to disabled:
+This stops Wine from messing with your file associations.
+
+*Note: According to the Wine FAQ, the 'Manage file associations' toggle in the Desktop Integration tab also suffices.*
+
+## WB Installation
+
+Basically, download all the dependencies and install them through Wine.
+Note that you will have to specify the new WINEPREFIX each time - unless you `export` it, of course.
+
+In the interest of making this reproducible, a log of the exact commands I used follows:
+
+```bash
+export WINEPREFIX=~/.wine-bash
+mkdir /tmp/bash_downloads
+cd /tmp/bash_downloads
+# ... bunch of long curl commands here ...
+wine msiexec /i python-2.7.15.msi
+wine wxPython2.8-win32-unicode-2.8.12.1-py27.exe
+wine python -m pip install -U pip # not necessary, but hey
+wine python -m pip install pywin32 comtypes scandir
+```
+
+Next, clone the Wrye Bash repo somewhere (that place will be referred to as `$BASH_LOC` for the rest of this section), and follow the steps in [[dev] Set up Pycharm for wrye bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash).
+
+## Final Steps
+
+Install Steam:
+
+```bash
+WINEPREFIX=~/.wine-bash winetricks steam
+```
+
+Now, install a game to use (I used Skyrim for testing) and wait until it's downloaded.
+The location where you installed it (I used the default, `C:\Program Files\Steam`) will be referred to as `$GAME_LOC` for the rest of this section.
+
+Finally, run Wrye Bash:
+
+```bash
+WINEPREFIX=~/.wine-bash wine python $BASH_LOC/Mopy/Wrye\ Bash\ Launcher.pyw -o $GAME_LOC
+```
+
+For me, most things work. A list of the things that don't follows (will update as I encounter more issues):
+ - Dragging and dropping a mod in the Mods tab crashes ([Crash Dump](https://gist.github.com/Infernio/e8d6b6c474e727500cf97a112a13c6b0), BashBugDump is completely empty since this crashes outside Bash code).
+   - May need to report this to the Wine devs?
