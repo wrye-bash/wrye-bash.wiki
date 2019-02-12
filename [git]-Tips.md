@@ -93,7 +93,7 @@ Then (__only__ if you understand what the commands below are doing)
 		 + ca25062...b62b479 dev        -> origin/dev  (forced update)
 		# ...
 
-  I had to manually reset my local tracking branches to the remote ones - I did it conveniently in gitk (encountered line endings spurious diffs, used the `git rm cached && reset` tip to overcome). In the process I realized that I had a lot of stale remote branches - [to clear them](http://stackoverflow.com/a/3184742/281545):
+  I had to manually reset my local tracking branches to the remote ones - I did it conveniently in gitk. In the process I realized that I had a lot of stale remote branches - [to clear them](http://stackoverflow.com/a/3184742/281545):
 
 - ##### Clear (aka prune) deleted remote branches
 
