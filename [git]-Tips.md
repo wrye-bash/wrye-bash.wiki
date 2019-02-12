@@ -41,7 +41,12 @@ Essentially you just need to issue :
 
   `git diff --stat dev -- . ':!/Mopy/Docs/*'`  
 
-- Sometimes (sometimes) ___line ending differences___ occur in the working tree that one can't stash, reset [etc](http://stackoverflow.com/questions/21122094/git-line-endings-cant-stash-reset-and-now-cant-rebase-over-spurious-line-en). Then (__only__ if you understand what the commands bellow are doing)
+- Sometimes (sometimes) ___line ending differences___ occur in the working tree that one can't stash, reset [etc](http://stackoverflow.com/questions/21122094/git-line-endings-cant-stash-reset-and-now-cant-rebase-over-spurious-line-en).
+This should be less of an issue since
+https://github.com/wrye-bash/wrye-bash/commit/bc57d732190629187f94149d6cd328be452de495 - see our
+[wiki](https://github.com/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Issues-with-line-endings-preventing-checking,-merge,-etc)
+
+Then (__only__ if you understand what the commands below are doing)
 
   ```
   git rm --cached -r . -q # -q for quiet
