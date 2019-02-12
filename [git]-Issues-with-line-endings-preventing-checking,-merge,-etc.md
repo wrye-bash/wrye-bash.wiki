@@ -1,6 +1,7 @@
 **EDIT 2018.12.26**
 
-New commits after 393cd1dff92ba3b3375db9bd4dfd05a959de9571 should work but checking
+New commits after https://github.com/wrye-bash/wrye-bash/commit/bc57d732190629187f94149d6cd328be452de495
+should work but checking
 out older may result in those unresetable line endings - especially on linux/macosx
 `git rm -r . --cached -q && git reset --hard` does not do anything. Solution:
 
