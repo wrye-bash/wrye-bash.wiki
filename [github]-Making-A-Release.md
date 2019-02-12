@@ -5,23 +5,10 @@ So you want to make a release? Just follow this handy guide.
 It's very important that you build everything with the correct Python version and dependencies installed,
 otherwise the Standalone will not be built with what we recommend running the source version on. In addition to the Python dependencies required to run Wrye Bash:
 * Ensure you're running the 32-bit Python 2.7.8+
-* Install py2exe.
-[Grab the 32-bit one](http://sourceforge.net/projects/py2exe/files/py2exe/0.6.9/py2exe-0.6.9.win32-py2.7.exe/download "py2exe"),
-you need it to create the Standalone.  If the last time you made a release was before version 305, you'll need to re-run this
-installer to restore a file we used to modify.
-* Install [NSIS 3.0](http://nsis.sourceforge.net/Download "NSIS").  You need this to create the Installer.
-* Install [Inetc](http://nsis.sourceforge.net/Inetc_plug-in "Inetc").  This is a plugin for NSIS that is needed to download the
-Python installer.  To install, the unicode `inetc.dll` should be placed in your `NSIS\Plugins\x86-unicode` directory.  You may
-also place the ansi `inetc.dll` in your `NSIS\Plugins\x86-ansi` directory if you wish.
+* Ensure you've installed the base dev requirements: `path/to/python.exe -m pip install -r requirements.txt`
 * Install [PyGithub](https://github.com/jacquev6/PyGithub "PyGithub").  This one you'll need to generate the second posts (the
 bugs/enhancements lists).  The easiest way to install this is with pip (`pip install pygithub`). <UDUN: Couple more instructions here : I dropped C:_\Python27\Lib\ directory - module downloaded from https://github.com/jacquev6/PyGithub/releases/tag/v1.23.0>
-* Install [GitPython](https://pypi.python.org/pypi/GitPython/).  Again the easiest way to install is via pip
-(`pip install gitpython`) on windows:
 
-        >c:\Python27\python.exe -m pip install gitpython
-
-  This library is used to ensure only the repository files get included in the distributable packages.
-* install latest [scandir](https://pypi.python.org/pypi/scandir) - see [this](https://github.com/wrye-bash/wrye-bash/issues/371#issuecomment-327755484) for dependencies.
 
 ### Update the loot API
 If the loot API was updated without any breaking changes it can in theory be updated by copying to new `loot_api.dll` and `loot_apy.pyd` files into the `Mopy` folder, overwriting the old ones. It is better, however, to also update the `install_loot_api.py` script found in the `scripts` folder. Assuming you use PyCharm:
