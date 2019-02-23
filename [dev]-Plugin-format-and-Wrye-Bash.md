@@ -1,7 +1,10 @@
 This document serves as a crash course through the plugin format and how Wrye Bash models it.
 
 ## Basic Format
-Plugin files for Creation Engine games consist of a _header_ and several _top-level groups_ (often called `GRUP`s after their identifier inside the actual plugin file).
+Plugin files for Creation Engine games consist of a _header_ and several _top-level groups_ (often called `GRUP`s after their _signature_ inside the actual plugin file).
+
+Speaking of _signatures_, they're short, wholly uppercase names that almost everything in a plugin file has. They're used to uniquely identify what the content of a section of a plugin file should be interpreted as.
+For example, `WTHR` identifies a weather record, while `DNAM` can refer to a number of different fields and subrecords, depending on the record or even subrecord it's in - try searching `'DNAM'` in PyCharm).
 
 Each of those _groups_ then contains a _header_ and one or more _records_ - with the exception of `CELL`, `DIAL` and `WRLD`, which contain another layer of _groups_ (often called _subgroups_).
 
