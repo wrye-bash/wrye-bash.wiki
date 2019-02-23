@@ -29,6 +29,7 @@ Content:
     *   **[[dev] Unicode Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines)**
     *   **[[dev] Python links](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Python-links)**
     *   **[[dev] Fomod for Devs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fomod-for-Devs)**
+    *   **[[dev] Plugin format and Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Plugin-format-and-Wrye-Bash)**
 *   **git:**
     *   **[[git] Commit guidelines (draft)](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Commit-guidelines-(draft))**
     *   **[[git] Solving conflicts](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Solving-conflicts)**
