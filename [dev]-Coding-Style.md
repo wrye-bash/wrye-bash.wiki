@@ -48,7 +48,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     data # a bane in 305, mostly fixed now
     item(s) # similar to data, in the Tanks/List code
     selected # see above, Links code + mods (now active and co)
-    refresh
+    refresh # bosh.DataStore#refresh, ~100 occurences each one carefully thought about
     attr(s)
     mtime
     size # nasty one - rename local variables to more descriptive names
@@ -67,12 +67,12 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     sort(ed) # builtin status, hey
     setting(s)
     master(s)
-    abs_path
+    abs_path # bosh.AFile#abs_path, thanks
     merged, imported (with or without leading underscore(s))
     fullpath
     factory
     group # an Installer attribute (yak) - and there is re.group...
-    flags
+    flags # everywhere, thanks
 
 ### PEP8 naming
 
