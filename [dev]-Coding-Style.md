@@ -72,6 +72,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     fullpath
     factory
     group # an Installer attribute (yak) - and there is re.group...
+    flags
 
 ### PEP8 naming
 
