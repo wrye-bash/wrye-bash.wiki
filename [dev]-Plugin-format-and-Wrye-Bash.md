@@ -1,0 +1,66 @@
+This document serves as a crash course through the plugin format and how Wrye Bash models it.
+
+## Basic Format
+Plugin files for Creation Engine games consist of a _header_ and several _top-level groups_ (often called `GRUP`s after their identifier inside the actual plugin file).
+
+Each of those _groups_ then contains a _header_ and one or more _records_ - with the exception of `CELL`, `DIAL` and `WRLD`, which contain another layer of _groups_ (often called _subgroups_).
+
+Each of these _records_ then consists of a _header_ and one or more _subrecords_ and / or _fields_.
+
+A _subrecord_ is just a collection of one or more _subrecords_ and / or _fields_, while a _field_ is a basic unit of information - for example, a string, a FormID, an unsigned 32-bit integer or a set of flags.
+
+## Wrye Bash's Model
+**Headers**: The main header of a mod file is a little bit different from all the others - it simply has more fields.
+In Wrye Bash, it is implemented in `RecordHeader`, while all other headers are implemented in `game.*.records.MreHeader`.
+
+**Groups**: Most top-level groups are implemented in `MobObjects`. The exceptions are obviously `CELL` (implemented in `MobICells`), `DIAL` (implemented in `MobDials`) and `WRLD` (implemented in `MobWorlds`). _Subgroups_ are implemented as `MobCell`, `MobWorld` and some strange code in `MobDials`.
+
+**Records**: Are called `Mre*`, e.g. `MreAchr`, `MreRegn`, `MreWthr`, etc. They define a `MelSet`, which then includes the subrecord and field definitions for the record.
+
+**Subrecords**: Wrye Bash generally calls these `Mel*` (if they're common and / or need special loading / writing) or defines them inline as a `MelStruct` (if their structure is known) or as a `MelBase` (if their structure is unknown / unimportant).
+
+**Fields**: Strings and FormIDs have predictable names like `MelString` or `MelFid`, while integers and floats are loaded inside `MelStruct`s (e.g. `MelStruct('FNAM','f','fadevalue',),`, from `skyrim.records.MreLigh`).
+
+## Special Cases
+**Flags** are an interesting case. Wrye Bash uses a class called `bolt.Flags` to represent them. This class will read data given to it in the form of bits and interpret it as a series of (potentially named) binary masks with doubling values.
+For example, this definition (from `oblivion.records.MreDoor`):
+
+```python
+Flags.getNames('oblivionGate', 'automatic', 'hidden', 'minimalUse')
+```
+
+would result in a mapping like this:
+
+| Binary Mask  | Flag Name    |
+| ------------ | ------------ |
+| 1            | oblivionGate |
+| 10           | automatic    |
+| 100          | hidden       |
+| 1000         | minimalUse   |
+
+However, it is also possible to leave out flag values. This is needed when some flag values are unknown or unused.
+For example, consider this flag definition from `oblivion.records.MreArmo`:
+
+```python
+Flags.getNames((16, 'hideRings'),
+               (17, 'hideAmulet'),
+               (22, 'notPlayable'),
+               (23, 'heavyArmor'))
+```
+
+Here, the mapping will look like this:
+
+| Binary Mask              | Flag Name   |
+| ------------------------ | ----------- |
+| 1                        | N/A         |
+| ...                      | ...         |
+| 10000000000000000        | hideRings   |
+| 100000000000000000       | hideAmulet  |
+| ...                      | ...         |
+| 10000000000000000000000  | notPlayable |
+| 100000000000000000000000 | heavyArmor  |
+
+**Optional Subrecords / Fields** are either implemented via `MelNull` (which will cause Wrye Bash to read the data, but discard it when writing) or via `MelOptStruct` (which will cause Wrye Bash to use default values for missing struct entries when writing).
+
+## Closing Words
+That's it for the 'crash course'. Much more detailed information is available on [UESP](https://en.uesp.net/wiki/Tes5Mod:Mod_File_Format) and [fopdoc](https://tes5edit.github.io/fopdoc/), but be aware that those resources may be outdated or inaccurate - the only truly accurate sources are the [xEdit Definitions](https://github.com/TES5Edit/TES5Edit).
