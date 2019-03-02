@@ -16,7 +16,7 @@ The bad thing with this is you do not have a clear idea of where exactly the bra
 
 Give it a [nice name](http://youtu.be/4XpnKHJAok8?t=41m27s), check it out (right click on the branch name > checkout this branch) and start committing
 
-####Setting up your branches
+#### Setting up your branches
 
 The standard procedure for contributing to the repo is branching off `dev`, whether you do it
 from your fork or you have write rights in wrye-bash/wrye-bash
@@ -37,7 +37,7 @@ can be resolved more easily. So if you have:
 - Locally (`git checkout dev`):
 
 		dev* A - B  - C
-				       \
+			       \
 		devname         D - F
 
 
@@ -48,13 +48,13 @@ git pull # take in upstream changes
 ```
 
 		dev* A - B  - C - E
-				       \
+			       \
 		devname         D - F
 
 Issue: `git rebase -i --onto dev C devname` to get:
 
 		dev A - B  - C - E
-				           \
+				   \
 		devname*             D` - F`
 
 Do this often, even if no changes are made upstream, to cleanup your commits (see our [tips](https://github.com/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Tips) page for setting up an editor). However __never rebase branches you've pushed and other people have used.__
@@ -64,7 +64,7 @@ or by mentioning them in a commit note when your branch is ready to be merged.
 
 <br/>
 
-####Merging to dev (for wrye-bash/releasers)
+#### Merging to dev (for wrye-bash/releasers)
 
 _Never_ merge pull requests to dev - _always_ rebase merge. That keeps exactly and only the needed history, produces 
 a clean tree topology and _puts the code merged to context_ as pull requests are usually reviewed when merged not
@@ -78,15 +78,15 @@ ___Wrong :___
 - Merge (`git merge devname --no-ff`):
 
 		dev* A - B - C - D'	# D' is your merge commit - due to --no-ff in this case
-					  \ /
+			      \ /
 		devname        D
 
 - Pull `dev` _that is fetch and merge_ (`git pull`):
 
-				         E ---  
-				       /      \
+				E ---  
+			       /      \
 		dev* A -  B - C - D' - E'	 # E' is the merge commit of your local dev branch and upstream one !
-				       \ /
+			       \ /
 		devname         D
 		
 So that's a mess.
@@ -100,16 +100,16 @@ ___Correct way :___
 After those you have
 
 	A - B - C - E
-		         \
-		          D'	# notice the ' - it is not the D commit anymore, but has
-		            	# the same changes plus any conflict resolution
+		     \
+		      D'   # notice the ' - it is not the D commit anymore, but has
+		           # the same changes plus any conflict resolution
 
 your branch is "rebased"<sup>2</sup> on the HEAD of `dev` - hence this command's name.
 
 Then merge devname to dev (if passed review) and push ` A B C E D'` if `D'` is a single (couple small) commits or merge `--no-ff` if `D'` is a series of commits you want to preserve history of - in this case you'll end up with:
 
 		dev* A -  B - C - E - D''	 # D'' being the no-ff merge
-				           \ /
+				   \ /
 		devname             D'
 
 __tl;dr__
