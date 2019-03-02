@@ -36,9 +36,9 @@ can be resolved more easily. So if you have:
 
 - Locally (`git checkout dev`):
 
-		dev* A - B  - C
-			       \
-		devname         D - F
+		dev* A - B - C
+		              \
+		devname        D - F
 
 
 To easily rebase:
@@ -78,15 +78,15 @@ ___Wrong :___
 - Merge (`git merge devname --no-ff`):
 
 		dev* A - B - C - D'	# D' is your merge commit - due to --no-ff in this case
-			      \ /
+		              \ /
 		devname        D
 
 - Pull `dev` _that is fetch and merge_ (`git pull`):
 
-				E ---  
-			       /      \
+		                E --- 
+		               /      \
 		dev* A -  B - C - D' - E'	 # E' is the merge commit of your local dev branch and upstream one !
-			       \ /
+		               \ /
 		devname         D
 		
 So that's a mess.
