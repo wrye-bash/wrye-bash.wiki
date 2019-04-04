@@ -48,7 +48,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     data # a bane in 305, mostly fixed now
     item(s) # similar to data, in the Tanks/List code
     selected # see above, Links code + mods (now active and co)
-    refresh # bosh.DataStore#refresh, ~100 occurences each one carefully thought about
+    refresh # bosh.DataStore#refresh, ~100 occurrences each one carefully thought about
     data_store # UIList attribute - only in balt/basher, never a local variable
                # one of the marks of bosh/basher boundary
     attr(s)
