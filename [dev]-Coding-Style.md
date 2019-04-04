@@ -49,6 +49,8 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     item(s) # similar to data, in the Tanks/List code
     selected # see above, Links code + mods (now active and co)
     refresh # bosh.DataStore#refresh, ~100 occurences each one carefully thought about
+    data_store # UIList attribute - only in balt/basher, never a local variable
+               # one of the marks of bosh/basher boundary
     attr(s)
     mtime
     size # nasty one - rename local variables to more descriptive names
@@ -76,7 +78,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
 
 ### PEP8 naming
 
-Currently Bash uses mixed style - for the greater part the APIs I introduced in 306 and
+Currently, Bash uses mixed style - for the greater part the APIs I introduced in 306 and
 the code I write to these APIs use pep8_style while older code traditionalBashStyle.
 I did it this way cause initially I just mimicked the coding style of surrounding code but
 as the APIs matured I started using new_style. This gives an historical perspective which,
