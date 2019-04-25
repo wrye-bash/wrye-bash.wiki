@@ -74,7 +74,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     fullpath
     factory
     group # an Installer attribute (yak) - and there is re.group...
-    flags # everywhere, thanks
+    flags # everywhere, thanks - and there is re.compile(..., flags=...)
     exe # at least in core code, in scripts/ should be ok
 
 ### PEP8 naming
