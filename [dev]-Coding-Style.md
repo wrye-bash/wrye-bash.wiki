@@ -76,6 +76,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     group # an Installer attribute (yak) - and there is re.group...
     flags # everywhere, thanks - and there is re.compile(..., flags=...)
     exe # at least in core code, in scripts/ should be ok
+    espm # anything involving this, currently everywhere (300+); outdated since ESLs, use plugin instead
 
 ### PEP8 naming
 
