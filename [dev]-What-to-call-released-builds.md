@@ -22,4 +22,4 @@ C is the type of pre-release this is - this could be any string, but as of the t
 
 Stable releases simply omit ` B C`, leaving `Wrye Bash A - D.7z`, where `A` and `D` retain their meaning as defined above.
 
-You can use this regex to match valid production releases and extract the version: `Wrye Bash (\d{3,}) (?:(\w+) (\d+))? - (?:Installer|Python Source|Standalone Executable)`
+You can use this regex to match valid production releases and extract the version: `Wrye Bash (\d{3,})(?: (\w+) (\d+))? - (?:Installer|Python Source|Standalone Executable)`
