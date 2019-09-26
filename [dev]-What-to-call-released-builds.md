@@ -17,8 +17,8 @@ You can use this regex to match valid nightly releases and extract the version: 
 Production builds are either pre-releases or stable releases.
 
 Pre-releases follow the format `Wrye Bash A B C - D.7z`, where A is the major version (e.g. `307`),
-B is a strictly monotonically increasing (heck yeah, have fun googling that :P) number,
-C is the type of pre-release this is - this could be any string, but as of the time of writing, we only use `Beta` - and D is the type of release (see above).
+B is the type of pre-release this is - could be any string, but as of the time of writing, we only use `Beta` -
+C is a strictly monotonically increasing (heck yeah, have fun googling that :P) number, and D is the type of release (see above).
 
 Stable releases simply omit ` B C`, leaving `Wrye Bash A - D.7z`, where `A` and `D` retain their meaning as defined above.
 
