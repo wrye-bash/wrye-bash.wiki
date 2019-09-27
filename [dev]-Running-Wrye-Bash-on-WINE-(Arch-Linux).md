@@ -381,7 +381,9 @@ This stops Wine from messing with your file associations.
 
 ## WB Installation
 
-Basically, download all the dependencies and install them through Wine.
+First, clone the Wrye Bash repo somewhere (that place will be referred to as `$BASH_LOC` for the rest of this section), and follow the steps in [[dev] Set up Pycharm for wrye bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash).
+
+Basically, download Python and install it through wine, then use pip to install our requirements.
 Note that you will have to specify the new WINEPREFIX each time - unless you `export` it, of course.
 
 In the interest of making this reproducible, a log of the exact commands I used follows:
@@ -390,14 +392,12 @@ In the interest of making this reproducible, a log of the exact commands I used 
 export WINEPREFIX=~/.wine-bash
 mkdir /tmp/bash_downloads
 cd /tmp/bash_downloads
-# ... bunch of long curl commands here ...
-wine msiexec /i python-2.7.15.msi
-wine wxPython2.8-win32-unicode-2.8.12.1-py27.exe
+# long curl command here
+wine msiexec /i python-2.7.16.msi
 wine python -m pip install -U pip # not necessary, but hey
-wine python -m pip install pywin32 comtypes scandir
+cd $BASH_LOC
+wine python -m pip install -r requirements.txt
 ```
-
-Next, clone the Wrye Bash repo somewhere (that place will be referred to as `$BASH_LOC` for the rest of this section), and follow the steps in [[dev] Set up Pycharm for wrye bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash).
 
 ## Final Steps
 
