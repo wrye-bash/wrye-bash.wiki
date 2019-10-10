@@ -19,7 +19,6 @@ People willing to contribute to the code should read at least:
 
 Content: 
 *   **dev:**
-    *   **[[dev] Bashed patches](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Bashed-patches)**
     *   **[[dev] CBash vs PBash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-CBash-vs-PBash)**
     *   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)**
     *   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)**
@@ -27,6 +26,7 @@ Content:
     *   **[[dev] Image Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Image-Guidelines)**
     *   **[[dev] The types of refreshes](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-The-types-of-refreshes)**
     *   **[[dev] Unicode Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines)**
+    *   **[[dev] PBash Patching Procedure](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-PBash-Patching-Procedure)**
     *   **[[dev] Python links](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Python-links)**
     *   **[[dev] Fomod for Devs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fomod-for-Devs)**
     *   **[[dev] Plugin format and Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Plugin-format-and-Wrye-Bash)**
