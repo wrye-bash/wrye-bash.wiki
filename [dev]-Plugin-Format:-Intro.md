@@ -41,7 +41,7 @@ would result in a mapping like this:
 | 100          | hidden       |
 | 1000         | minimalUse   |
 
-However, it is also possible to leave out flag values. This is needed when some flag values are unknown or unused.
+However, it is also possible to leave out flag values. This is useful when some flag values are unknown or unused.
 For example, consider this flag definition from `oblivion.records.MreArmo`:
 
 ```python
