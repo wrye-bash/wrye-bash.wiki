@@ -11,7 +11,7 @@ For every release, you should always make all three available to give users the 
 Nightly builds have the format `Wrye Bash A.B - C.7z`, where `A` is the major version (e.g. `307`), `B` is based on the timestamp
 (year, month, day, hour, minute - e.g. `201909231227` means year: 2019, month: 09, day: 23, hour: 12 and minute: 27) and `C` is the type of release (see above).
 
-You can use this regex to match valid nightly releases and extract the version: `Wrye Bash (\d{3,}\.\d{12,12}) - (?:Installer|Python Source|Standalone Executable)`
+You can use this regex to match valid nightly releases and extract the version: `Wrye Bash (\d{3,}\.\d{12}) - (?:Installer|Python Source|Standalone Executable)`
 
 ## Production Builds
 Production builds are either pre-releases or stable releases.
