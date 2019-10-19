@@ -106,10 +106,12 @@ A formID is composed of two parts, the modIndex and the objectID.
 ## Pros and Cons
 
  Each approach satisfies the conditions to uniquely identify a record, but they have their own pros and cons.
+
   FormID Pros:
    1) A uint32_t uses much less memory than a string and uint32_t.
    2) It is much faster to load a uint32_t than a string and uint32_t.
    3) Comparing uint32_t's is much faster than case insensitive comparing a string and a uint32_t.
+
   FormID Cons:
    1) The resolution process is a bit involved.
    2) Depending on implementation, resolving a formID can be very slow.
@@ -121,6 +123,7 @@ A formID is composed of two parts, the modIndex and the objectID.
        at one point in time, and ("Test.esp", 0x84F) at some other time. It all depends on whether the load order
        was changed. It isn't trivial to match records across two different load orders.
    4) A human can't simply look at the formID and know where the record originates.
+   5) Limited to 255 mods.
 
   Long formID Pros:
    1) A long formID is stable. It doesn't matter what the load order is, nor what the mod masters are.
@@ -129,6 +132,8 @@ A formID is composed of two parts, the modIndex and the objectID.
       importing data from a text file or from a mod file not in the load order.
    2) The resolution process is simpler.
    3) The originating mod of a record becomes extremely obvious.
+   4) It can handle any number of mods - these just worked (TM) with the advent of ESLs.
+
   Long formID Cons:
    1) Uses much more memory than a formID.
    2) Takes much more time to process than a formID.
