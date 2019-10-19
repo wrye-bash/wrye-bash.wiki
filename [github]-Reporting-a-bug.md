@@ -52,7 +52,7 @@ The `BashBugDump.log` contains precious information on your python install, enco
 _you must add this to your report._ To generate it:
 
 
-##### Python version
+#### Python version
 
 Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigate to Mopy and issue:
 
@@ -62,7 +62,7 @@ NB: `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` alone won't work. You need to
 include the full path to the python executable.
 
 
-##### Standalone version
+#### Standalone version
 
 Fire up a command prompt, which will look similar to this:
 
@@ -83,12 +83,13 @@ Now type:
 
 Wrye Bash should now launch, and doing it this way the output of errors will be
 redirected to `Mopy/bashbugdump.log` and no more stdout/stderr windows will pop up.
+Note that you will have to close Wrye Bash for it to actually write the log file.
 
 The **bashbugdump.log** is a text file (loads into Windows Notepad), and the
 contents can be pasted into forum posts.  (Please use "spoiler tags".)
 
 
-#### Bash log files:
+### Bash Log Files
 
 Apart from the `bashbugdump.log` Bash may create a couple other log files in the Mopy directory:
 
@@ -99,7 +100,7 @@ important.
 * If something goes wrong with the Standalone Wrye Bash before we redirect to
 `bashbugdump.log` you may see a message from windows reading:
 
- ```
+```
 Errors occurred
 
 See the logfile 'C:\path\to\Mopy\Wrye Bash.exe.log' for details
