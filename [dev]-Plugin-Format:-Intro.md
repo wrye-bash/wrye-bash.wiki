@@ -63,7 +63,7 @@ Here, the mapping will look like this:
 | 10000000000000000000000  | notPlayable |
 | 100000000000000000000000 | heavyArmor  |
 
-**Optional Subrecords / Fields** are either implemented via `MelNull` (which will cause Wrye Bash to read the data, but discard it when writing) or via `MelOptStruct` (which will cause Wrye Bash to use default values for missing struct entries when writing).
+**Optional Subrecords / Fields** are either implemented via `MelNull` (which will cause Wrye Bash to read the data, but discard it when writing) or via `MelOptStruct` (which will cause Wrye Bash to skip writing out struct entries that match the specified default value).
 
 ## Closing Words
 That's it for the 'crash course'. Much more detailed information is available on [UESP](https://en.uesp.net/wiki/Tes5Mod:Mod_File_Format) and [fopdoc](https://tes5edit.github.io/fopdoc/), but be aware that those resources may be outdated or inaccurate - the only truly accurate sources are the [xEdit Definitions](https://github.com/TES5Edit/TES5Edit). See the *Further Reading* section below for links to other pages on the wiki that offer further insight into this topic.
