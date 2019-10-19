@@ -66,4 +66,8 @@ Here, the mapping will look like this:
 **Optional Subrecords / Fields** are either implemented via `MelNull` (which will cause Wrye Bash to read the data, but discard it when writing) or via `MelOptStruct` (which will cause Wrye Bash to use default values for missing struct entries when writing).
 
 ## Closing Words
-That's it for the 'crash course'. Much more detailed information is available on [UESP](https://en.uesp.net/wiki/Tes5Mod:Mod_File_Format) and [fopdoc](https://tes5edit.github.io/fopdoc/), but be aware that those resources may be outdated or inaccurate - the only truly accurate sources are the [xEdit Definitions](https://github.com/TES5Edit/TES5Edit).
+That's it for the 'crash course'. Much more detailed information is available on [UESP](https://en.uesp.net/wiki/Tes5Mod:Mod_File_Format) and [fopdoc](https://tes5edit.github.io/fopdoc/), but be aware that those resources may be outdated or inaccurate - the only truly accurate sources are the [xEdit Definitions](https://github.com/TES5Edit/TES5Edit). See the *Further Reading* section below for links to other pages on the wiki that offer further insight into this topic.
+
+## Further Reading
+These are meant to be read in order:
+ - **[[dev] Long and Short FormIDs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Long-and-Short-FormIDs)**
