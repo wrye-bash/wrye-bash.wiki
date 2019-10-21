@@ -56,7 +56,7 @@ _you must add this to your report._ To generate it:
 The installer creates shortcuts in your Start menu. They're named like the usual shortcuts, but with a ` (Debug Log)` appended.
 Simply click the one for the game you're managing (e.g. for Skyrim, launch `Wrye Bash - Skyrim (Debug Log)`.
 
-Then, go to the `Retrieving the log file` section.
+Then, scroll down to the `Retrieving the log file` section.
 
 ### Standalone version
 
@@ -77,7 +77,7 @@ Now type:
 
     "Wrye Bash.exe" -d
 
-Then, go to the `Retrieving the log file` section.
+Then, scroll down to the `Retrieving the log file` section.
 
 ### Python version
 
@@ -88,7 +88,7 @@ Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigat
 NB: `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` alone won't work. You need to
 include the full path to the python executable.
 
-Then, go to the `Retrieving the log file` section.
+Then, scroll down to the `Retrieving the log file` section.
 
 ### Retrieving the log file
 
