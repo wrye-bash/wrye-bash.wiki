@@ -51,18 +51,14 @@ sure to include the *commit SHA*.
 The `BashBugDump.log` contains precious information on your python install, encodings etc -
 _you must add this to your report._ To generate it:
 
+### Installer version
 
-#### Python version
+The installer creates shortcuts in your Start menu. They're named like the usual shortcuts, but with a ` (Debug Log)` appended.
+Simply click the one for the game you're managing (e.g. for Skyrim, launch `Wrye Bash - Skyrim (Debug Log)`.
 
-Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigate to Mopy and issue:
+Then, go to the `Retrieving the log file` section.
 
-    C:\path\to\Mopy>c:\path\to\Python27\python.exe "Wrye Bash Launcher.pyw" -d
-
-NB: `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` alone won't work. You need to
-include the full path to the python executable.
-
-
-#### Standalone version
+### Standalone version
 
 Fire up a command prompt, which will look similar to this:
 
@@ -81,6 +77,21 @@ Now type:
 
     "Wrye Bash.exe" -d
 
+Then, go to the `Retrieving the log file` section.
+
+### Python version
+
+Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigate to Mopy and issue:
+
+    C:\path\to\Mopy>c:\path\to\Python27\python.exe "Wrye Bash Launcher.pyw" -d
+
+NB: `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` alone won't work. You need to
+include the full path to the python executable.
+
+Then, go to the `Retrieving the log file` section.
+
+### Retrieving the log file
+
 Wrye Bash should now launch, and doing it this way the output of errors will be
 redirected to `Mopy/bashbugdump.log` and no more stdout/stderr windows will pop up.
 Note that you will have to close Wrye Bash for it to actually write the log file.
@@ -88,6 +99,8 @@ Note that you will have to close Wrye Bash for it to actually write the log file
 The **bashbugdump.log** is a text file (loads into Windows Notepad), and the
 contents can be pasted into forum posts.  (Please use "spoiler tags".)
 
+If you used the installer shortcuts, **bashbugdump.log** will be in the game's Mopy folder.
+Otherwise, it will be in the Mopy folder from which you launched Wrye Bash.
 
 ### Bash Log Files
 
