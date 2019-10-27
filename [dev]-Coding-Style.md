@@ -78,6 +78,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     exe # at least in core code, in scripts/ should be ok
     espm # anything involving this, currently everywhere (300+); outdated since ESLs, use plugin instead
     types # builtin module plus used in all kind of places
+    aliases # used in variou sroles in pacther and gui code
     
 
 ### PEP8 naming
