@@ -56,7 +56,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     size # nasty one - rename local variables to more descriptive names
     size_ # reserved for loadData
     path
-    name
+    name # please no, no NOOOO
     choice(s)
     text
     pack
@@ -77,6 +77,8 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     flags # everywhere, thanks - and there is re.compile(..., flags=...)
     exe # at least in core code, in scripts/ should be ok
     espm # anything involving this, currently everywhere (300+); outdated since ESLs, use plugin instead
+    types # builtin module plus used in all kind of places
+    
 
 ### PEP8 naming
 
