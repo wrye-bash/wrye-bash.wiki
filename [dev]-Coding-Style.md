@@ -40,6 +40,8 @@ named variable has some 100 occurrences you are doing it wrong. There are a coup
 thousand occurrences of the word _data_ and half a thousand _items_ in the code. Always
 choose a descriptive name for your variable/attribute (data ? items ?) and **never** a
 python builtin/method.
+If possible, try to come up with completely unique names - but *never* sacrifice
+readability just for that!
 
 #### Forbidden variable/attributes names
 
@@ -78,8 +80,8 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     exe # at least in core code, in scripts/ should be ok
     espm # anything involving this, currently everywhere (300+); outdated since ESLs, use plugin instead
     types # builtin module plus used in all kind of places
-    aliases # used in variou sroles in pacther and gui code
-    
+    aliases # used in various roles in patcher and gui code
+    tip # says nothing, was everywhere in patcher / gui code
 
 ### PEP8 naming
 
