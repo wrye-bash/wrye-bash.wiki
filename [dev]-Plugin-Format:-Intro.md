@@ -3,7 +3,7 @@ This document serves as a crash course through the plugin format and how Wrye Ba
 ## Basic Format
 Plugin files for Creation Engine games consist of a _header_ and several _top-level groups_ (often called `GRUP`s after their _signature_ inside the actual plugin file).
 
-Speaking of _signatures_, they're short, wholly uppercase names that almost everything in a plugin file has. They're used to uniquely identify what the content of a section of a plugin file should be interpreted as.
+_Signatures_, are short, wholly uppercase names that almost everything in a plugin file has. They're used to uniquely identify what the content of a section of a plugin file should be interpreted as.
 For example, `WTHR` identifies a weather record, while `DNAM` can refer to a number of different fields and subrecords, depending on the record or even subrecord it's in - try searching `'DNAM'` in PyCharm).
 
 Each of those _groups_ then contains a _header_ and one or more _records_ - with the exception of `CELL`, `DIAL` and `WRLD`, which contain another layer of _groups_ (often called _subgroups_).
@@ -14,7 +14,7 @@ A _subrecord_ is just a collection of one or more _subrecords_ and / or _fields_
 
 ## Wrye Bash's Model
 **Headers**: The main header of a mod file is a little bit different from all the others - it simply has more fields.
-In Wrye Bash, it is implemented in `RecordHeader`, while all other headers are implemented in `game.*.records.MreHeader`.
+In Wrye Bash, it is implemented in `game.*.records.MreHeader` which inherit from `MreHeaderBase`, while all other headers are implemented in `RecordHeader` - making this a class to have different attributes for `GRUP` and other records
 
 **Groups**: Most top-level groups are implemented in `MobObjects`. The exceptions are obviously `CELL` (implemented in `MobICells`), `DIAL` (implemented in `MobDials`) and `WRLD` (implemented in `MobWorlds`). _Subgroups_ are implemented as `MobCell`, `MobWorld` and some strange code in `MobDials`.
 
