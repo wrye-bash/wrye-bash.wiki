@@ -5,9 +5,9 @@ Plugin files for Creation Engine games consist of a _single TES4 record_ (confus
 and several _top-level groups_ (often called `GRUP`s after their _signature_ inside the actual plugin file).
 
 _Signatures_, are short, wholly uppercase names that are used to uniquely identify sections of a plugin file and how the contents of each section should be decoded.
+For example, `WTHR` identifies a weather record, while `DNAM` can refer to a number of different fields and subrecords, depending on the record or even subrecord it's in - try searching `'DNAM'` in PyCharm).  
 They are the first four bytes of each _record header_ that is a binary structure of
-24 bytes (or 20 for Oblivion). Hereafter header refers to that record header
-For example, `WTHR` identifies a weather record, while `DNAM` can refer to a number of different fields and subrecords, depending on the record or even subrecord it's in - try searching `'DNAM'` in PyCharm).
+24 bytes (or 20 for Oblivion). Hereafter header refers to that record header.
 
 Each of those _groups_ then contains a _header_ and one or more _records_ - with the exception of `CELL`, `DIAL` and `WRLD`, which contain another layer of _groups_ (often called _subgroups_).
 
