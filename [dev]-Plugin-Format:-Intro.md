@@ -1,7 +1,7 @@
 This document serves as a crash course through the plugin format and how Wrye Bash models it.
 
 ## Basic Format
-Plugin files for Creation Engine games consist of a _single TES4 record_ (confusingly referred to as "header)
+Plugin files for Creation Engine games consist of a _single TES4 record_ (confusingly referred to as "header")
 and several _top-level groups_ (often called `GRUP`s after their _signature_ inside the actual plugin file).
 
 _Signatures_, are short, wholly uppercase names that are used to uniquely identify sections of a plugin file and how the contents of each section should be decoded.
