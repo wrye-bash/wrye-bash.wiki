@@ -1,0 +1,16 @@
+This a short and quick guide to building Wrye Bash from source. The process has been modified to make it as easy and painless as possible.
+
+## Requirements
+
+There is only one hard requirement - [Python 2 32bit](https://www.python.org/ftp/python/2.7.16/python-2.7.16.msi) (it *really* must be 32bit). To download the source repository either download the [archived repository](https://github.com/wrye-bash/wrye-bash/archive/nightly.zip) or use [Git](https://git-scm.com/download/win) - `git clone https://github.com/wrye-bash/wrye-bash.git -b nightly`.
+
+Once you have these two things, [open a terminal in the `wrye-bash` folder](https://superuser.com/questions/339997/how-to-open-a-terminal-quickly-from-a-file-explorer-at-a-folder-in-windows-7).
+
+## Building
+
+Enter the following commands on the terminal:
+
+```bash
+path/to/python.exe -m pip install -r requirements.txt
+path/to/python.exe scripts\build.py
+```
