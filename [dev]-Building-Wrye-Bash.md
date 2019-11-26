@@ -14,3 +14,5 @@ Enter the following commands on the terminal:
 path/to/python.exe -m pip install -r requirements.txt
 path/to/python.exe scripts\build.py
 ```
+
+The three built distributables will be under `scripts\dist`.
