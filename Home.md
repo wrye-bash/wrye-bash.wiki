@@ -19,6 +19,7 @@ People willing to contribute to the code should read at least:
 
 Content: 
 *   **dev:**
+    *   **[[dev] Building Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash)**
     *   **[[dev] CBash vs PBash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-CBash-vs-PBash)**
     *   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)**
     *   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)**
