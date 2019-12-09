@@ -15,6 +15,7 @@ People willing to contribute to the code should read at least:
 *   **[[github] Branching Model & Using The Repository](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&-Using-The-Repository)**
 *   **[[github] Branching and merging to dev using rebase](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-and-merging-to-dev-using-rebase)**
 *   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)**
+*   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)**
 *   **[[dev] Set up Pycharm for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash)**
 
 Content: 
