@@ -1,12 +1,10 @@
-**2017.02.14 14.24 HEAVILY DEPRECATED - PLEASE REWRITE**
-
 Bash's code is split into a jumble of oddly-named source files.
 This page should help you figure out what's where (originally by
 Lojack [here](http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#entry21320560)).
 Needs more work - as refactoring freezes please add remaining new modules and
 document down to the level of important classes
 
-###Core Bash
+### Core Bash
 
 Those modules should all be packages (some already split). They define the data model,
 the GUI and the patchers.
@@ -23,7 +21,7 @@ took the place of Tank (relics of which are still in balt) and basher.List
 completely wraps the graphics library, so the rest of Bash code knows
 nothing about it.
 
-#### basher
+#### basher package
 Used to be a single file with pretty much all UI classes, user actions
 (menu commands, etc), default settings etc. Now it is a package - its
 current layout is :
@@ -31,11 +29,11 @@ current layout is :
 ```
 __init.py__       : ex basher.py core, must be further split
 constants.py      : constants, will grow
-*_links.py        : menus and buttons (app_buttons.py)
-links.py          : the initialization functions for menus, defines menu order
 dialogs.py        : subclasses of balt.Dialog (except patcher dialog)
 frames.py         : subclasses of wx.Frame (except BashFrame)
 gui_patchers.py   : the gui patcher classes used by the patcher dialog
+*_links.py        : menus and buttons (app_buttons.py)
+links.py          : the initialization functions for menus, defines menu order
 patcher_dialog.py : the patcher dialog
 ```
 __Never__ import from this package.
@@ -43,46 +41,114 @@ __Never__ import from this package.
 #### bolt.py
 Common functions and classes that are non-UI/wx related. Tons of utility
 classes in here - Path, GPath, BinaryFile, unicode functions, CsvReader,
-OmodFile, etc, etc. Could (read should) be split fairly easily into submodules.
+etc, etc. Could (read should) be split fairly easily into submodules.
 
-#### bosh.py
-The data model. Data sources for Bash's UILists.
-BAIN code. Most of the nity-gritty details of Save file and non-patcher
-modfile manipulations. A bit of initialization code (settings dictionary,
-directories setup - bosh.dirs), ini parser, etc, etc. Some of the modfile
-reading/writing code is still here as well. Definitely needs some love.
-Used to also contain PBash and CBash patchers - those are now into the
+#### bosh package
+The data model. Data sources for Bash's UILists. Used to be a single file, now
+it is a package. Its current layout is:
 
-#### patchers package
-
-[WIP](https://github.com/wrye-bash/wrye-bash/issues/124)
+```
+__init__.py      : AFile, FileInfo and FileInfos - the UIList data stores
+_mergeability.py : temp module - code to check if files are mergeable / ESL-capable
+_saves.py        : temp module - Oblivion-only (for now) save file reading/writing
+bain.py          : the BAIN backbone classes
+bsa_files.py     : reading of BSA files (still needs writing and compression added)
+converters.py    : BCFs (BAIN conversion files) reading/writing
+cosaves.py       : xSE cosave reading/writing
+faces.py         : Oblivion-only (for now) code for importing/exporting NPC faces
+ini_files.py     : minimally invasive INI parser/writer
+mods_metadata.py : LOOT support, mod checker, ITM & UDR cleaning/reporting
+omods.py         : code for unpacking OMOD files (from OBMM) into projects
+save_headers.py  : reading/writing the headers of save files
+```
 
 #### cint.py
-CBash Python interface. Defines Python classes as wrappers around the CBash API. It's very hard to read, because it's been written in syntax to maximize performance everywhere possible, using statements like:
+CBash Python interface. Defines Python classes as wrappers around the
+CBash API. It's very hard to read, because it's been written in syntax
+to maximize performance everywhere possible, using statements like:
 
-`self.formID = FormID.EmptyFormID() if master is None else master.formID if isinstance(master, FormID) else FormID.RawFormID(master) if objectID is None else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path)) else None`
+```python
+self.formID = FormID.EmptyFormID() if master is None else master.formID if isinstance(master, FormID) else FormID.RawFormID(master) if objectID is None else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path)) else None
+```
 
-Nuances of Python, statements like this actually evaluate faster than using traditional if/else blocks. Arguably though, just wrap that in parenthesis and Python's implicit line continuation in parenthesis would let you type that in a more readable manner:
+Nuances of Python, statements like this actually evaluate faster than
+using traditional if/else blocks. Arguably though, just wrap that in
+parenthesis and Python's implicit line continuation in parenthesis
+would let you type that in a more readable manner:
 
 ```Python
-   self.formID = (FormID.EmptyFormID() if master is None
-                  else master.formID if isinstance(master, formID)
-                  else FormID.RawFormID(master) if objectID is None
-                  else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path))
-                  else None)
+self.formID = (FormID.EmptyFormID() if master is None
+               else master.formID if isinstance(master, formID)
+               else FormID.RawFormID(master) if objectID is None
+               else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path))
+               else None)
 ```
 
 Other tricks, like:
 
-`[(attr,reduce(getattr, attr.split('.'), self)) for parentRecord in parentRecords if reduce(getattr, attr.split('.'), self) != reduce(getattr, attr.split('.'), parentRecord)]`
+```python
+[(attr,reduce(getattr, attr.split('.'), self)) for parentRecord in parentRecords if reduce(getattr, attr.split('.'), self) != reduce(getattr, attr.split('.'), parentRecord)]
+```
 
 Are just sooo much faster than the "naive" way, it's ridiculous. 
 Contains both Oblivion and Fallout wrappers that should be split out in
 submodules and loaded dynamically.
 
+#### game package
+Contains game-specific constants, record definitions and patchers. Most
+game-specific stuff is here now, but it's still a WIP that we're constantly
+moving more stuff into. Every sub-package in this package implements a single
+new game, so to add support for a new game, you just need to create a new
+sub-package in here. Its current layout is (substitute the name of any
+game for {game_name}):
+
+```
+__init__.py : GameInfo, base class that provides common defaults
+{game_name}
+ |- __init__.py       : the GameInfo override, stores game info, ESP info, CK info, etc.
+ |- constants.py      : constants that are too large to comfortably store in __init__.py
+ |- default_tweaks.py : INI tweaks that come shipped with WB
+ |- records.py        : record definitions for plugin files (ESP/ESM/etc.)
+ |- vanilla_files.py  : a list of every file in the 'Data' folder in a vanilla installation
+                        if you want to know why this is separate, look at skyrim/vanilla_files.py
+```
+
+#### patchers package
+Contains the implementation of the PBash and CBash patchers. Used to be in
+bosh.py, but is now its own package. Its current layout is:
+
+```
+__init__.py    : some leftover utility functions
+base.py        : abstract base classes for the patchers
+patch_files.py : code for writing the Bashed Patch files
+patchers
+ |- __init__.py            : empty, just some docs
+ |- base.py                : PBash/CBash-specific base classes
+ |- importers.py           : the 'Import X' patchers
+ |- multitweak_actors.py   : the 'Tweak Actors' patcher
+ |- multitweak_assorted.py : the 'Teak Assorted' patcher
+ |- multitweak_clothes.py  : the 'Tweak Clothes' patcher
+ |- multitweak_names.py    : the 'Tweak Names' patcher
+ |- multitweak_settings:py : the 'Tweak Settings' patcher
+ |- races_multitweaks.py   : the 'Race Records' patcher - must become three patchers
+ |- special.py             : the 'Leveled Lists', 'FormID Lists' and 'Contents Checker' patchers
+```
+
 ### Modules
 
-Some of them should be packages too.
+Some of these should be packages too.
+
+#### __init__.py
+Empty.
+
+#### _games_lo.py
+Game-specific load order handling code. Temp module, was meant to handle
+all game-specific code, but that's now the `game` package's job. To be
+used only by `load_oder.py`, do **not** import it otherwise!
+
+#### archives.py
+Code for interacting with 7zip to create, list and extract archives
+(e.g. `.7z`, `.rar`, `.zip`).
 
 #### barb.py
 Backup related code. Handles backing up and restoring settings.
@@ -91,31 +157,69 @@ Backup related code. Handles backing up and restoring settings.
 Command line arguments definitions and parsing.
 
 #### bash.py
-Startup code
+Startup code (see also `initialization.py` below and `Wrye Bash Launcher.pyw`)
 
 #### bass.py
-global app-wide constants. Used to avoid circular dependencies.
+Global app-wide constants. Used to avoid circular dependencies.
 Could probably move a bit of important constants here.
 
 #### belt.py
-Implements the Bash-specific parser for Wizards. Also implements the UI elements for Wizards. Could be split into two files possibly, but the two components are inter-dependent, so it might be easier to just leave it.
+Implements the Bash-specific parser for Wizards. Also implements
+the GUI elements for Wizards. Could be split into two files
+possibly, but the two components are inter-dependent, so it
+might be easier to just leave it.
 
 #### brec.py
-most of the modfile generic reading writing code (a little is still in
-bosh.py). Could split it up a little bit.
+Generic classes for reading and writing records. The
+`game/*/records.py` definitions use these classes as building
+blocks to create their record definitions. Some parts of it
+could probably be split (e.g. `MelSet`, `MelRecord`, etc. vs
+`MelBase` and everything based on it).
 
 #### bush.py
-Handles game detection, as well as importing values from the applicable game definition file as the 'bush.game' module. Also holds hard-coded data relating to mod file format stuff (the stuff is definitely applicable to Oblivion, and yet to be determined if it's applicable for Skyrim). Some of this isn't format specific, like "ABAT stands for Absorb Attribute", that sort of thing. Some of it is, like the Cobl exhaustion defines. This used to be a file containing Oblivion format/game defines/constants. It's been split off into oblivion.py/skyrim.py slowly as the applicable sections have been addressed - this should be finalized so only game detection stuff remains.
+Handles game detection, as well as importing values from the
+applicable game definition package as the 'bush.game' module.
+Used to contain a bunch of game-specific constants, but those
+have slowly been moved into `game/*/constants.py` over time.
 
-#### bweb.py
-Some internets communication code/parsing of specific webpages.
-Specifically, parsing a TESNexus page for files available. Since
-items here will be used with the multiprocessing module, it needs
-to not have any dependencies on the rest of Wrye Bash's files.
+#### env.py
+WIP module to encapsulate environment access. Mostly contains
+OS-specific code to access the registry, get certain
+environment variables, read app icons and file versions,
+batch-copy and batch-move files, handle UAC, etc.
 
-#### game/oblivion, game/skyrim
-Everything that's game-specific should go in here. Currently, Bash isn't
-quite like that, but for Skyrim it is mostly true.
+#### exception.py
+Houses almost all custom exceptions defined by Wrye Bash.
+
+#### initialization.py
+Provides some startup functions to `bash.py`. Created to
+decouple the 'restore settings' feature from the rest of
+the boot procedure - see
+https://github.com/wrye-bash/wrye-bash/issues/390.
+
+#### load_order.py
+Implements a mix of high-level and low-level load order
+management methods - see also `bosh.modInfos` for some
+more high-level ones.
+
+#### parsers.py
+Contains classes for reading and writing plugin files
+(`ModFile`) as well as several 'parsers', which can
+read both CSV files as well as plugin files and can be used
+to convert between those two formats. This is how the
+'Export/Import X' menu options are implemented.
+
+#### record_groups.py
+Implements reading and writing of record groups, i.e.
+top-level groups that contain other groups (e.g.
+`CELL`, `DIAL`, `WLRD`).
 
 #### ScriptParser.py
-Code for necessary parsing of text into a script language. No keywords,functions,etc are defined here, this is just the framework for a parser (so it's pretty well refactored out of the main Bash code already).
+Code for parsing text into a script language. No keywords,
+functions, etc are defined here, this is just the framework
+for a parser (so it's pretty well refactored out of the main
+Bash code already).
+
+#### windows.py
+Contains Windows-specific code - mostly a ctypes-based
+`TaskDialog` wrapper.
