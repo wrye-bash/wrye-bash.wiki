@@ -126,7 +126,7 @@ patchers
  |- base.py                : PBash/CBash-specific base classes
  |- importers.py           : the 'Import X' patchers
  |- multitweak_actors.py   : the 'Tweak Actors' patcher
- |- multitweak_assorted.py : the 'Teak Assorted' patcher
+ |- multitweak_assorted.py : the 'Tweak Assorted' patcher
  |- multitweak_clothes.py  : the 'Tweak Clothes' patcher
  |- multitweak_names.py    : the 'Tweak Names' patcher
  |- multitweak_settings:py : the 'Tweak Settings' patcher
