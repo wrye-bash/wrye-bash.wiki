@@ -1,4 +1,4 @@
-This a short and quick guide to building Wrye Bash from source. The process has been modified to make it as easy and painless as possible.
+This is a short and quick guide to building Wrye Bash from source. The process has been modified to make it as easy and painless as possible.
 
 ## Requirements
 
