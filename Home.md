@@ -31,7 +31,7 @@ Content:
     *   **[[dev] PBash Patching Procedure](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-PBash-Patching-Procedure)**
     *   **[[dev] Python links](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Python-links)**
     *   **[[dev] Fomod for Devs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fomod-for-Devs)**
-    *   **[[dev] Plugin Format: Intro](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Plugin-Format:-Intro)**
+    *   **[[dev] Plugin Format: Intro](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Plugin-Format-Introduction)**
     *   **[[dev] What to call released builds](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)**
     *   **[[dev] Long and Short FormIDs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Long-and-Short-FormIDs)**
 *   **git:**
@@ -55,5 +55,3 @@ Content:
 
 *   **misc:**
     *   **[Wrye Bash and Mod Organizer](/wrye-bash/wrye-bash/wiki/Wrye-Bash-and-Mod-Organizer)**
-
-Test
