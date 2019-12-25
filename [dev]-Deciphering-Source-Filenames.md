@@ -138,7 +138,7 @@ patchers
 
 Some of these should be packages too.
 
-#### __init__.py
+#### \_\_init\_\_.py
 Empty.
 
 #### _games_lo.py
