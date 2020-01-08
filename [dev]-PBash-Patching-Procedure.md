@@ -8,7 +8,7 @@
  don't need it).
 5. Next, `PatchExecute` calls `initFactories`. This asks every patcher,
  'hey, which record types do you actually need to read and write?'.
- Specifically, getReadClasses() and getWriteClasses() are called on each
+ Specifically, `getReadClasses()` and `getWriteClasses()` are called on each
  patcher.
 6. Every patcher answers, and we make a union of the results.
 7. Next, `PatchExecute` calls `scanLoadMods`. This loads every file in the
