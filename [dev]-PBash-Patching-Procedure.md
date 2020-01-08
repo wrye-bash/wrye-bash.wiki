@@ -4,7 +4,7 @@
 2. `PatchDialog.PatchExecute` is called. This is the central method.
 3. It calls `init_patchers_data`, which calls `initData` on each patcher.
 4. Now it differs from patcher to patcher. Some use `initData` to read a lot
- of mod file to gether information, some don't use it at all (because they
+ of mod file to gather information, some don't use it at all (because they
  don't need it).
 5. Next, `PatchExecute` calls `initFactories`. This asks every patcher,
  'hey, which record types do you actually need to read and write?'.
