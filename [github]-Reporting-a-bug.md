@@ -109,7 +109,6 @@ Apart from the `bashbugdump.log` Bash may create a couple other log files in the
 * `bashbugdump_startup.log` - if using `Wrye Bash Debug.bat` all info before we
 redirect it to the bashbugdump.log ends up here - and it is usually not very
 important.
-* `bash.log` - some logging info from BAIN, you may ignore this too
 * If something goes wrong with the Standalone Wrye Bash before we redirect to
 `bashbugdump.log` you may see a message from windows reading:
 
