@@ -397,6 +397,9 @@ wine msiexec /i python-2.7.16.msi
 wine python -m pip install -U pip # not necessary, but hey
 cd $BASH_LOC
 wine python -m pip install -r requirements.txt
+# note: on nightly, you will have to run this instead (without the #'s, obviously):
+# wine python -m pip install pipenv
+# wine python -m pipenv sync --dev
 ```
 
 ## Final Steps
