@@ -202,6 +202,11 @@ Implements a mix of high-level and low-level load order
 management methods - see also `bosh.modInfos` for some
 more high-level ones.
 
+#### localize.py
+Contains localization-related methods. Split off from `bash.py`
+and `bolt.py`, the most important methods are for loading and
+dumping translation files.
+
 #### parsers.py
 Contains classes for reading and writing plugin files
 (`ModFile`) as well as several 'parsers', which can
