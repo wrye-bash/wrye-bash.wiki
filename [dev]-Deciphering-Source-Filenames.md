@@ -55,6 +55,7 @@ bain.py          : the BAIN backbone classes
 bsa_files.py     : reading of BSA files (still needs writing and compression added)
 converters.py    : BCFs (BAIN conversion files) reading/writing
 cosaves.py       : xSE cosave reading/writing
+dds_files.py     : reading and writing of DDS files - pre-alpha at best
 faces.py         : Oblivion-only (for now) code for importing/exporting NPC faces
 ini_files.py     : minimally invasive INI parser/writer
 mods_metadata.py : LOOT support, mod checker, ITM & UDR cleaning/reporting
