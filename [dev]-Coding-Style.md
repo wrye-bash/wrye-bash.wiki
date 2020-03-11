@@ -82,6 +82,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     types # builtin module plus used in all kind of places
     aliases # used in various roles in patcher and gui code
     tip # says nothing, was everywhere in patcher / gui code
+    fid # used as an attribute to various records classes - rename local variables
 
 ### PEP8 naming
 
