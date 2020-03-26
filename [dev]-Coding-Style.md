@@ -83,6 +83,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     aliases # used in various roles in patcher and gui code
     tip # says nothing, was everywhere in patcher / gui code
     fid # used as an attribute to various records classes - rename local variables
+    key # especially bad as used in patchers code as attribute, builtin status sort(key=...)
 
 ### PEP8 naming
 
