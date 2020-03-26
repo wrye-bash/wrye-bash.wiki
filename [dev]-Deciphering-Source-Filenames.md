@@ -1,5 +1,7 @@
-Bash's code is split into a jumble of oddly-named source files.
-This page should help you figure out what's where (originally by
+Bash's code is split into a jumble of oddly-named source files (which generally indicates
+that the file has been around for a long time), as well as some reasonably named ones
+(which generally indicates that the file is newer).
+This page should help you figure out what's what (originally by
 Lojack [here](http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#entry21320560)).
 Needs more work - as refactoring freezes please add remaining new modules and
 document down to the level of important classes
@@ -10,21 +12,22 @@ Those modules should all be packages (some already split). They define the data 
 the GUI and the patchers.
 
 #### balt.py
-Common UI classes and other wx-wrapper classes. Examples are the hSizer,
-vSizer functions, which provide shorthand ways to define sizers and
-layouts. Other stuff like the askXXX() functions. Most of these are 
-thin-wrappers that just provide better default arguments, etc, although
-there are a few hard hitters, most notably `UIList` the base class of
-the GUI lists and the Link class hierarchies, defining menu items. UIList
-took the place of Tank (relics of which are still in balt) and basher.List
-(not around anymore). The goal is to make this into another package which
-completely wraps the graphics library, so the rest of Bash code knows
-nothing about it.
+Used to house a bunch of thin wrappers around wx classes and methods, but
+most of them have been heavily refactored and moved to the `gui` package.
+Currently still houses the `Link` class and its children, the
+`ask*`/`show*` families of popup methods, and `UIList`, the base class of
+the GUI lists in Wrye Bash. UIList took the place of Tank (relics of
+which are still in balt) and basher.List (not around anymore). The plan is
+to refactor and move all of balt into `gui` and `basher`, depending on how
+Wrye Bash-specific the code is. See issue
+[#190](https://github.com/wrye-bash/wrye-bash/issues/190).
 
 #### basher package
 Used to be a single file with pretty much all UI classes, user actions
-(menu commands, etc), default settings etc. Now it is a package - its
-current layout is :
+(menu commands, etc), default settings etc. Now it is a package. The goal
+is to import from the `gui` package and act as the 'glue' between the data
+model (mostly `bosh` and `patcher`) and the GUI which the user interacts
+with. Its current layout is:
 
 ```
 __init.py__       : ex basher.py core, must be further split
@@ -33,7 +36,7 @@ dialogs.py        : subclasses of balt.Dialog (except patcher dialog)
 frames.py         : subclasses of wx.Frame (except BashFrame)
 gui_patchers.py   : the gui patcher classes used by the patcher dialog
 *_links.py        : menus and buttons (app_buttons.py)
-links.py          : the initialization functions for menus, defines menu order
+links_init.py     : the initialization functions for menus, defines menu order
 patcher_dialog.py : the patcher dialog
 ```
 __Never__ import from this package.
@@ -112,6 +115,41 @@ __init__.py : GameInfo, base class that provides common defaults
  |- records.py        : record definitions for plugin files (ESP/ESM/etc.)
  |- vanilla_files.py  : a list of every file in the 'Data' folder in a vanilla installation
                         if you want to know why this is separate, look at skyrim/vanilla_files.py
+```
+
+#### gui package
+Defines abstractions over wxPython, allowing the rest of WB's code
+to be unaware of the underlying GUI library and its quirks. The eventual
+goal is for this to only be imported by `basher`, which will act as the
+'glue' between the data model and the GUI representation defined by this
+package - so do *not* introduce new imports in other files. The ones in
+`belt` have to go at some point (hard due to how tangled up the wizard
+GUI is with the parser/interpreter).
+
+Every abstraction over a wx widget here is called a 'component', based
+on the `_AComponent` class. Event-based programming is handled via
+`EventHandler`, which each component uses to wrap wx events. You can
+then subscribe to these handlers to receive only the important parts
+of events, without exposing the underlying complexity of wx's event
+objects. See the docstring in `events.py` for a detailed tutorial.
+
+Work is still underway (see issue
+[#190](https://github.com/wrye-bash/wrye-bash/issues/190)), but the
+current layout is:
+
+```
+__init__.py          : the central import point, *only* import from here
+base_components.py   : basic components that the rest of the package relies on
+buttons.py           : buttons, with many options for behavior and look
+events.py            : event handling, see text above and this module's docstring
+layouts.py           : defines how components are organized on the screen - the heart of this
+                       package
+list_ctrl.py         : lists of elements - still very WIP
+misc_components.py   : the kitchen sink - mostly intended to be a temporary place to put classes
+                       until enough similar ones accumulate, then break them into a new module
+text_components.py   : components for displaying and allowing users to enter/edit text
+top_level_windows.py : windows and dialogs - still somewhat WIP
+web_components.py    : allows displaying HTML pages in WB's GUI
 ```
 
 #### patchers package
