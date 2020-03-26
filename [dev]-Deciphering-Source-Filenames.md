@@ -17,7 +17,7 @@ document down to the level of important classes
   - [1.7. gui](#gui-package)
   - [1.8. patchers](#patchers-package)
 - [2. Modules](#modules)
-  - [2.1. __init__.py](#__init__py)
+  - [2.1. \_\_init\_\_.py](#__init__py)
   - [2.2. _games_lo.py](#_games_lopy)
   - [2.3. archives.py](#_games_lopy)
   - [2.4. barb.py](#barbpy)
