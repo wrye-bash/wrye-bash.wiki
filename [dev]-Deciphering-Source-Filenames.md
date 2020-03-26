@@ -6,12 +6,12 @@ Lojack [here](http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#ent
 Needs more work - as refactoring freezes please add remaining new modules and
 document down to the level of important classes
 
-### Core Bash
+## Core Bash
 
 Those modules should all be packages (some already split). They define the data model,
 the GUI and the patchers.
 
-#### balt.py
+### balt.py
 Used to house a bunch of thin wrappers around wx classes and methods, but
 most of them have been heavily refactored and moved to the `gui` package.
 Currently still houses the `Link` class and its children, the
@@ -22,7 +22,7 @@ to refactor and move all of balt into `gui` and `basher`, depending on how
 Wrye Bash-specific the code is. See issue
 [#190](https://github.com/wrye-bash/wrye-bash/issues/190).
 
-#### basher package
+### basher package
 Used to be a single file with pretty much all UI classes, user actions
 (menu commands, etc), default settings etc. Now it is a package. The goal
 is to import from the `gui` package and act as the 'glue' between the data
@@ -41,12 +41,13 @@ patcher_dialog.py : the patcher dialog
 ```
 __Never__ import from this package.
 
-#### bolt.py
+### bolt.py
 Common functions and classes that are non-UI/wx related. Tons of utility
 classes in here - Path, GPath, BinaryFile, unicode functions, CsvReader,
-etc, etc. Could (read should) be split fairly easily into submodules.
+etc, etc. Could (read should) be split fairly easily into submodules, but
+still some thought needed for pickling - so 308+.
 
-#### bosh package
+### bosh package
 The data model. Data sources for Bash's UILists. Used to be a single file, now
 it is a package. Its current layout is:
 
@@ -66,7 +67,7 @@ omods.py         : code for unpacking OMOD files (from OBMM) into projects
 save_headers.py  : reading/writing the headers of save files
 ```
 
-#### cint.py
+### cint.py
 CBash Python interface. Defines Python classes as wrappers around the
 CBash API. It's very hard to read, because it's been written in syntax
 to maximize performance everywhere possible, using statements like:
@@ -98,7 +99,7 @@ Are just sooo much faster than the "naive" way, it's ridiculous.
 Contains both Oblivion and Fallout wrappers that should be split out in
 submodules and loaded dynamically.
 
-#### game package
+### game package
 Contains game-specific constants, record definitions and patchers. Most
 game-specific stuff is here now, but it's still a WIP that we're constantly
 moving more stuff into. Every sub-package in this package implements a single
@@ -117,7 +118,7 @@ __init__.py : GameInfo, base class that provides common defaults
                         if you want to know why this is separate, look at skyrim/vanilla_files.py
 ```
 
-#### gui package
+### gui package
 Defines abstractions over wxPython, allowing the rest of WB's code
 to be unaware of the underlying GUI library and its quirks. The eventual
 goal is for this to only be imported by `basher`, which will act as the
@@ -152,7 +153,7 @@ top_level_windows.py : windows and dialogs - still somewhat WIP
 web_components.py    : allows displaying HTML pages in WB's GUI
 ```
 
-#### patchers package
+### patchers package
 Contains the implementation of the PBash and CBash patchers. Used to be in
 bosh.py, but is now its own package. Its current layout is:
 
@@ -173,97 +174,97 @@ patchers
  |- special.py             : the 'Leveled Lists', 'FormID Lists' and 'Contents Checker' patchers
 ```
 
-### Modules
+## Modules
 
 Some of these should be packages too.
 
-#### \_\_init\_\_.py
+### \_\_init\_\_.py
 Empty.
 
-#### _games_lo.py
+### _games_lo.py
 Game-specific load order handling code. Temp module, was meant to handle
 all game-specific code, but that's now the `game` package's job. To be
 used only by `load_oder.py`, do **not** import it otherwise!
 
-#### archives.py
+### archives.py
 Code for interacting with 7zip to create, list and extract archives
 (e.g. `.7z`, `.rar`, `.zip`).
 
-#### barb.py
+### barb.py
 Backup related code. Handles backing up and restoring settings.
 
-#### barg.py
+### barg.py
 Command line arguments definitions and parsing.
 
-#### bash.py
+### bash.py
 Startup code (see also `initialization.py` below and `Wrye Bash Launcher.pyw`)
 
-#### bass.py
+### bass.py
 Global app-wide constants. Used to avoid circular dependencies.
 Could probably move a bit of important constants here.
 
-#### belt.py
+### belt.py
 Implements the Bash-specific parser for Wizards. Also implements
 the GUI elements for Wizards. Could be split into two files
 possibly, but the two components are inter-dependent, so it
 might be easier to just leave it.
 
-#### brec.py
+### brec.py
 Generic classes for reading and writing records. The
 `game/*/records.py` definitions use these classes as building
 blocks to create their record definitions. Some parts of it
 could probably be split (e.g. `MelSet`, `MelRecord`, etc. vs
 `MelBase` and everything based on it).
 
-#### bush.py
+### bush.py
 Handles game detection, as well as importing values from the
 applicable game definition package as the 'bush.game' module.
 Used to contain a bunch of game-specific constants, but those
 have slowly been moved into `game/*/constants.py` over time.
 
-#### env.py
+### env.py
 WIP module to encapsulate environment access. Mostly contains
 OS-specific code to access the registry, get certain
 environment variables, read app icons and file versions,
 batch-copy and batch-move files, handle UAC, etc.
 
-#### exception.py
+### exception.py
 Houses almost all custom exceptions defined by Wrye Bash.
 
-#### initialization.py
+### initialization.py
 Provides some startup functions to `bash.py`. Created to
 decouple the 'restore settings' feature from the rest of
 the boot procedure - see
 https://github.com/wrye-bash/wrye-bash/issues/390.
 
-#### load_order.py
+### load_order.py
 Implements a mix of high-level and low-level load order
 management methods - see also `bosh.modInfos` for some
 more high-level ones.
 
-#### localize.py
+### localize.py
 Contains localization-related methods. Split off from `bash.py`
 and `bolt.py`, the most important methods are for loading and
 dumping translation files.
 
-#### parsers.py
+### parsers.py
 Contains classes for reading and writing plugin files
 (`ModFile`) as well as several 'parsers', which can
 read both CSV files as well as plugin files and can be used
 to convert between those two formats. This is how the
 'Export/Import X' menu options are implemented.
 
-#### record_groups.py
+### record_groups.py
 Implements reading and writing of record groups, i.e.
 top-level groups that contain other groups (e.g.
 `CELL`, `DIAL`, `WLRD`).
 
-#### ScriptParser.py
+### ScriptParser.py
 Code for parsing text into a script language. No keywords,
 functions, etc are defined here, this is just the framework
 for a parser (so it's pretty well refactored out of the main
 Bash code already).
 
-#### windows.py
+### windows.py
 Contains Windows-specific code - mostly a ctypes-based
 `TaskDialog` wrapper.
