@@ -83,19 +83,22 @@ The data model. Data sources for Bash's UILists. Used to be a single file, now
 it is a package. Its current layout is:
 
 ```
-__init__.py      : AFile, FileInfo and FileInfos - the UIList data stores
-_mergeability.py : temp module - code to check if files are mergeable / ESL-capable
-_saves.py        : temp module - Oblivion-only (for now) save file reading/writing
-bain.py          : the BAIN backbone classes
-bsa_files.py     : reading of BSA files (still needs writing and compression added)
-converters.py    : BCFs (BAIN conversion files) reading/writing
-cosaves.py       : xSE cosave reading/writing
-dds_files.py     : reading and writing of DDS files - pre-alpha at best
-faces.py         : Oblivion-only (for now) code for importing/exporting NPC faces
-ini_files.py     : minimally invasive INI parser/writer
-mods_metadata.py : LOOT support, mod checker, ITM & UDR cleaning/reporting
-omods.py         : code for unpacking OMOD files (from OBMM) into projects
-save_headers.py  : reading/writing the headers of save files
+__init__.py        : AFile, FileInfo and FileInfos - the UIList data stores
+_mergeability.py   : temp module - code to check if files are mergeable / ESL-capable
+_saves.py          : temp module - Oblivion-only (for now) save file reading/writing
+bain.py            : the BAIN backbone classes
+bsa_files.py       : reading of BSA files (still needs writing and compression added)
+converters.py      : BCFs (BAIN conversion files) reading/writing
+cosaves.py         : xSE cosave reading/writing
+dds_files.py       : reading and writing of DDS files - pre-alpha at best
+faces.py           : Oblivion-only (for now) code for importing/exporting NPC faces
+ini_files.py       : minimally invasive INI parser/writer
+loot_conditions.py : evaluation of LOOT conditions
+loot_parser.py     : parsing of LOOT masterlists, provides a high-level API for
+                     retrieving info from them
+mods_metadata.py   : LOOT support, mod checker, ITM & UDR cleaning/reporting
+omods.py           : code for unpacking OMOD files (from OBMM) into projects
+save_headers.py    : reading/writing the headers of save files
 ```
 
 ### cint.py
