@@ -44,10 +44,21 @@ The example screenshots in this document show Wrye Bash for Skyrim Legendary Edi
  - In Skyrim LE and SSE, this will be in `Data\CalienteTools\BodySlide\`
  - In Fallout 4, this will be in `Data\Tools\BodySlide`
 11. Once you arrive at your BodySlide folder, it should look similar to the above with no exe files present. Leave the window open and Alt-Tab back to your archive manager.
-12. Drag and drop the BodySlide executables into the BodySlide folder. ![Drag and drop](images/guide/bodyslide-install/wb-bs-getting-ready-to-drag.png)
-13. Once the files copy in from the archive, your BodySlide installation is complete.![Drag and drop result](images/guide/bodyslide-install/wb-bs-final.png)
-14. You can now run BodySlide to complete the initial game selection setup. Double-click either the 64-bit executable (BodySlide x64.exe) or the regular 32-bit executable and select the game you are installing for. ![select your game](images/guide/bodyslide-install/wb-bs-choose-game.png)
-15. BodySlide should now run as usual. ![BodySlide Running](images/guide/bodyslide-install/wb-bs-bodyslide-bs-app.png)
+12. Drag and drop the BodySlide executables into the BodySlide folder.
+
+![Drag and drop](images/guide/bodyslide-install/wb-bs-getting-ready-to-drag.png)
+
+13. Once the files copy in from the archive, your BodySlide installation is complete.
+
+![Drag and drop result](images/guide/bodyslide-install/wb-bs-final.png)
+
+14. You can now run BodySlide to complete the initial game selection setup. Double-click either the 64-bit executable (BodySlide x64.exe) or the regular 32-bit executable and select the game you are installing for.
+
+![select your game](images/guide/bodyslide-install/wb-bs-choose-game.png)
+
+15. BodySlide should now run as usual.
+
+![BodySlide Running](images/guide/bodyslide-install/wb-bs-bodyslide-bs-app.png)
 
 ---
 ###### Congratulations, you now have a working installation of BodySlide / Outfit Studio!
@@ -61,8 +72,6 @@ The example screenshots in this document show Wrye Bash for Skyrim Legendary Edi
 Wrye Bash also supports mods that include BodySlide data such as armor and custom shape mods. These are managed as part of the mod just like any other package. No manual copying is needed for mods that include regular BodySlide shape and slider data.
 
 ![adding sliders is easy](images/guide/bodyslide-install/wb-bs-adding-sliders.png)
-
-
 
 ### Keeping your BodySlide executables safe: another way to manage your BodySlide installation
 
