@@ -29,13 +29,14 @@ document down to the level of important classes
   - [2.10. bush.py](#bushpy)
   - [2.11. env.py](#envpy)
   - [2.12. exception.py](#exceptionpy)
-  - [2.13. initialization.py](#initializationpy)
-  - [2.14. load_order.py](#load_orderpy)
-  - [2.15. localize.py](#localizepy)
-  - [2.16. parsers.py](#parserspy)
-  - [2.17. record_groups.py](#record_groupspy)
-  - [2.18. ScriptParser.py](#scriptparserpy)
-  - [2.19. windows.py](#windowspy)
+  - [2.13. ini_files.py](#ini_filespy)
+  - [2.14. initialization.py](#initializationpy)
+  - [2.15. load_order.py](#load_orderpy)
+  - [2.16. localize.py](#localizepy)
+  - [2.17. parsers.py](#parserspy)
+  - [2.18. record_groups.py](#record_groupspy)
+  - [2.19. ScriptParser.py](#scriptparserpy)
+  - [2.20. windows.py](#windowspy)
 
 ## Core Bash
 
@@ -92,7 +93,6 @@ converters.py      : BCFs (BAIN conversion files) reading/writing
 cosaves.py         : xSE cosave reading/writing
 dds_files.py       : reading and writing of DDS files - pre-alpha at best
 faces.py           : Oblivion-only (for now) code for importing/exporting NPC faces
-ini_files.py       : minimally invasive INI parser/writer
 loot_conditions.py : evaluation of LOOT conditions
 loot_parser.py     : parsing of LOOT masterlists, provides a high-level API for
                      retrieving info from them
@@ -264,6 +264,13 @@ batch-copy and batch-move files, handle UAC, etc.
 
 ### exception.py
 Houses almost all custom exceptions defined by Wrye Bash.
+
+### ini_files.py
+A minimally invasive INI parser/writer, meaning that it
+will make as few changes as possible to any INIs edited with
+it. Used for almost all INI handling done by Wrye Bash. Used
+to sit in `bosh`, but moved here after it turned out to be
+important for early boot, load order management, etc.
 
 ### initialization.py
 Provides some startup functions to `bash.py`. Created to
