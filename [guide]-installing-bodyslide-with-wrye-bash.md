@@ -20,8 +20,9 @@ The example screenshots in this document show Wrye Bash for Skyrim Legendary Edi
 ![Package Details Panel](images/guide/bodyslide-install/wb-bs-details.png) 
 
 5. Review the Skips tab in the package info panel.
-  ![Package skip info](images/guide/bodyslide-install/wb-bs-skipped.png)
   Notice the executble files have been skipped: as a measure of security, Wrye Bash does not install executable files. Therefore the two .exe files will need to be installed manually.
+
+![Package skip info](images/guide/bodyslide-install/wb-bs-skipped.png)
 
 6. After you have verified everything is ready to install, right click the package, select "Install" and wait for the installation to complete. 
 
