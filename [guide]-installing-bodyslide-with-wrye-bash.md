@@ -78,12 +78,14 @@ Wrye Bash also supports mods that include BodySlide data such as armor and custo
 Since Wrye Bash does not manage the BodySlide executable files, this work-around will prevent them from being deleted during a "Clean Data" operation.
 
 1. Create a folder anywhere on your computer to store the .EXE files from BodySlide. This can be anywhere on your machine, but in this example we will create it under the Skyrim Special Edition folder named `BodyslideEXE`.
-    ![](images/guide/bodyslide-install/bodyslide_folder.png)
+
+![](images/guide/bodyslide-install/bodyslide_folder.png)
 
 2. Open the BodySlide archive and drill down to where the BodySlide exe files are located.
 
 3. Drag and drop the executable files into the new `BodySlideEXE` folder.
-    ![Drag and drop](images/guide/bodyslide-install/bs-drag-drop-exes.png)
+
+![Drag and drop](images/guide/bodyslide-install/bs-drag-drop-exes.png)
 
 4. In another Explorer window, navigate to your game's `Data` folder, then into the BodySlide home folder, then right click in the path bar and select "Copy as text". This will copy the path to the main BodySlide folder.
 
