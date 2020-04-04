@@ -14,7 +14,8 @@ The example screenshots in this document show Wrye Bash for Skyrim Legendary Edi
 
 3. Locate the BodySlide BAIN package and move it into your preferred install position. It is recommended that you place it under it's own marker so you can locate it and other BodySlide-related packages in your mod list more easily.
 
-4. Select the package and review the information in the package details panel.![Package Details Panel](images/guide/bodyslide-install/wb-bs-details.png) 
+4. Select the package and review the information in the package details panel.
+![Package Details Panel](images/guide/bodyslide-install/wb-bs-details.png) 
   In this example the `00 Bodyslide` package that contains the main Bodyslide files, `02 UUNP` for the Universal UNP Bodyslide shape data, and `Physics UUNP` to install the SKSE plugins necessary for physics support have been selected. This will vary slightly for FO4 and SSE of course due to differences in package contents.
 
 5. Review the Skips tab in the package info panel.
