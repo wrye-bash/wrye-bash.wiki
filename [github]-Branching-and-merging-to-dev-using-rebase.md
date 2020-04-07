@@ -3,8 +3,9 @@ First a heads up.
 You should **Never, Ever push directly to the dev branch. NEVER**. Umm, _never_.
 
 So you have to create your branch and push this. Your branch is your branch, you may delete it,
-rewrite history, merge commits, split commits _(the more the merrier)_ - the later three with
-`rebase -i`, which is a console thing and not a GUI one.
+rewrite history, merge commits, split commits (*in case of doubt, prefer keeping commits separate*
+*- squashing commits together after a review is painless, splitting a commit into multiple can*
+*be painful*) - the later three with `rebase -i`, which is a console thing and not a GUI one.
 
 You can create a new branch via the console:
 
