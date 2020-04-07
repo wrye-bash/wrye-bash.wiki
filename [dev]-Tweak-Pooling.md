@@ -6,7 +6,7 @@ target 'complex' records (i.e. CELL, DIAL, and WRLD).
 
 If I had to summarize what tweak pooling does in a sentence or two, I'd
 say 'It no longer treats tweaks as mini-patchers, and instead provides
-a simplier, but more restrictive API for them. By doing that, it is able
+a simpler, but more restrictive API for them. By doing that, it is able
 to execute them much more quickly.'.
 
 We're going to look at the 'Redguard FGTS Patcher' as an example,
