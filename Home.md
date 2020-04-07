@@ -21,18 +21,25 @@ People looking to contribute to the code should read at least:
 Organized by category and topic - recommended to read each section from top to bottom:
 *   **dev: Content aimed at developers**
     *   **Development Tips:**
+        *   **[[dev] Set up Pycharm for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash)** - Configuring PyCharm, the recommended Wrye Bash development tool
         *   **[[dev] Python links](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Python-links)** - Collection of useful links regarding gotchas and tidbits about python
+        *   **[[dev] Gotchas](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Gotchas)** - Common python/Wrye Bash gotchas (could use some love)
+    *   **Game-Specific Info:**
+        *   **[[dev] Distant LOD](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Distant-LOD)** - Distant LOD for Oblivion
     *   **Guidelines:**
         *   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)** - Our code style (mostly PEP8), Dos and Don'ts
+        *   **[[dev] Commit guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Commit-guidelines)** - Some guidelines for how and when to commit
         *   **[[dev] Image Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Image-Guidelines)** - How to contribute images
         *   **[[dev] Unicode Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines)** - Gotchas wrt. unicode
         *   **[[dev] What to call released builds](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)** - Formal reference, the release scripts (see **Building Wrye Bash** below) handle this automatically
-    *   **Misc Internals:**
+    *   **Misc Intermals:**
+        *   **[[dev] Bash Tags and the BOSS API vs LOOT API](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Bash-Tags-and-the-BOSS-API-vs-LOOT-API)** - An overview of how Wrye Bash retrieves its Bash Tags suggestions
         *   **[[dev] Fomod for Devs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fomod-for-Devs)** - An comprehensive overview of the FOMOD format
         *   **[[dev] The types of refreshes](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-The-types-of-refreshes)** - Explanation what the types of 'refresh' are and how each one works
     *   **Navigating the Codebase:**
         *   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)** - Navigating Wrye Bash's weird file and folder names
         *   **[[dev] Building Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash)** - How to build a standalone release
+        *   **[[dev] Acronyms](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Acronyms)** - Navigating the alphabet soup of Bethesda game modding
     *   **Patchers:**
         *   **[[dev] Long and Short FormIDs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Long-and-Short-FormIDs)** - What 'long FormIDs' and 'short FormIDs' are
         *   **[[dev] PBash Patching Procedure](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-PBash-Patching-Procedure)** - How PBash does its magic
@@ -45,7 +52,9 @@ Organized by category and topic - recommended to read each section from top to b
     *   **[[git] Using rebase to squash oops commits before pushing](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Using-rebase-to-squash-oops-commits-before-pushing)** - Don't push a ton of fixup commits, follow this guide instead
     *   **[[git] Solving conflicts](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Solving-conflicts)** - How to resolve conflicts when rebasing, cherry-picking, etc.
     *   **[[git] Syncing a Fork with the main repository](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Syncing-a-Fork-with-the-main-repository)** - How to sync your fork, intended for new contributors
-    *   **[[git] Issues with line endings preventing checking out, merging, etc.](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Issues-with-line-endings-preventing-checking,-merge,-etc)** - If you need to go back to really old commits and encounter bogus text file changes, read this
+    *   **[[git] Issues with line endings preventing checking out, merging, etc.](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Issues-with-line-endings-preventing-checking,-merge,-etc)** - If you need to go back to really old commits 
+    *   **[[git] Submodules](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Submodules)** - Log of an experiment with using submodules for Wrye Bash's binary files
+and encounter bogus text file changes, read this
 *   **github: Tips and Tricks for GitHub**
     *   **[[github] Reporting a bug](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Reporting-a-bug)** - How to make helpful bug reports
     *   **[[github] Branching Model & Using The Repository](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&-Using-The-Repository)** - How to manage the branches on this repo
@@ -55,5 +64,5 @@ Organized by category and topic - recommended to read each section from top to b
 *   **guides: Guides, duh**
     *   **[[guide] Installing and managing BodySlide with Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-installing-bodyslide-with-wrye-bash)** - Exactly what it says on the tin
     *   **[[guide] Wrye Flash to Bash Migration Guide](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-Wrye-Flash-to-Bash-Migration-Guide)** - How to move from valda's Wrye Flash forks to our version
-*   **misc: The leftovers**
-    *   **[Wrye Bash and Mod Organizer](/wrye-bash/wrye-bash/wiki/Wrye-Bash-and-Mod-Organizer)** - Ancient and outdated, might be still be useful to someone
+    *   **[[guide] Running Wrye Bash on WINE (Arch Linux)](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-Running-Wrye-Bash-on-WINE-(Arch-Linux))** - How to get Wrye Bash running (mostly) on Wine
+    *   **[[guide] Wrye Bash and Mod Organizer](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-Wrye-Bash-and-Mod-Organizer)** - Ancient and outdated, might be still be useful to someone
