@@ -66,7 +66,6 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     _text # ONLY used for ItemLink's private attribute
     help
     _help # ONLY used for ItemLink's private attribute
-    ini
     archive(s)
     sort(ed) # builtin status, hey
     setting(s)
@@ -84,6 +83,8 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     tip # says nothing, was everywhere in patcher / gui code
     fid # used as an attribute to various records classes - rename local variables
     key # especially bad as used in patchers code as attribute, builtin status sort(key=...)
+    ini, bsa, ess, esp... # basically any file extensions, we want those reserved for, well, file extensions
+    Ini, Bsa, Ess, Esp... # GameInfo subclasses *only*!
 
 ### PEP8 naming
 
