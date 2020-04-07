@@ -334,5 +334,7 @@ method (which has been renamed and made public so that we can call
 it from here).
 
 This is still not final yet, especially wonky parts are the
-`prepare_for_tweaking` method as well as the lazy caching I
-introduced to make some nasty tweaks fit this new pattern.
+`prepare_for_tweaking` method as well as the lazy caching I introduced
+to make some nasty tweaks fit this new pattern. Also, some tweaks
+still duplicate work inside `wants_record` and `tweak_record`, that
+part will be tackled before tweak pooling is fully merged.
