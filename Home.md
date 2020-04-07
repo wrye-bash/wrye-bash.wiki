@@ -1,57 +1,59 @@
-Welcome to the Wrye Bash developers wiki!
+Welcome to the Wrye Bash development wiki!
 
 Feel free to edit at your heart's content with content:
-- explaining obscure parts in bash' code
-- detailing your workflows with git
-- discussing refactoring
+- Explaining obscure parts of Bash's code
+- Detailing your workflows with git
+- Discussing refactoring
 
 Please wrap your posts at 80 chars (or approximately) so it is easy to review changes !
 Old pages will be wrapped at some point. New lines are rendered as a
 single space from the markdown engine used in the wiki.
 
-There are already [some pages](https://github.com/Utumno/wrye_bash_refactoring/wiki/_pages).
-People willing to contribute to the code should read at least:
+People looking to contribute to the code should read at least:
 
 *   **[[github] Branching Model & Using The Repository](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&-Using-The-Repository)**
 *   **[[github] Branching and merging to dev using rebase](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-and-merging-to-dev-using-rebase)**
-*   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)**
-*   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)**
 *   **[[dev] Set up Pycharm for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash)**
+*   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)**
+*   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)**
 
-Content: 
-*   **dev:**
-    *   **[[dev] Building Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash)**
-    *   **[[dev] CBash vs PBash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-CBash-vs-PBash)**
-    *   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)**
-    *   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)**
-    *   **[[dev] Fallout 3 & NV Support Notes](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fallout-3-&-NV-Support-Notes)**
-    *   **[[dev] Image Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Image-Guidelines)**
-    *   **[[dev] The types of refreshes](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-The-types-of-refreshes)**
-    *   **[[dev] Unicode Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines)**
-    *   **[[dev] PBash Patching Procedure](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-PBash-Patching-Procedure)**
-    *   **[[dev] Python links](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Python-links)**
-    *   **[[dev] Fomod for Devs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fomod-for-Devs)**
-    *   **[[dev] Plugin Format Introduction](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Plugin-Format-Introduction)**
-    *   **[[dev] What to call released builds](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)**
-    *   **[[dev] Long and Short FormIDs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Long-and-Short-FormIDs)**
-*   **git:**
-    *   **[[git] Commit guidelines (draft)](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Commit-guidelines-(draft))**
-    *   **[[git] Solving conflicts](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Solving-conflicts)**
-    *   **[[git] Tips](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Tips)**
-    *   **[[git] Using rebase to squash oops commits before pushing](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Using-rebase-to-squash-oops-commits-before-pushing)**
-    *   **[[git] Syncing a Fork with the main repository](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Syncing-a-Fork-with-the-main-repository)**
-    *   **[[git] Working with msysgit (birth of dev)](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Working-with-msysgit-(birth-of-dev))**
-    *   **[[git] Issues with line endings preventing checking out, merging, etc.](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Issues-with-line-endings-preventing-checking,-merge,-etc)**
-*   **github:**
-    *   **[[github] Branching and merging to dev using rebase](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-and-merging-to-dev-using-rebase)**
-    *   **[[github] Creating and Managing Issues](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Creating-and-Managing-Issues)**
-    *   **[[github] Branching Model & Using The Repository](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&-Using-The-Repository)**
-    *   **[[github] Making A Release](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Making-A-Release)**
-    *   **[[github] Reporting a bug](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Reporting-a-bug)**
-
-*   **guides:**
-    *   **[[guide] Installing and managing BodySlide with Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-installing-bodyslide-with-wrye-bash)**
-	*   **[[guide] Wrye Flash to Bash Migration Guide](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-Wrye-Flash-to-Bash-Migration-Guide)**
-
-*   **misc:**
-    *   **[Wrye Bash and Mod Organizer](/wrye-bash/wrye-bash/wiki/Wrye-Bash-and-Mod-Organizer)**
+## Table of Contents
+Organized by category and topic - recommended to read each section from top to bottom:
+*   **dev: Content aimed at developers**
+    *   **Development Tips:**
+        *   **[[dev] Python links](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Python-links)** - Collection of useful links regarding gotchas and tidbits about python
+    *   **Guidelines:**
+        *   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)** - Our code style (mostly PEP8), Dos and Don'ts
+        *   **[[dev] Image Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Image-Guidelines)** - How to contribute images
+        *   **[[dev] Unicode Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines)** - Gotchas wrt. unicode
+        *   **[[dev] What to call released builds](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)** - Formal reference, the release scripts (see **Building Wrye Bash** below) handle this automatically
+    *   **Misc Internals:**
+        *   **[[dev] Fomod for Devs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fomod-for-Devs)** - An comprehensive overview of the FOMOD format
+        *   **[[dev] The types of refreshes](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-The-types-of-refreshes)** - Explanation what the types of 'refresh' are and how each one works
+    *   **Navigating the Codebase:**
+        *   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)** - Navigating Wrye Bash's weird file and folder names
+        *   **[[dev] Building Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash)** - How to build a standalone release
+    *   **Patchers:**
+        *   **[[dev] Long and Short FormIDs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Long-and-Short-FormIDs)** - What 'long FormIDs' and 'short FormIDs' are
+        *   **[[dev] PBash Patching Procedure](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-PBash-Patching-Procedure)** - How PBash does its magic
+        *   **[[dev] Tweak Pooling](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Tweak-Pooling)** - *Very* detailed dive into how tweaks are implemented
+        *   **[[dev] CBash vs PBash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-CBash-vs-PBash)** - A short overview of PBash and CBash differences - WIP
+    *   **Records:**
+        *   **[[dev] Plugin Format Introduction](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Plugin-Format-Introduction)** - Overview of the binary format used by Bethesda's plugin files
+*   **git: Tips and Tricks for Git**
+    *   **[[git] Tips](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Tips)** - General tips about anything and everything
+    *   **[[git] Using rebase to squash oops commits before pushing](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Using-rebase-to-squash-oops-commits-before-pushing)** - Don't push a ton of fixup commits, follow this guide instead
+    *   **[[git] Solving conflicts](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Solving-conflicts)** - How to resolve conflicts when rebasing, cherry-picking, etc.
+    *   **[[git] Syncing a Fork with the main repository](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Syncing-a-Fork-with-the-main-repository)** - How to sync your fork, intended for new contributors
+    *   **[[git] Issues with line endings preventing checking out, merging, etc.](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Issues-with-line-endings-preventing-checking,-merge,-etc)** - If you need to go back to really old commits and encounter bogus text file changes, read this
+*   **github: Tips and Tricks for GitHub**
+    *   **[[github] Reporting a bug](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Reporting-a-bug)** - How to make helpful bug reports
+    *   **[[github] Branching Model & Using The Repository](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&-Using-The-Repository)** - How to manage the branches on this repo
+    *   **[[github] Branching and merging to dev using rebase](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-and-merging-to-dev-using-rebase)** - The road towards getting your code on `dev` ;)
+    *   **[[github] Creating and Managing Issues](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Creating-and-Managing-Issues)** - How to manage this repo's issue tracker
+    *   **[[github] Making A Release](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Making-A-Release)** - How to build and publish a new Wrye Bash version
+*   **guides: Guides, duh**
+    *   **[[guide] Installing and managing BodySlide with Wrye Bash](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-installing-bodyslide-with-wrye-bash)** - Exactly what it says on the tin
+    *   **[[guide] Wrye Flash to Bash Migration Guide](/wrye-bash/wrye-bash/wiki/%5Bguide%5D-Wrye-Flash-to-Bash-Migration-Guide)** - How to move from valda's Wrye Flash forks to our version
+*   **misc: The leftovers**
+    *   **[Wrye Bash and Mod Organizer](/wrye-bash/wrye-bash/wiki/Wrye-Bash-and-Mod-Organizer)** - Ancient and outdated, might be still be useful to someone
