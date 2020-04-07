@@ -281,7 +281,7 @@ getattr(self.patchFile, unicode(
 ```
 
 We need to use `getattr` to create the `GRUP` if it doesn't already
-exist in the BP (see `ModFile.__getattr__. Or don't, it's not exactly
+exist in the BP (see `ModFile.__getattr__`. Or don't, it's not exactly
 pretty in there). The `unicode` part is necessary because py3 doesn't
 allow calling `getattr` with bytestrings, which record types are.
 There is most definitely a better way to do this, but for now...
