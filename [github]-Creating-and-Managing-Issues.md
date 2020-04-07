@@ -19,72 +19,76 @@ Labeling and Milestone usage is important to insure that:
 
 [Discussion.](https://github.com/wrye-bash/wrye-bash/issues/25)
 
+**Note: All the labels have an explanation in the [Labels](https://github.com/wrye-bash/wrye-bash/labels)
+view and on hover. Those will always be up to date, whereas this page may
+lag behind!**
+
 #### Development related labels
 These are internal use labels, dealing with the organization of the repository,
  code, and other issues that don't directly affect users of Wrye Bash.
-* `git` - Discussion related directly to the use of git, GitHub, repository
- layout, etc.
-* `goal` - Long term goals for Wrye Bash, whether that be code related or
+* `C-goal` - Long term goals for Wrye Bash, whether that be code related or
  otherwise.  These could be things like "refactor the patcher code", or "merge
  full Fallout 3 support".
-* `TODO` - Specific items that need to be accomplished in working towards a
+* `C-todo` - Specific items that need to be accomplished in working towards a
  `goal`.  This could be something like "Standardize Base classes names" which
  would be work towards the goal of refactoring patchers. TODOs are not to be
  overused - they are actually subgoals and should stay rare. NB: `TODO` issues
  are `discussions` - personal TODOs better stay in the commit messages of the
  dedicated branch. Also they are not meant to be removed when the issue closes
  as the scripts on meta rely on these labels to correctly generate the changelog.
-* `discussion` - Use (sparingly) when asking a question, looking for feedback,
+* `C-discussion` - Use (sparingly) when asking a question, looking for feedback,
  etc.
 
 #### Bugs and Feature Requests
 After reviewing a new bug report or feature request, apply the applicable labels
  to it, so the script for generating the second post can pick it up correctly.
-* `bug` - The Issue is a bug report
-* `enhancement` - The Issue is an Enhancement/Feature Request
-* `oblivion`, `skyrim`, `fallout3`, `fallout4`, `fnv`, `morrowind` - If the Bug/Feature
- is only for a specific game, tag it with the game as applicable.  This will make the
- second post script only include it if it's applicable to the game the second post
- is for. If the Issue is applicable to all games, put no game label on it.
+* `C-bug` - The Issue is a bug report
+* `C-enhancement` - The Issue is an Enhancement/Feature Request
+* `G-oblivion`, `G-skyrim`, `G-fallout3`, `G-fallout4`, `G-falloutnv`,
+ `G-morrowind` - If the Bug/Feature is only for a specific game, tag it with the
+ game as applicable.  This will make the second post script only include it if
+ it's applicable to the game the second post is for. If the Issue is applicable
+ to all games, put no game label on it.
 
 #### Status labels
 These tag issues that are either rejected or need attention. In general when
 closing an issue assign them current release milestone, unless noted otherwise.
  Apart from `review` the rest are meant to tag closed issues, except for instance
-`regression`. 
-* `regression` - a bug that occurred in the dev branch and hopefully fixed before
+`C-regression`. 
+* `C-regression` - a bug that occurred in the dev branch and hopefully fixed before
 hitting master. Ideally those should not even be reported, but users do sometimes,
 and sometimes it's needed (when it proves a hard nut).
-* `needinfo`: maybe valid may be not - close it. Do not assign it a milestone till
+* `M-need-info`: maybe valid may be not - close it. Do not assign it a milestone till
 the info comes and you reopen
-* `review` - Once an issue is ready for review - whether work on it is complete
+* `M-review` - Once an issue is ready for review - whether work on it is complete
  or it is a long standing issue (such as a goal) that has reached a point that
  extra pairs of eyes are needed. This is not meant to be left on closed issues.
-* `invalid` - bugs reported that were the user's fault, enhancements already 
+* `R-invalid` - bugs reported that were the user's fault, enhancements already 
 implemented etc
-* `works for me` - Use this when closing a bug report that cannot be reproduced -
+* `R-works-for-me` - Use this when closing a bug report that cannot be reproduced -
 like invalid but may worth revisiting (to mark `invalid`).
-* `wont fix` - Use this when closing a bug report of a real bug, but something
+* `R-wont-fix` - Use this when closing a bug report of a real bug, but something
  that we won't fix (usually due to technical reasons).
-* `rejected` - Use this when closing a feature request that will not be
+* `R-rejected` - Use this when closing a feature request that will not be
  implemented or for pull requests that were not merged eventually.
-* `duplicate` - Use this when closing an Issue because there is already one open
+* `R-duplicate` - Use this when closing an Issue because there is already one open
  covering the same topic.  When closing the Issue, link to the open Issue
  that covers the same thing.
-* `backburner` - Use when closing an issue that is not rejected but won't be
+* `M-backburner` - Use when closing an issue that is not rejected but won't be
  touched in the next few releases. Do not assign a release milestone to those,
 but you can assign them a generic one like 'Code Quality'
 
 #### Tagging labels
 These labels do not affect the scripts in meta in any way.
-* `docs`  - should be used when an issue calls for some comments in the readme.
+* `A-docs`  - should be used when an issue calls for some comments in the readme.
  A `doc` label may appear in a closed issue that still calls for docs. 
-* `svn` - tags issues transfered from the svn tracker - very useful for
+* `M-svn` - tags issues transfered from the svn tracker - very useful for
  classification purposes - should not be removed on closed issues.
-* `patcher` - tags issues related to the Bash patch.
-* `bain` - BAIN
-* `wx` - issues with wx _and only wx_
-* `wine` - issues related to running Bash on WINE
+* `A-patcher` - tags issues related to the Bash patch.
+* `A-bain` - BAIN
+* `A-wx` - issues with wx _and only wx_
+* `A-wine` - issues related to running Bash on WINE
+etc.
 
 Note that a few labels should supersede others. As an example, say a user
  submits a bug report. A dev reviews it, tags it with `bug`.  Later he starts
