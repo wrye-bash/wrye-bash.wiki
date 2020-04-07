@@ -82,7 +82,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     aliases # used in various roles in patcher and gui code
     tip # says nothing, was everywhere in patcher / gui code
     fid # used as an attribute to various records classes - rename local variables
-    key # especially bad as used in patchers code as attribute, builtin status sort(key=...)
+    key # especially bad as used in patchers code as attribute, builtin status sort(key=...). If you're looking for `for key, value in ...`, use `for k, v in ...` instead
     ini, bsa, ess, esp... # basically any file extensions, we want those reserved for, well, file extensions
     Ini, Bsa, Ess, Esp... # GameInfo subclasses *only*!
 
