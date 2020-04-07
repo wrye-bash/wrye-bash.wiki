@@ -30,8 +30,8 @@ fgts_p = CBashUINT8ARRAY(108, 200)
 ```
 
 So all the tweak has to do is find the last override of every `NPC_`
-record that has a 'redguard' race assigned, make a copy of it in the
-BP, and set the attribute `fgtps_p` to `200 * b'\x00'`.
+record that has a 'Redguard' race assigned, make a copy of it in the
+BP, and set the attribute `fgts_p` to `200 * b'\x00'`.
 
 ## The old implementation
 Previously, each tweak would basically act like a regular patcher.
