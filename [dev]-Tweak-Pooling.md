@@ -322,9 +322,12 @@ def buildPatch(self,log,progress):
                     p_tweak.tweak_record(record)
                     keep(record)
                     tweak_counter[p_tweak][record.fid[0]] += 1
-    # Finally, give each tweak a chance to log its results
-    for tweak in poolable_tweaks:
-        tweak.tweak_log(log, tweak_counter[p_tweak])
+    # Finally, give each poolable tweak a chance to log its results. We
+    # don't need to worry about other tweaks, as those must handle their
+    # logging entirely within tweak_build_patch.
+    for p_tweak in self.enabled_tweaks:
+        if p_tweak.supports_pooling:
+            p_tweak.tweak_log(log, tweak_counter[p_tweak])
 ```
 
 This should be pretty easily understandable: It basically mirrors
