@@ -211,13 +211,14 @@ def scanModFile(self,modFile,progress):
     rec_pool = defaultdict(set)
     common_tops = set(modFile.tops) & set(self._tweak_dict)
     for curr_top in common_tops:
+        top_dict = self._tweak_dict[curr_top]
         # Need to give other tweaks a chance to do work first
-        for o_tweak in self._tweak_dict[curr_top][0]:
+        for o_tweak in top_dict[False]:
             o_tweak.tweak_scan_file(modFile, self.patchFile)
         # Now we can collect all records that poolable tweaks are
         # interested in
         pool_record = rec_pool[curr_top].add
-        poolable_tweaks = self._tweak_dict[curr_top][1]
+        poolable_tweaks = top_dict[True]
         if not poolable_tweaks: continue # likely complex type, e.g. CELL
         for record in modFile.tops[curr_top].getActiveRecords():
             for p_tweak in poolable_tweaks: # type: MultiTweakItem
@@ -225,8 +226,7 @@ def scanModFile(self,modFile,progress):
                     pool_record(record)
                     break # Exit as soon as a tweak is interested
     # Finally, copy all pooled records in one fell swoop
-    for rec_sig in rec_pool:
-        pooled_records = rec_pool[rec_sig]
+    for rec_sig, pooled_records in rec_pool.iteritems():
         if pooled_records: # only copy if we could pool
             getattr(self.patchFile, unicode(
                 rec_sig, u'ascii')).copy_records(pooled_records)
@@ -243,7 +243,7 @@ With the ugliness out of the way, let's move on to the neat part.
 Disregard the inlines, the interesting part is this:
 
 ```python
-poolable_tweaks = self._tweak_dict[curr_top][1]
+poolable_tweaks = top_dict[True]
 if not poolable_tweaks: continue # likely complex type, e.g. CELL
 for record in modFile.tops[curr_top].getActiveRecords():
     for p_tweak in poolable_tweaks: # type: MultiTweakItem
@@ -302,9 +302,9 @@ def buildPatch(self,log,progress):
     tweak_counter = defaultdict(Counter)
     for curr_top in common_tops:
         # Need to give other tweaks a chance to do work first
-        for o_tweak in self._tweak_dict[curr_top][0]:
+        for o_tweak in self._tweak_dict[curr_top][False]:
             o_tweak.tweak_build_patch(log, progress)
-        poolable_tweaks = self._tweak_dict[curr_top][1]
+        poolable_tweaks = self._tweak_dict[curr_top][True]
         if not poolable_tweaks: continue  # likely complex type, e.g. CELL
         for record in self.patchFile.tops[curr_top].getActiveRecords():
             for p_tweak in poolable_tweaks:  # type: MultiTweakItem
