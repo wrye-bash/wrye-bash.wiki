@@ -172,9 +172,12 @@ class MultiTweakItem(AMultiTweakItem):
     # wants together with other tweaks so that we can do one big record copy
     # instead of a bunch of small ones. More elegant and *much* faster, but
     # only works for tweaks that target 'simple' record types (basically
-    # anything but CELL, DIAL and WRLD).
+    # anything but CELL, DIAL and WRLD). See the wiki page '[dev] Tweak
+    # Pooling' for a detailed overview of its implementation.
     supports_pooling = True
 ```
+
+Huh, interesting wiki page mentioned there :)
 
 So it works around the limitation we mentioned at the start. Let's get
 distracted even further, and check if any tweaks are setting it to False:
@@ -285,6 +288,12 @@ exist in the BP (see `ModFile.__getattr__`. Or don't, it's not exactly
 pretty in there). The `unicode` part is necessary because py3 doesn't
 allow calling `getattr` with bytestrings, which record types are.
 There is most definitely a better way to do this, but for now...
+
+These last few lines also explain why we can't pool `CELL` etc. right
+now: they simply don't have the `copy_records` API, since it relies on
+`setRecord`, which only `MobObjects` has. This could definitely be
+fixed with some effort, but for now it's a reasonable limitation since
+there's only a single tweak that is affected.
 
 Let's move on to the last part (WIP, this is again only on my local
 copy. The pushed branch just blindly calls `buildPatch` on everything),
