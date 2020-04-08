@@ -301,10 +301,11 @@ def buildPatch(self,log,progress):
     keep = self.patchFile.getKeeper()
     tweak_counter = defaultdict(Counter)
     for curr_top in common_tops:
+        top_dict = self._tweak_dict[curr_top]
         # Need to give other tweaks a chance to do work first
-        for o_tweak in self._tweak_dict[curr_top][False]:
+        for o_tweak in top_dict[False]:
             o_tweak.tweak_build_patch(log, progress)
-        poolable_tweaks = self._tweak_dict[curr_top][True]
+        poolable_tweaks = top_dict[True]
         if not poolable_tweaks: continue  # likely complex type, e.g. CELL
         for record in self.patchFile.tops[curr_top].getActiveRecords():
             for p_tweak in poolable_tweaks:  # type: MultiTweakItem
