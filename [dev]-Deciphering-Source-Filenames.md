@@ -33,10 +33,11 @@ document down to the level of important classes
   - [2.14. initialization.py](#initializationpy)
   - [2.15. load_order.py](#load_orderpy)
   - [2.16. localize.py](#localizepy)
-  - [2.17. parsers.py](#parserspy)
-  - [2.18. record_groups.py](#record_groupspy)
-  - [2.19. ScriptParser.py](#scriptparserpy)
-  - [2.20. windows.py](#windowspy)
+  - [2.17. mod_files.py](#mod_filespy)
+  - [2.18. parsers.py](#parserspy)
+  - [2.19. record_groups.py](#record_groupspy)
+  - [2.20. ScriptParser.py](#scriptparserpy)
+  - [2.21. windows.py](#windowspy)
 
 ## Core Bash
 
@@ -288,9 +289,13 @@ Contains localization-related methods. Split off from `bash.py`
 and `bolt.py`, the most important methods are for loading and
 dumping translation files.
 
+### mod_files.py
+Contains the high-level entry point for reading and writing
+plugin files via PBash (in the form of LoadFactory and
+ModFile) as well as a few related utility classes.
+
 ### parsers.py
-Contains classes for reading and writing plugin files
-(`ModFile`) as well as several 'parsers', which can
+Contains classes implementing so-called 'parsers', which can
 read both CSV files as well as plugin files and can be used
 to convert between those two formats. This is how the
 'Export/Import X' menu options are implemented.
