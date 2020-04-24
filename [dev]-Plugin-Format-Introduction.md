@@ -1,19 +1,49 @@
 This document serves as a crash course through the plugin format and how Wrye Bash models it.
 
 ## Basic Format
-Plugin files for Creation Engine games consist of a _single TES4 record_ (confusingly referred to as "header")
-and several _top-level groups_ (often called `GRUP`s after their _signature_ inside the actual plugin file).
 
-_Signatures_, are short, wholly uppercase names that are used to uniquely identify sections of a plugin file and how the contents of each section should be decoded.
-For example, `WTHR` identifies a weather record, while `DNAM` can refer to a number of different fields and subrecords, depending on the record or even subrecord it's in - try searching `'DNAM'` in PyCharm).  
-They are the first four bytes of each _record header_ that is a binary structure of
-24 bytes (or 20 for Oblivion). Hereafter header refers to that record header.
+Plugin files for Creation Engine games are composed of `records`. As
+stated [in the UESP wiki](https://en.uesp.net/wiki/Tes5Mod:Mod_File_Format)
 
-Each of those _groups_ then contains a _header_ and one or more _records_ - with the exception of `CELL`, `DIAL` and `WRLD`, which contain another layer of _groups_ (often called _subgroups_).
+> Records generally correspond to objects (e.g., a creature, a game
+> setting, a dialog entry), with the fine details of the object (e.g.,
+> health of a creature, a dialog entry test) being handled by the fields
+> of the record.
 
-Each of these _records_ then consists of a _header_ and one or more _subrecords_ and / or _fields_.
-
+A record is build from a fixed size `record_header` and variable size
+data, composed of one or more _subrecords_ and / or _fields_, following
+a particular layout per record type.
 A _subrecord_ is just a collection of one or more _subrecords_ and / or _fields_, while a _field_ is a basic unit of information - for example, a string, a FormID, an unsigned 32-bit integer or a set of flags.
+
+The record_header
+contains a 4 bytes identifier, which decoded to ascii gives the record
+`signature` which is also referred to as the record _type_. Since type
+is a reserved python keyword, and somewhat vague, both in this discussion and the code we
+will be using _signature_ to designate the record type. Different
+signatures correspond to different records and different in-file
+layout. The picture is further complicated with `subrecords` that also
+have a `subrecord_header` and signature - not all signatures can
+appear anywhere in the file and especially subrecords' signatures may
+change layout format depending on the parent record.
+For example, `WTHR` identifies a weather record, while `DNAM` can refer to a number of different fields and subrecords, depending on the record or even subrecord it's in - try searching `'DNAM'` in PyCharm).
+
+Records themselves are organized into groups (per record signature),
+with the exception of the `TES4` record (confusingly referred to as
+"header" or "plugin header") which is unique and it's the first binary
+block of the file, containing info for the plugin size, masters
+etc. After the TES4 record (or TES3 for morrowind) comes a succession of
+`top level groups`, (usually) one group per top level group signature
+(not all record signatures can appear in a top level group). A top level
+group is composed of a `group_header` with the same size but
+different information than the record's header. Most notably this
+`group_header` starts with the top group signature, that is the
+signature of the records to follow. Most top level groups are just a
+succession of same signature records - with the exception of
+`CELL`, `DIAL` and `WRLD`, which contain another layer of _groups_
+(often called `subgroups`, again using special `group_headers`)
+
+![](images/TES5-plugin-format.png)
+
 
 ## Wrye Bash's Model
 **Headers**: The main header of a mod file is a little bit different from all the others - it simply has more fields.
