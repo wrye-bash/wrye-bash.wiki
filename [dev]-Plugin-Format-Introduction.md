@@ -42,7 +42,7 @@ succession of same signature records - with the exception of
 `CELL`, `DIAL` and `WRLD`, which contain another layer of _groups_
 (often called `subgroups`, again using special `group_headers`)
 
-![](images/TES5-plugin-format.png)
+[[images/TES5-plugin-format.jpg]]
 
 
 ## Wrye Bash's Model
