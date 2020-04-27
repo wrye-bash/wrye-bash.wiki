@@ -36,7 +36,7 @@ etc. After the TES4 record (or TES3 for morrowind) comes a succession of
 (not all record signatures can appear in a top level group). A top level
 group is composed of a `group_header` with the same size but
 different information than the record's header. Most notably this
-`group_header` starts with the top group signature, that is the
+`group_header` contains the top group signature, that is the
 signature of the records to follow. Most top level groups are just a
 succession of same signature records - with the exception of
 `CELL`, `DIAL` and `WRLD`, which contain another layer of _groups_
