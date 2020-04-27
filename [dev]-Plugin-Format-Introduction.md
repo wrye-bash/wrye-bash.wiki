@@ -46,12 +46,14 @@ succession of same signature records - with the exception of
 
 
 ## Wrye Bash's Model
-**Headers**: The main header of a mod file is a little bit different from all the others - it simply has more fields.
-In Wrye Bash, it is implemented in `game.*.records.MreHeader` which inherit from `MreHeaderBase`, while all other headers are implemented in `RecordHeader` - making this a class to have different attributes for `GRUP` and other records
+**Headers**: are implemented in `RecordHeader` and its subclasses, `GrupHeader` and `TopGrupHeader` - more to follow
 
 **Groups**: Most top-level groups are implemented in `MobObjects`. The exceptions are obviously `CELL` (implemented in `MobICells`), `DIAL` (implemented in `MobDials`) and `WRLD` (implemented in `MobWorlds`). _Subgroups_ are implemented as `MobCell`, `MobWorld` and some strange code in `MobDials`.
 
-**Records**: Are called `Mre*`, e.g. `MreAchr`, `MreRegn`, `MreWthr`, etc. They define a `MelSet`, which then includes the subrecord and field definitions for the record.
+**Records**: Are called `Mre*`, e.g. `MreAchr`, `MreRegn`, `MreWthr`, etc. They define a `MelSet`, which then includes
+the subrecord and field definitions for the record. Remember that the main "header" of a mod file is the single top level
+record that comes not in a group and it's the first record in the file. In Wrye Bash, it is implemented in
+`game.*.records.MreHeader` which inherit from `MreHeaderBase`.
 
 **Subrecords**: Wrye Bash generally calls these `Mel*` (if they're common and / or need special loading / writing) or defines them inline as a `MelStruct` (if their structure is known) or as a `MelBase` (if their structure is unknown / unimportant).
 
