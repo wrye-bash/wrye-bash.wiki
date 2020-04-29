@@ -87,6 +87,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     ini, bsa, ess, esp... # basically any file extensions, we want those reserved for, well,
                           # file extensions
     Ini, Bsa, Ess, Esp... # GameInfo subclasses *only*!
+    option, grp # fomod & gui_fomod only
 
 ### PEP8 naming
 
