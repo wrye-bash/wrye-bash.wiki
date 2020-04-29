@@ -29,15 +29,16 @@ document down to the level of important classes
   - [2.10. bush.py](#bushpy)
   - [2.11. env.py](#envpy)
   - [2.12. exception.py](#exceptionpy)
-  - [2.13. ini_files.py](#ini_filespy)
-  - [2.14. initialization.py](#initializationpy)
-  - [2.15. load_order.py](#load_orderpy)
-  - [2.16. localize.py](#localizepy)
-  - [2.17. mod_files.py](#mod_filespy)
-  - [2.18. parsers.py](#parserspy)
-  - [2.19. record_groups.py](#record_groupspy)
-  - [2.20. ScriptParser.py](#scriptparserpy)
-  - [2.21. windows.py](#windowspy)
+  - [2.13. fomod.py](#fomodpy)
+  - [2.14. ini_files.py](#ini_filespy)
+  - [2.15. initialization.py](#initializationpy)
+  - [2.16. load_order.py](#load_orderpy)
+  - [2.17. localize.py](#localizepy)
+  - [2.18. mod_files.py](#mod_filespy)
+  - [2.19. parsers.py](#parserspy)
+  - [2.20. record_groups.py](#record_groupspy)
+  - [2.21. ScriptParser.py](#scriptparserpy)
+  - [2.22. windows.py](#windowspy)
 
 ## Core Bash
 
@@ -67,6 +68,7 @@ __init.py__       : ex basher.py core, must be further split
 constants.py      : constants, will grow
 dialogs.py        : subclasses of balt.Dialog (except patcher dialog)
 frames.py         : subclasses of wx.Frame (except BashFrame)
+gui_fomod.py      : the fomod installer gui
 gui_patchers.py   : the gui patcher classes used by the patcher dialog
 *_links.py        : menus and buttons (app_buttons.py)
 links_init.py     : the initialization functions for menus, defines menu order
@@ -265,6 +267,11 @@ batch-copy and batch-move files, handle UAC, etc.
 
 ### exception.py
 Houses almost all custom exceptions defined by Wrye Bash.
+
+### fomod.py
+The backend of the FOMOD installer. Handles parsing of the
+XML files, evaluation of conditions and determining the final
+list of to install based on conditions and user choices.
 
 ### ini_files.py
 A minimally invasive INI parser/writer, meaning that it
