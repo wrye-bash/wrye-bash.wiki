@@ -68,6 +68,7 @@ Here is some frequently used slang of the natives...
  > * **BAT** - **B**AIN **A**rchive **T**ools http://www.nexusmods.com/skyrim/mods/4328/?
 
 ## Other/Misc/Unsorted
+ > * **NB** - [**N**ota **B**ene](https://en.wikipedia.org/wiki/Nota_bene)
  > * **NOOB**  -  Umm, your new to this, right? It's Boon spelled backwards. The secret character from the MK Netherrealm.
  > * **CTD** - **C**rash **T**o **D**esktop. Yep, you just got ejected out of the game or worse.
  > * **BSOD** - **B**lue **S**creen **o**f **D**eath. Very Bad.
