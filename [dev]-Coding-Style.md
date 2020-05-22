@@ -88,6 +88,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
                           # file extensions
     Ini, Bsa, Ess, Esp... # GameInfo subclasses *only*!
     option, grp # fomod & gui_fomod only
+    rec_sig # used for the MreRecord header signature class variable
 
 ### PEP8 naming
 
