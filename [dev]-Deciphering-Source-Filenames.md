@@ -16,6 +16,7 @@ document down to the level of important classes
   - [1.6. game](#game-package)
   - [1.7. gui](#gui-package)
   - [1.8. patchers](#patchers-package)
+  - [1.9. tests](#tests-package)
 - [2. Modules](#modules)
   - [2.1. \_\_init\_\_.py](#__init__py)
   - [2.2. _games_lo.py](#_games_lopy)
@@ -212,6 +213,15 @@ patchers
  |- races_multitweaks.py   : the 'Race Records' patcher - must become three patchers
  |- special.py             : the 'Leveled Lists', 'FormID Lists' and 'Contents Checker' patchers
 ```
+
+### tests package
+Contains pytest test cases for Wrye Bash functionality. Layout is still
+in flux, but has somewhat crystallized around mirroring the layout of
+Bash itself, with `test_` prefixed to every package and file.
+
+`test_resources` is a submodule containing binary blobs used for testing
+(e.g. saves, BSAs, plugins, etc.). Tracking issue is
+[#508](https://github.com/wrye-bash/wrye-bash/issues/508).
 
 ## Modules
 
