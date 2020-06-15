@@ -283,7 +283,7 @@ Houses almost all custom exceptions defined by Wrye Bash.
 ### fomod.py
 The backend of the FOMOD installer. Handles parsing of the
 XML files, evaluation of conditions and determining the final
-list of to install based on conditions and user choices.
+list of files to install based on conditions and user choices.
 
 ### ini_files.py
 A minimally invasive INI parser/writer, meaning that it
