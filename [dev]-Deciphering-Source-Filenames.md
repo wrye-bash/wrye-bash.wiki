@@ -92,7 +92,7 @@ __init__.py        : AFile, FileInfo and FileInfos - the UIList data stores
 _mergeability.py   : temp module - code to check if files are mergeable / ESL-capable
 _saves.py          : temp module - Oblivion-only (for now) save file reading/writing
 bain.py            : the BAIN backbone classes
-bsa_files.py       : reading of BSA files (still needs writing and compression added)
+bsa_files.py       : reading of BSA files (still needs writing added)
 converters.py      : BCFs (BAIN conversion files) reading/writing
 cosaves.py         : xSE cosave reading/writing
 dds_files.py       : reading and writing of DDS files - pre-alpha at best
