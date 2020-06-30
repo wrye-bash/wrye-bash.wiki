@@ -12,11 +12,12 @@ document down to the level of important classes
   - [1.2. basher](#basher-package)
   - [1.3. bolt.py](#boltpy)
   - [1.4. bosh](#bosh-package)
-  - [1.5. cint.py](#cintpy)
-  - [1.6. game](#game-package)
-  - [1.7. gui](#gui-package)
-  - [1.8. patchers](#patchers-package)
-  - [1.9. tests](#tests-package)
+  - [1.5. brec](#brec-package)
+  - [1.6. cint.py](#cintpy)
+  - [1.7. game](#game-package)
+  - [1.8. gui](#gui-package)
+  - [1.9. patchers](#patchers-package)
+  - [1.10. tests](#tests-package)
 - [2. Modules](#modules)
   - [2.1. \_\_init\_\_.py](#__init__py)
   - [2.2. _games_lo.py](#_games_lopy)
@@ -26,20 +27,19 @@ document down to the level of important classes
   - [2.6. bash.py](#bashpy)
   - [2.7. bass.py](#basspy)
   - [2.8. belt.py](#beltpy)
-  - [2.9. brec.py](#brecpy)
-  - [2.10. bush.py](#bushpy)
-  - [2.11. env.py](#envpy)
-  - [2.12. exception.py](#exceptionpy)
-  - [2.13. fomod.py](#fomodpy)
-  - [2.14. ini_files.py](#ini_filespy)
-  - [2.15. initialization.py](#initializationpy)
-  - [2.16. load_order.py](#load_orderpy)
-  - [2.17. localize.py](#localizepy)
-  - [2.18. mod_files.py](#mod_filespy)
-  - [2.19. parsers.py](#parserspy)
-  - [2.20. record_groups.py](#record_groupspy)
-  - [2.21. ScriptParser.py](#scriptparserpy)
-  - [2.22. windows.py](#windowspy)
+  - [2.9. bush.py](#bushpy)
+  - [2.10. env.py](#envpy)
+  - [2.11. exception.py](#exceptionpy)
+  - [2.12. fomod.py](#fomodpy)
+  - [2.13. ini_files.py](#ini_filespy)
+  - [2.14. initialization.py](#initializationpy)
+  - [2.15. load_order.py](#load_orderpy)
+  - [2.16. localize.py](#localizepy)
+  - [2.17. mod_files.py](#mod_filespy)
+  - [2.18. parsers.py](#parserspy)
+  - [2.19. record_groups.py](#record_groupspy)
+  - [2.20. ScriptParser.py](#scriptparserpy)
+  - [2.21. windows.py](#windowspy)
 
 ## Core Bash
 
@@ -103,6 +103,36 @@ loot_parser.py     : parsing of LOOT masterlists, provides a high-level API for
 mods_metadata.py   : LOOT support, mod checker, ITM & UDR reporting
 omods.py           : code for unpacking OMOD files (from OBMM) into projects
 save_headers.py    : reading/writing the headers of save files
+```
+
+### brec package
+The heart of PBash. Defines generic classes for reading, manipulating
+and writing records. The `game/*/records.py` definitions use these
+classes as building blocks to create their record definitions.
+The classes all have a prefix to separate them into three categories:
+- Mel* - Defines an **el**ement - sometimes this is a full subrecord,
+         but some (e.g. `MelGroups`) are used to build complex
+         subrecord structures. These are the 'building blocks'
+         mentioned above
+- Mre* - Defines a **re**cord type
+- Mob* - Defines a (potentially nested and thus fairly complex)
+         group of records (ob probably stands for '**ob**jects').
+         Examples are CELL, DIAL and WRLD
+
+Its current layout is:
+
+```
+__init__.py          : the central import point, *only* import from here
+advanced_elements.py : complex Mel* classes, often involve conditional loading
+basic_elements.py    : houses most of the Mel* classes
+common_records.py    : Mre* classes and base classes for commonly used record types
+common_subrecords.py : Mel* classes that define commonly used subrecords
+mod_io.py            : low-level classes for reading and writing bytes
+record_groups.py     : houses all Mob* classes
+record_structs.py    : abstract base classes and APIs for representing records and
+                       subrecords in memory
+utils_constants.py   : misc stuff that didn't fit elsewhere/needs to be imported
+                       everywhere in brec
 ```
 
 ### cint.py
@@ -258,13 +288,6 @@ the GUI elements for Wizards. Could be split into two files
 possibly, but the two components are inter-dependent, so it
 might be easier to just leave it.
 
-### brec.py
-Generic classes for reading and writing records. The
-`game/*/records.py` definitions use these classes as building
-blocks to create their record definitions. Some parts of it
-could probably be split (e.g. `MelSet`, `MelRecord`, etc. vs
-`MelBase` and everything based on it).
-
 ### bush.py
 Handles game detection, as well as importing values from the
 applicable game definition package as the 'bush.game' module.
@@ -318,11 +341,6 @@ Contains classes implementing so-called 'parsers', which can
 read both CSV files as well as plugin files and can be used
 to convert between those two formats. This is how the
 'Export/Import X' menu options are implemented.
-
-### record_groups.py
-Implements reading and writing of record groups, i.e.
-top-level groups that contain other groups (e.g.
-`CELL`, `DIAL`, `WLRD`).
 
 ### ScriptParser.py
 Code for parsing text into a script language. No keywords,
