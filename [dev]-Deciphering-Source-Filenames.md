@@ -37,9 +37,8 @@ document down to the level of important classes
   - [2.16. localize.py](#localizepy)
   - [2.17. mod_files.py](#mod_filespy)
   - [2.18. parsers.py](#parserspy)
-  - [2.19. record_groups.py](#record_groupspy)
-  - [2.20. ScriptParser.py](#scriptparserpy)
-  - [2.21. windows.py](#windowspy)
+  - [2.19. ScriptParser.py](#scriptparserpy)
+  - [2.20. windows.py](#windowspy)
 
 ## Core Bash
 
