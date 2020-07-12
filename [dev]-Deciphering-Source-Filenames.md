@@ -177,6 +177,8 @@ game for {game_name}):
 ```
 __init__.py : GameInfo, base class that provides common defaults
 {game_name}
+ |- patcher           : may contain files implementing any game-specific patchers for this game
+   |- __init__.py     : initializes game-specific patchers, if applicable
  |- __init__.py       : the GameInfo override, stores game info, ESP info, CK info, etc.
  |- constants.py      : constants that are too large to comfortably store in __init__.py
  |- default_tweaks.py : INI tweaks that come shipped with WB
