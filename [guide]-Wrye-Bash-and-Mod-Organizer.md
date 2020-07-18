@@ -1,4 +1,4 @@
-Using Wrye Bash with Mod Organizer
+Using Wrye Bash with Mod Organizer (1, **not 2!**)
 
 References : 
 
