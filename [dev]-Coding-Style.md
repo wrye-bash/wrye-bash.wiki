@@ -91,6 +91,8 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     rec_sig # used for the MreRecord header signature class variable
     parent # gui only - still spread throughout the code, #190
     temp # bolt.Path.temp only!
+    Bain # GameInfo subclass
+    _j # os.path.join shorthand
 
 ### PEP8 naming
 
