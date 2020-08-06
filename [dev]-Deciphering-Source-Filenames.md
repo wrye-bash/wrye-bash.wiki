@@ -16,7 +16,7 @@ document down to the level of important classes
   - [1.6. cint.py](#cintpy)
   - [1.7. game](#game-package)
   - [1.8. gui](#gui-package)
-  - [1.9. patchers](#patchers-package)
+  - [1.9. patcher](#patcher-package)
   - [1.10. tests](#tests-package)
 - [2. Modules](#modules)
   - [2.1. \_\_init\_\_.py](#__init__py)
@@ -224,7 +224,7 @@ top_level_windows.py : windows and dialogs - still somewhat WIP
 web_components.py    : allows displaying HTML pages in WB's GUI
 ```
 
-### patchers package
+### patcher package
 Contains the implementation of the PBash and CBash patchers. Used to be in
 bosh.py, but is now its own package. Its current layout is:
 
@@ -234,13 +234,16 @@ base.py        : abstract base classes for the patchers
 patch_files.py : code for writing the Bashed Patch files
 patchers
  |- __init__.py            : empty, just some docs
+ |- _cbash_importers.py    : Temp module, CBash versions of 'Import X' patchers
+ |- _shared.py             : Temp module, shared classes between PBash and CBash
  |- base.py                : PBash/CBash-specific base classes
- |- importers.py           : the 'Import X' patchers
+ |- mergers.py             : 'Import X' patchers that merge changes
  |- multitweak_actors.py   : the 'Tweak Actors' patcher
  |- multitweak_assorted.py : the 'Tweak Assorted' patcher
  |- multitweak_clothes.py  : the 'Tweak Clothes' patcher
  |- multitweak_names.py    : the 'Tweak Names' patcher
  |- multitweak_settings:py : the 'Tweak Settings' patcher
+ |- preservers.py          : 'Import X' patchers that carry forward changes
  |- races_multitweaks.py   : the 'Race Records' patcher - must become three patchers
  |- special.py             : the 'Leveled Lists', 'FormID Lists' and 'Contents Checker' patchers
 ```
