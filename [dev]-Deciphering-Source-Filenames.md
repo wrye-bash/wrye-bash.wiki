@@ -64,15 +64,16 @@ model (mostly `bosh` and `patcher`) and the GUI which the user interacts
 with. Its current layout is:
 
 ```
-__init.py__       : ex basher.py core, must be further split
-constants.py      : constants, will grow
-dialogs.py        : subclasses of balt.Dialog (except patcher dialog)
-frames.py         : subclasses of wx.Frame (except BashFrame)
-gui_fomod.py      : the fomod installer gui
-gui_patchers.py   : the gui patcher classes used by the patcher dialog
-*_links.py        : menus and buttons (app_buttons.py)
-links_init.py     : the initialization functions for menus, defines menu order
-patcher_dialog.py : the patcher dialog
+__init.py__        : ex basher.py core, must be further split
+constants.py       : constants, will grow
+dialogs.py         : subclasses of balt.Dialog (except patcher dialog)
+frames.py          : subclasses of wx.Frame (except BashFrame)
+gui_fomod.py       : the fomod installer gui
+gui_patchers.py    : the gui patcher classes used by the patcher dialog
+*_links.py         : menus and buttons (app_buttons.py)
+links_init.py      : the initialization functions for menus, defines menu order
+patcher_dialog.py  : the patcher dialog
+settings_dialog.py : the settings dialog, including all its pages
 ```
 __Never__ import from this package.
 
@@ -212,6 +213,7 @@ __init__.py          : the central import point, *only* import from here
 base_components.py   : basic components that the rest of the package relies on
 buttons.py           : buttons, with many options for behavior and look
 checkables.py        : components that can be in one of two states, checked or unchecked
+combos.py            : high-level components formed by combining other components
 events.py            : event handling, see text above and this module's docstring
 layouts.py           : defines how components are organized on the screen - the heart of this
                        package
