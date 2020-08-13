@@ -1,5 +1,25 @@
 These are general best practices when dealing with Unicode and strings in general in Wrye Bash.  There are a lot of hidden pitfalls that come up, most of them due to Python 2's implicit conversion between byte strings and Unicode strings.
 
+* Never, **ever** include a `\n` in a translatable string!
+  This will brick the generated translation files. You end up with something like this:
+
+```
+#: bash\bash.py:452
+msgid ""
+msgstr "Project-Id-Version: PACKAGE VERSION
+POT-Creation-Date: 2011-12-18 18:26+Alaskan Standard Time
+PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE
+Last-Translator: FULL NAME <EMAIL@ADDRESS>
+Language-Team: LANGUAGE <LL@li.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=cp1252
+Content-Transfer-Encoding: utf8
+Generated-By: pygettext.py 1.5
+"
+"Wrye Bash could not find a game to manage. Please use\n"
+"the -o command line argument to specify the game path."
+```
+
 * When using string literals always make them Unicode:  
     **Good:** `u'Wrye Bash'`, `_(u'Translate me!')`  
     **Bad:** `'Wrye Bash'`, `_('Translate me!')`  
