@@ -1,7 +1,7 @@
 These are general best practices when dealing with Unicode and strings in general in Wrye Bash.  There are a lot of hidden pitfalls that come up, most of them due to Python 2's implicit conversion between byte strings and Unicode strings.
 
 * Never, **ever** include a `\n` in a translatable string!
-  This will brick the generated translation files. You end up with something like this:
+  This can brick the generated translation files. You end up with something like this:
 
 ```
 #: bash\bash.py:452
