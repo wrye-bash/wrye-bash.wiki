@@ -20,6 +20,14 @@ Generated-By: pygettext.py 1.5
 "the -o command line argument to specify the game path."
 ```
 
+When you actually wanted this:
+
+```
+#: bash\bash.py:452
+msgid "Wrye Bash could not find a game to manage. Please use the -o command line argument to specify the game path."
+msgstr ""
+```
+
 * When using string literals always make them Unicode:  
     **Good:** `u'Wrye Bash'`, `_(u'Translate me!')`  
     **Bad:** `'Wrye Bash'`, `_('Translate me!')`  
