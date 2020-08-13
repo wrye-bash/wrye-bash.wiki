@@ -16,7 +16,7 @@ Content-Type: text/plain; charset=cp1252
 Content-Transfer-Encoding: utf8
 Generated-By: pygettext.py 1.5
 "
-"Wrye Bash could not find a game to manage. Please use\n"
+"Wrye Bash could not find a game to manage. Please use\n" # <--- offending \n is right here
 "the -o command line argument to specify the game path."
 ```
 
