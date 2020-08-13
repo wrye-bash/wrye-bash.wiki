@@ -2,7 +2,7 @@ Bash's code is split into a jumble of oddly-named source files (which generally 
 that the file has been around for a long time), as well as some reasonably named ones
 (which generally indicates that the file is newer).
 This page should help you figure out what's what (originally by
-Lojack [here](http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#entry21320560)).
+Lojack [here](https://web.archive.org/web/20200213124515/http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#entry21320560)).
 Needs more work - as refactoring freezes please add remaining new modules and
 document down to the level of important classes
 
