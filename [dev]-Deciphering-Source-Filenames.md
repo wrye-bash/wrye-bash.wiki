@@ -214,6 +214,7 @@ base_components.py   : basic components that the rest of the package relies on
 buttons.py           : buttons, with many options for behavior and look
 checkables.py        : components that can be in one of two states, checked or unchecked
 combos.py            : high-level components formed by combining other components
+doc_viewer.py        : can render various document types (HTML, PDF, text, etc.) in WB's GUI
 events.py            : event handling, see text above and this module's docstring
 layouts.py           : defines how components are organized on the screen - the heart of this
                        package
@@ -223,7 +224,6 @@ misc_components.py   : the kitchen sink - mostly intended to be a temporary plac
 multi_choices.py     : components that offer a choice from several possible values
 text_components.py   : components for displaying and allowing users to enter/edit text
 top_level_windows.py : windows and dialogs - still somewhat WIP
-web_components.py    : allows displaying HTML pages in WB's GUI
 ```
 
 ### patcher package
