@@ -24,10 +24,10 @@ that pops up with errors (python tracebacks).
 
 * Are you using a **bash.ini** ? If so, include its contents (in spoiler tags, please!).
 
-* Is the problem related to the **Bashed Patch** ? If so include the following:
-  * Your Load Order (in spoiler tags). Right click on a column header in the Mods tab > 'List Mods...'.
-  * Your Bashed Tags (in spoiler tags). Right click on a column header in the Mods tab > 'List Bash Tags...'.
-  * Your Bashed Patch config (in spoiler tags). Right click on the Bashed patch in the Mods tab > 'List Patch Config...'.
+* Is the problem related to the **Bashed Patch** ? If so include the following (while on the Mods tab):
+  * Your Load Order (in spoiler tags). 'View' > 'List Mods...'.
+  * Your Bashed Tags (in spoiler tags). 'View' > 'List Bash Tags...'.
+  * Your Bashed Patch config (in spoiler tags). Right click on the Bashed Patch > 'List Patch Config...'.
 
  To increase your chances your BP bug is fixed (to a number greater than 0) be
  sure to supply the **minimal load order and patch options that reproduce your
