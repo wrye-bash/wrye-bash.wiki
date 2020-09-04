@@ -53,7 +53,7 @@ is always the chance of some last minute quick fix).
 Push.
 
 ### 5. Build the Distributables
-Before the actual building, update the `taglist.yaml` files for all supported games by running `path/to/python.exe scripts/update_taglist.py`. After, follow the process in [Building Wrye Bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash).
+Follow the process in [Building Wrye Bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash).
 
 ### 6. Delete the `rel-*` branch:
 
