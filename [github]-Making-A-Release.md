@@ -82,11 +82,12 @@ We now need to upload the packages to the Nexus pages, and update the informatio
 * Delete the previous release - we don't host any old releases on Nexus for reasons of users. Our archived versions, for
   those who really need them (e.g. upgrading from an ancient version), are hosted on GitHub.
 
-### 9. Update the BethSoft Forums
+### 9. Update the AFKMods Thread and Discord
 
-For each of Bash's threads:
-* Update `dev-tools/scripts.values.ini` with the current and previous thread numbers.  This information is used by `generate_first_posts`.
-* Update the Skyrim/Oblivion/etc first posts with the new change log and version in the [dev-tools](https://github.com/wrye-bash/dev-tools "dev-tools") repository using `generate_first_posts` script.
-* Make a post announcing the release, with a link to the game's applicable Nexus site, as well as the release URL from github.
-* Edit (or PM the thread starter) the OP with the updated information.  Use the template you already updated in the [dev-tools](https://github.com/wrye-bash/dev-tools "dev-tools") repository.
-* Regenerate the second post running the `generate_second_posts` script from [dev-tools](https://github.com/wrye-bash/dev-tools "dev-tools").  Edit (or PM the authors of those posts) to update with the newly generated second post.
+* AFKMods link: https://www.afkmods.com/index.php?/topic/4966-wrye-bash-all-games/
+  * Edit (or PM the thread starter) the OP with the updated information. Use the template you already updated in the [dev-tools](https://github.com/wrye-bash/dev-tools "dev-tools") repository.
+
+* Discord link: https://discord.gg/NwWvAFR
+  * Edit the post in the `#release-builds` channel, then select and copy it, and finally delete it.
+  * Now, make a new post with the version edited. We do this so that the channel will show up as
+    having a new message (= a new version).
