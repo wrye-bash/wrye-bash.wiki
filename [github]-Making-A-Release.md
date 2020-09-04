@@ -79,9 +79,8 @@ We now need to upload the packages to the Nexus pages, and update the informatio
 * Upload each of the generated packages. The build scripts should already name these correctly, but
   [[dev] What to call released builds](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)
   is available as a full formal reference.
-* **Situational:** From time to time clean out the `Old version` category of files.  You may want to discuss with other developers how far back is safe to prune.  In practice, any version we're not supporting should not be on a Nexus site.
-* Change the previous released files' category from `Main file` to `Old version`
-
+* Delete the previous release - we don't host any old releases on Nexus for reasons of users. Our archived versions, for
+  those who really need them (e.g. upgrading from an ancient version), are hosted on GitHub.
 
 ### 9. Update the BethSoft Forums
 
