@@ -28,7 +28,7 @@ This entails quite a bit.
 * Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/dev-tools.  This will download the closed issues from github (the milestone for the current release must
 be still open) and let you edit them and then will generate three files in the `ChangeLogs` directory, 
   * `Changelog - <rel>.bbcode.txt` - This you will use for updating the Nexus and Bethesda Forums posts.
-  * `Changelog - <rel>.markdown` - This you will use for the release entry here on GitHub.
+  * `Changelog - <rel>.md` - This you will use for the release entry here on GitHub.
   * `Changelog - <rel>.txt` - This is what will be inserted into `Wrye Bash Version History.html`
 * Update `Wrye Bash Version History.html` with this change log - use the `generate_version_history` script in https://github.com/wrye-bash/dev-tools. The script should copy this file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme") repository, provided you cloned it in the same root dir as the dev-tools repo. Otherwise update manually.
 * Currently manual: Copy the remaining readme files from the main wrye-bash repository to the online readme repository.  This will sync any changes to ensure the online readme is current up to the most recent release.
