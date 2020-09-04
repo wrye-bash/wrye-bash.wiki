@@ -54,6 +54,7 @@ Push.
 
 ### 5. Build the Distributables
 Follow the process in [Building Wrye Bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash).
+In particular, make sure you use the `--production` parameter (and you probably want the `--commit` parameter too).
 
 ### 6. Delete the `rel-*` branch:
 
@@ -61,7 +62,6 @@ Follow the process in [Building Wrye Bash](https://github.com/wrye-bash/wrye-bas
 git branch -d rel-<version>
 git push origin :rel-<version>
 ```
-
 
 ### 7. Tag the Release
 Now we need to tag the release in the repository. It's easiest to do this at the same time as uploading the packages, so make sure all the previous steps are complete and you have the archives and installer ready to go.
@@ -76,11 +76,9 @@ Now we need to tag the release in the repository. It's easiest to do this at the
 We now need to upload the packages to the Nexus pages, and update the information there as well.  On the Nexus site for each game:
 * Update the version number.
 * Update the Skyrim/Oblivion/etc Nexus description pages to list the new version (easiest to Ctrl+F for the old version).
-* Upload each of the generated packages.  Follow this naming convention for the `File name` field.  
- **Installer:** `Wrye Bash <version> - Installer`  
- **Standalone:** `Wrye Bash <version> - Standalone Executable`  
- **Source:** `Wrye Bash <version> - Python Source`  
- Where `<version>` is the version, but replace any periods with an underscore .  So `304.4` would be `304_4`.
+* Upload each of the generated packages. The build scripts should already name these correctly, but
+  [[dev] What to call released builds](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)
+  is available as a full formal reference.
 * **Situational:** From time to time clean out the `Old version` category of files.  You may want to discuss with other developers how far back is safe to prune.  In practice, any version we're not supporting should not be on a Nexus site.
 * Change the previous released files' category from `Main file` to `Old version`
 
