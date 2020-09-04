@@ -30,7 +30,7 @@ be still open) and let you edit them and then will generate three files in the `
   * `Changelog - <rel>.bbcode.txt` - This you will use for updating the Nexus and Bethesda Forums posts.
   * `Changelog - <rel>.md` - This you will use for the release entry here on GitHub.
   * `Changelog - <rel>.txt` - This is what will be inserted into `Wrye Bash Version History.html`
-* Update `Wrye Bash Version History.html` with this change log - use the `generate_version_history` script in https://github.com/wrye-bash/dev-tools. The script should copy this file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme") repository, provided you cloned it in the same root dir as the dev-tools repo. Otherwise update manually.
+* Update `Wrye Bash Version History.html` with this change log - use the `generate_version_history` script in https://github.com/wrye-bash/dev-tools. The script should copy this file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme") repository, provided you cloned it in the same root dir as the dev-tools repo. Otherwise update manually. Commit the resulting updated version history.
 * Currently manual: Copy the remaining readme files from the main wrye-bash repository to the online readme repository.  This will sync any changes to ensure the online readme is current up to the most recent release.
 
 ### 4. Merge Your Changes into `master` (and `dev`)
