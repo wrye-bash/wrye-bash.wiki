@@ -24,7 +24,7 @@ Commit the changes to `dev` using a commit message like `Bump Bash version to <v
 
 ### 3. Make Changes to Your Release Branch
 This entails quite a bit.
-* Update the Taglists. Run the script `mktaglist.py` from the `scripts` folder of the main repo. This will update the `taglist.yaml` files is the `Mopy\Bash Patches\<Game Name>\` folders.
+* Update the Taglists. Run the script `update_taglist.py` from the `scripts` folder of the main repo. This will update the `taglist.yaml` files in the `Mopy\Bash Patches\<Game Name>\` folders.
 * Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/dev-tools.  This will download the closed issues from github (the milestone for the current release must
 be still open) and let you edit them and then will generate three files in the `ChangeLogs` directory, 
   * `Changelog - <rel>.bbcode.txt` - This you will use for updating the Nexus and Bethesda Forums posts.
