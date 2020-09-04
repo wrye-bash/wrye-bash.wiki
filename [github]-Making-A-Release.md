@@ -11,10 +11,10 @@ for your release, and ensure all Issues are closed.
 
 Create a `rel-*` branch. This will be where all the release specific stuff happens.  A similar process should be done in each of the repositories you will end up editing for this ([wrye-bash](https://github.com/wrye-bash/wrye-bash "wrye-bash"), [dev-tools](https://github.com/wrye-bash/dev-tools "dev-tools"), and [wrye-bash.github.io](https://github.com/wrye-bash/wrye-bash.github.io "wrye-bash.github.io")), except that you may need to branch off `master` for the others, as there won't be a `dev`.
 ```
-git checkout dev
-git checkout -b rel-<version>
+git switch dev
+git switch -c rel-<version>
 ```
-Immediately after creating the `rel-` branch checkout `dev` and update the version number:
+Immediately after creating the `rel-` branch switch to `dev` and update the version number:
  * In `Mopy/bash/bass.py`: This changes what the program thinks is the current version (used to trigger the prompt to backup your settings) - so it essentially marks the `dev` branch as next release.
  * In `Mopy/Wrye Bash Debug.bat`: Here it's output to the console.
  * In `Mopy/bash_default.ini` and `Mopy/bash_default_russian.ini`: Do this by running `scripts/mkiniheader.py` with the new version number.  It's easiest to use by piping the output to a text file for copy/paste:  
@@ -37,7 +37,7 @@ be still open) and let you edit them and then will generate three files in the `
 
 Use:
 ```
-git checkout master
+git switch master
 git merge --no-ff release-<version>
 ```
 The commit message must detail what has been done in this release, from a technical angle and mention the Python
