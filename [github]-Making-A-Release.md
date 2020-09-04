@@ -20,7 +20,7 @@ Immediately after creating the `rel-` branch switch to `dev` and update the vers
  * In `Mopy/bash_default.ini` and `Mopy/bash_default_russian.ini`: Do this by running `pyfiglet` (which is included in our `requirements.txt`, so should already be installed) with the `big` font. It's easiest to use by piping the output to a text file for copy/paste:
   `py -2 -m pyfiglet -f big "Bash.ini 308" > out.txt`
 
-Commit the changes in `dev` using a commit message like `Bump Bash version to <version>`.
+Commit the changes to `dev` using a commit message like `Bump Bash version to <version>`.
 
 ### 3. Make Changes to Your Release Branch
 This entails quite a bit.
