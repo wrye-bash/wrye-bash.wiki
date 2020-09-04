@@ -8,7 +8,7 @@ Once you have these two things, [open a terminal in the `wrye-bash` folder](http
 
 ## Building
 
-Enter the following commands on the terminal:
+Enter the following commands on the terminal, substituting `path/to/python.exe` with the path to your `python.exe` (default is `C:\Python27\python.exe`):
 
 ```batch
 path/to/python.exe -m pip install -r requirements.txt
