@@ -33,7 +33,14 @@ be still open) and let you edit them and then will generate three files in the `
 * Update `Wrye Bash Version History.html` with this change log - use the `generate_version_history` script in https://github.com/wrye-bash/dev-tools. The script should copy this file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme") repository, provided you cloned it in the same root dir as the dev-tools repo. Otherwise update manually. Commit the resulting updated version history.
 * Currently manual: Copy the remaining readme files from the main wrye-bash repository to the online readme repository.  This will sync any changes to ensure the online readme is current up to the most recent release.
 
-### 4. Merge Your Changes into `master` (and `dev`)
+
+### 4. Build the Distributables
+Follow the process in [Building Wrye Bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash).
+In particular, make sure you use the `--production` parameter.
+
+Do any last-minute testing (e.g. launching and building a Bashed Patch for each game) now.
+
+### 5. Merge Your Changes into `master` (and `dev`)
 
 Use:
 ```
@@ -51,10 +58,6 @@ changes that do not affect the users, such as in the build script - and there
 is always the chance of some last minute quick fix).
 
 Push.
-
-### 5. Build the Distributables
-Follow the process in [Building Wrye Bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash).
-In particular, make sure you use the `--production` parameter (and you probably want the `--commit` parameter too).
 
 ### 6. Delete the `rel-*` branch:
 
