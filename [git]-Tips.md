@@ -24,6 +24,12 @@ Shows the common ancestor as well when displaying a merge conflict. Why this isn
 >>>>>>> 341db5357... Deduplicate ETYP subrecords
 ```
 
+- **git reflog**
+
+Git keeps unreachable objects around for a while and lists the SHAs of all recent objects that you worked on here.
+If you accidentally hard-reset, fetch-prune, etc. some important work, you can recover it using these SHAs.
+Learn it and love it. It will save your life one day :)
+
 - __[Compare two commits in gitk](http://stackoverflow.com/a/17549542/281545)__
 
   ![gitk compare commits](http://i.stack.imgur.com/ovd60.jpg)
