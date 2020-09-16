@@ -38,7 +38,7 @@ be still open) and let you edit them and then will generate three files in the `
 Use:
 ```
 git switch master
-git merge --no-ff release-<version>
+git merge --no-ff rel-<version>
 ```
 The commit message must detail what has been done in this release, from a technical angle and mention the Python
 version you build with.
