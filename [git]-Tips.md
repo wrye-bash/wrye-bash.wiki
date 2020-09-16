@@ -28,9 +28,9 @@ Shows the common ancestor as well when displaying a merge conflict. Why this isn
 
   ![gitk compare commits](http://i.stack.imgur.com/ovd60.jpg)
 
-- __[Set up an editor for git Bash](http://stackoverflow.com/a/773973/281545)__
+- __[Set up an editor for git Bash](http://stackoverflow.com/a/773973/281545)__ (unless you're fine with vim of course ;))
 
-  Do it! It is essential to use git rebase and if you can't use vi you won't be able.
+  Do it! It is essential to use git rebase and if you can't use vim you won't be able.
 Essentially you just need to issue :
 
         git config --global core.editor "'C:/Program Files/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"
