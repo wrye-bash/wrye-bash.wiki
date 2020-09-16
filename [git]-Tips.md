@@ -11,6 +11,19 @@ The commands are typed in the msysgit Bash window.
   This will remember the resolution you made for a conflict and reapply it when you perform
 an identical rebase. If you recorded one wrong resolution you can always [forget it](http://stackoverflow.com/a/5521483/281545).
 
+- **git config merge.conflictStyle diff3**
+
+Shows the common ancestor as well when displaying a merge conflict. Why this isn't the default, I don't know.
+```
+<<<<<<< HEAD
+    MelDecalData, MelDescription
+||||||| parent of 341db5357... Deduplicate ETYP subrecords
+    MelDescription
+=======
+    MelDescription, MelLists
+>>>>>>> 341db5357... Deduplicate ETYP subrecords
+```
+
 - __[Compare two commits in gitk](http://stackoverflow.com/a/17549542/281545)__
 
   ![gitk compare commits](http://i.stack.imgur.com/ovd60.jpg)
