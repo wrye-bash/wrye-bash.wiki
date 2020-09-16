@@ -156,7 +156,7 @@ https://github.com/wrye-bash/wrye-bash/commit/bc57d732190629187f94149d6cd328be45
 
 - A [handy way](http://stackoverflow.com/a/785534/281545) to __delete all `.pyc` files__ from the git-bash command line:
 
-         `find . -name "*.pyc" -exec rm {} \;`
+         `find . -name "*.pyc" -delete`
 
 - [Github Secrets](https://github.com/blog/967-github-secrets) No-Whitespace view is a useful thing to keep in mind if your pet-peev relates to whitespace. Just tack `?w=1` to the URL in github and have whitespace only diffs omitted from the view.
 
