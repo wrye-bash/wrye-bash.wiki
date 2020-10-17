@@ -94,7 +94,9 @@ Then, scroll down to the `Retrieving the log file` section.
 
 Wrye Bash should now launch, and doing it this way the output of errors will be
 redirected to `Mopy/bashbugdump.log` and no more stdout/stderr windows will pop up.
-Note that you will have to close Wrye Bash for it to actually write the log file.
+Reproduce whatever you did that caused the error so that it will get logged into
+this file. Note that you will have to close Wrye Bash afterwards for it to actually
+write the log file.
 
 The **bashbugdump.log** is a text file (loads into Windows Notepad), and the
 contents can be pasted into forum posts.  (Please use "spoiler tags".)
