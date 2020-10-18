@@ -1,5 +1,5 @@
 ## What is this?
-'Tweak Pooling' is the new PBash implementation of tweaks in 307. It's
+'Tweak Pooling' is the new PBash implementation of tweaks in 308. It's
 faster, cleaner, and makes adding new tweaks much easier. The only main
 downside it (currently) has is that it doesn't work with tweaks that
 target 'complex' records (i.e. CELL, DIAL, and WRLD).
@@ -345,9 +345,3 @@ the `buildPatch` pattern we saw in every single tweak. The comments
 explain some intricacies, and we end with a call to each tweak's log
 method (which has been renamed and made public so that we can call
 it from here).
-
-This is still not final yet, especially wonky parts are the
-`prepare_for_tweaking` method as well as the lazy caching I introduced
-to make some nasty tweaks fit this new pattern. Also, some tweaks
-still duplicate work inside `wants_record` and `tweak_record`, that
-part will be tackled before tweak pooling is fully merged.
