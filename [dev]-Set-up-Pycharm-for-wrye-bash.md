@@ -5,7 +5,7 @@ can have common code formatting, warnings, run/debug configurations
 etc - plus Wrye Bash being a rather big project really needs the
 support an IDE can offer (as in _you introduce bugs_ if not using an IDE).
 
-####tl;dr
+#### tl;dr
 
 1. Clone this repository
 2. Clone https://github.com/Utumno/wrye-bash-pycharm
@@ -13,7 +13,7 @@ support an IDE can offer (as in _you introduce bugs_ if not using an IDE).
 4. In Pycharm go to File > Open and navigate to the clone from step 1.
 
 
-#####Dissecting pycharm settings
+##### Dissecting pycharm settings
 
 If you are already using pycharm for Wrye Bash you might want to merge your settings. This is _not_ needed
 if you are _just_ using Pycharm - the settings in repo in step two are not the "global" Pycharm settings,
