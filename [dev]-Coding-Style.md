@@ -93,6 +93,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     temp # bolt.Path.temp only!
     Bain # GameInfo subclass
     _j # os.path.join shorthand
+    mod_names # a Cosaves attribute
 
 ### PEP8 naming
 
