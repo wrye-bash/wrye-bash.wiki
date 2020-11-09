@@ -94,6 +94,8 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     Bain # GameInfo subclass
     _j # os.path.join shorthand
     mod_names # a Cosaves attribute
+    installer # a key in modInfos table
+    table # only use for FileInfos table attr
 
 ### PEP8 naming
 
