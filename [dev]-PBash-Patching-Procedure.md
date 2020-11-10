@@ -35,4 +35,4 @@
  BP, *but* only the records which were passed to a keeper in stage 12.
 
 I skipped over a whole ton of complexity - long fids vs short fids, mappers,
- swappers, the interaction with records code, and obviously CBash
+ swappers, the interaction with records code, etc.
