@@ -1,3 +1,5 @@
+**Note: As of [#530](https://github.com/wrye-bash/wrye-bash/issues/530), CBash has been removed. This page mostly serves as a historical document now.**
+
 A rundown of differences of the two patchers for Oblivion (originally by Lojack [here](http://forums.bethsoft.com/topic/1399559-relz-wrye-bash/page-2#entry21320560)).
 
 Fundamentally the way PBash makes a patch is different than how CBash does. PBash reads each mod file in sequential load order. Each patcher knows nothing about what mods come after it, or what comes before. The only thing they remember is what data they cached from previous mod files, so they can do the logic. Here's a perfect example of why PBash can't merge CELL or WRLD records. It would take way way too much memory and processing time to store those records in temporary memory, Python style. Within each mod file, PBash runs through each available patcher, in an order determined by the 'patchOrder' and 'scanOrder' attributes. So each patcher is run in sequential order, passed the relevant records.
