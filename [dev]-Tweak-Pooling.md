@@ -102,11 +102,7 @@ the record is going to be changed by the tweak. If so, make the
 change, call `keep()` on it, and increase the counter we'll use to
 display what we tweaked in the patch log.
 
-Our example tweak looks like this with tweak pooling (WIP, it doesn't
-actually look like this on the pushed branch yet, only on my local,
-heavily broken copy. On the pushed branch, the `tweak_record` code is
-instead still duplicated in all the `buildPatch`/`apply` overrides,
-so just look there for now):
+Our example tweak looks like this with tweak pooling:
 
 ```python
 class RedguardNPCPatcher(ARedguardNPCPatcher,BasalNPCTweaker):
@@ -295,9 +291,7 @@ now: they simply don't have the `copy_records` API, since it relies on
 fixed with some effort, but for now it's a reasonable limitation since
 there's only a single tweak that is affected.
 
-Let's move on to the last part (WIP, this is again only on my local
-copy. The pushed branch just blindly calls `buildPatch` on everything),
-`buildPatch`:
+Let's move on to the last part:
 
 ```python
 def buildPatch(self,log,progress):
