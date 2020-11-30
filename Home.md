@@ -44,7 +44,7 @@ Organized by category and topic - recommended to read each section from top to b
         *   **[[dev] Long and Short FormIDs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Long-and-Short-FormIDs)** - What 'long FormIDs' and 'short FormIDs' are
         *   **[[dev] PBash Patching Procedure](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-PBash-Patching-Procedure)** - How PBash does its magic
         *   **[[dev] Tweak Pooling](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Tweak-Pooling)** - *Very* detailed dive into how tweaks are implemented
-        *   **[[dev] CBash vs PBash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-CBash-vs-PBash)** - A short overview of PBash and CBash differences - WIP
+        *   **[[dev] CBash vs PBash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-CBash-vs-PBash)** - A short overview of PBash and CBash differences - **purely historical, CBash has been removed**
     *   **Records:**
         *   **[[dev] Plugin Format Introduction](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Plugin-Format-Introduction)** - Overview of the binary format used by Bethesda's plugin files
 *   **git: Tips and Tricks for Git**
