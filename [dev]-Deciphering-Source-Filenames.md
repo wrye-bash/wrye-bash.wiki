@@ -13,11 +13,10 @@ document down to the level of important classes
   - [1.3. bolt.py](#boltpy)
   - [1.4. bosh](#bosh-package)
   - [1.5. brec](#brec-package)
-  - [1.6. cint.py](#cintpy)
-  - [1.7. game](#game-package)
-  - [1.8. gui](#gui-package)
-  - [1.9. patcher](#patcher-package)
-  - [1.10. tests](#tests-package)
+  - [1.6. game](#game-package)
+  - [1.7. gui](#gui-package)
+  - [1.8. patcher](#patcher-package)
+  - [1.9. tests](#tests-package)
 - [2. Modules](#modules)
   - [2.1. \_\_init\_\_.py](#__init__py)
   - [2.2. _games_lo.py](#_games_lopy)
@@ -135,38 +134,6 @@ utils_constants.py   : misc stuff that didn't fit elsewhere/needs to be imported
                        everywhere in brec
 ```
 
-### cint.py
-CBash Python interface. Defines Python classes as wrappers around the
-CBash API. It's very hard to read, because it's been written in syntax
-to maximize performance everywhere possible, using statements like:
-
-```python
-self.formID = FormID.EmptyFormID() if master is None else master.formID if isinstance(master, FormID) else FormID.RawFormID(master) if objectID is None else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path)) else None
-```
-
-Nuances of Python, statements like this actually evaluate faster than
-using traditional if/else blocks. Arguably though, just wrap that in
-parenthesis and Python's implicit line continuation in parenthesis
-would let you type that in a more readable manner:
-
-```Python
-self.formID = (FormID.EmptyFormID() if master is None
-               else master.formID if isinstance(master, formID)
-               else FormID.RawFormID(master) if objectID is None
-               else FormID.UnvalidatedFormID(GPath(master), objectID) if isinstance(master, (basestring, Path))
-               else None)
-```
-
-Other tricks, like:
-
-```python
-[(attr,reduce(getattr, attr.split('.'), self)) for parentRecord in parentRecords if reduce(getattr, attr.split('.'), self) != reduce(getattr, attr.split('.'), parentRecord)]
-```
-
-Are just sooo much faster than the "naive" way, it's ridiculous. 
-Contains both Oblivion and Fallout wrappers that should be split out in
-submodules and loaded dynamically.
-
 ### game package
 Contains game-specific constants, record definitions and patchers. Most
 game-specific stuff is here now, but it's still a WIP that we're constantly
@@ -227,7 +194,7 @@ top_level_windows.py : windows and dialogs - still somewhat WIP
 ```
 
 ### patcher package
-Contains the implementation of the PBash and CBash patchers. Used to be in
+Contains the implementation of the patchers. Used to be in
 bosh.py, but is now its own package. Its current layout is:
 
 ```
@@ -236,9 +203,7 @@ base.py        : abstract base classes for the patchers
 patch_files.py : code for writing the Bashed Patch files
 patchers
  |- __init__.py            : empty, just some docs
- |- _cbash_importers.py    : Temp module, CBash versions of 'Import X' patchers
- |- _shared.py             : Temp module, shared classes between PBash and CBash
- |- base.py                : PBash/CBash-specific base classes
+ |- base.py                : Base classes
  |- mergers.py             : 'Import X' patchers that merge changes
  |- multitweak_actors.py   : the 'Tweak Actors' patcher
  |- multitweak_assorted.py : the 'Tweak Assorted' patcher
