@@ -54,7 +54,7 @@ _you must add this to your report._ To generate it:
 ### Installer version
 
 The installer creates shortcuts in your Start menu. They're named like the usual shortcuts, but with a ` (Debug Log)` appended.
-Simply click the one for the game you're managing (e.g. for Skyrim, launch `Wrye Bash - Skyrim (Debug Log)`.
+Simply click the one for the game you're managing (e.g. for Skyrim, launch `Wrye Bash - Skyrim (Debug Log)`).
 
 Then, scroll down to the `Retrieving the log file` section.
 
