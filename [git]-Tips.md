@@ -13,22 +13,22 @@ an identical rebase. If you recorded one wrong resolution you can always [forget
 
 - **git config merge.conflictStyle diff3**
 
-Shows the common ancestor as well when displaying a merge conflict. Why this isn't the default, I don't know.
-```
-<<<<<<< HEAD
-    MelDecalData, MelDescription
-||||||| parent of 341db5357... Deduplicate ETYP subrecords
-    MelDescription
-=======
-    MelDescription, MelLists
->>>>>>> 341db5357... Deduplicate ETYP subrecords
-```
+  Shows the common ancestor as well when displaying a merge conflict. Why this isn't the default, I don't know.
+
+		<<<<<<< HEAD
+			MelDecalData, MelDescription
+		||||||| parent of 341db5357... Deduplicate ETYP subrecords
+			MelDescription
+		=======
+			MelDescription, MelLists
+		>>>>>>> 341db5357... Deduplicate ETYP subrecords
+
 
 - **git reflog**
 
-Git keeps unreachable objects around for a while and lists the SHAs of all recent objects that you worked on here.
-If you accidentally hard-reset, fetch-prune, etc. some important work, you can recover it using these SHAs.
-Learn it and love it. It will save your life one day :)
+  Git keeps unreachable objects around for a while and lists the SHAs of all recent objects that you worked on here.
+  If you accidentally hard-reset, fetch-prune, etc. some important work, you can recover it using these SHAs.
+  Learn it and love it. It will save your life one day :)
 
 - __[Compare two commits in gitk](http://stackoverflow.com/a/17549542/281545)__
 
@@ -187,3 +187,5 @@ https://github.com/wrye-bash/wrye-bash/commit/bc57d732190629187f94149d6cd328be45
 	done
 	```
    run `git rebase -i`, and whenever it stops with conflicts, run the script. Very handy to quickly resolve conflicts from a branch that failed out of sync with upstream
+
+***
