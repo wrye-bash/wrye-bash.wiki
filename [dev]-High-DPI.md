@@ -36,6 +36,9 @@ See the wxPython link above, but in short:
  - Use GetContentScaleFactor when you can't use FromDIP/ToDIP
  - The approach to icons seems to be "shrug, implement it yourself"
 
+Also note that all of those methods were added in wxPython 4.1. Before that
+version, doing high DPI with wxPython was basically impossible.
+
 ## High DPI in Wrye Bash
 Wrye Bash works entirely with device-independent pixels as of the commit linked
 above. The only exceptions are a couple classes that need a lot of de-wx work
