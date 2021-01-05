@@ -26,6 +26,8 @@ Organized by category and topic - recommended to read each section from top to b
         *   **[[dev] Gotchas](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Gotchas)** - Common python/Wrye Bash gotchas (could use some love)
     *   **Game-Specific Info:**
         *   **[[dev] Distant LOD](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Distant-LOD)** - Distant LOD for Oblivion
+    *   **The `gui` API**
+        *   **[[dev] High DPI](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-High-DPI)** - Intro to and guidelines for high DPI in Wrye Bash
     *   **Guidelines:**
         *   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)** - Our code style (mostly PEP8), Dos and Don'ts
         *   **[[dev] Commit guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Commit-guidelines)** - Some guidelines for how and when to commit
