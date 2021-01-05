@@ -32,8 +32,11 @@ Some links with much more extensive information:
 
 ## High DPI in wxPython
 See the wxPython link above, but in short:
- - Use FromDIP/ToDIP to convert between DIPs and physical pixels
- - Use GetContentScaleFactor when you can't use FromDIP/ToDIP
+ - Use [FromDIP](https://wxpython.org/Phoenix/docs/html/wx.Window.html#wx.Window.FromDIP)
+   / [ToDIP](https://wxpython.org/Phoenix/docs/html/wx.Window.html#wx.Window.ToDIP)
+   to convert between DIPs and physical pixels
+ - Use [GetContentScaleFactor](https://wxpython.org/Phoenix/docs/html/wx.Window.html#wx.Window.GetContentScaleFactor)
+   when you can't use FromDIP/ToDIP
  - The approach to icons seems to be "shrug, implement it yourself"
 
 Also note that all of those methods were added in wxPython 4.1. Before that
