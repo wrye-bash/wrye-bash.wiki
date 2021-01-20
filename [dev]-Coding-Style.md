@@ -96,6 +96,8 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     mod_names # a Cosaves attribute
     installer # a key in modInfos table
     table # only use for FileInfos table attr
+    fmt # records refactoring - hunt down along with attr
+    next # builtin, plus breaks 2to3 fixers
 
 ### PEP8 naming
 
