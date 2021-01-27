@@ -1,0 +1,21 @@
+Profiler calls for Python, copy-paste ready (because I keep forgetting the syntax and trudging through `git reflog` is no fun):
+
+#### Enable (put before code you want to profile)
+
+```python
+import cProfile, pstats, StringIO
+pr = cProfile.Profile()
+pr.enable()
+```
+
+#### Disable (put after code you want to profile)
+
+```python
+pr.disable()
+s = StringIO.StringIO()
+ps = pstats.Stats(pr, stream=s).sort_stats('cumulative')
+ps.print_stats()
+bolt.deprint(s.getvalue())
+```
+
+TODO: On py3, change `StringIO` import to `io`
