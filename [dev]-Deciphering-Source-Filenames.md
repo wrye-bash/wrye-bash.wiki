@@ -13,10 +13,11 @@ document down to the level of important classes
   - [1.3. bolt.py](#boltpy)
   - [1.4. bosh](#bosh-package)
   - [1.5. brec](#brec-package)
-  - [1.6. game](#game-package)
-  - [1.7. gui](#gui-package)
-  - [1.8. patcher](#patcher-package)
-  - [1.9. tests](#tests-package)
+  - [1.6. env](#env-package)
+  - [1.7. game](#game-package)
+  - [1.8. gui](#gui-package)
+  - [1.9. patcher](#patcher-package)
+  - [1.10. tests](#tests-package)
 - [2. Modules](#modules)
   - [2.1. \_\_init\_\_.py](#__init__py)
   - [2.2. _games_lo.py](#_games_lopy)
@@ -27,17 +28,15 @@ document down to the level of important classes
   - [2.7. bass.py](#basspy)
   - [2.8. belt.py](#beltpy)
   - [2.9. bush.py](#bushpy)
-  - [2.10. env.py](#envpy)
-  - [2.11. exception.py](#exceptionpy)
-  - [2.12. fomod.py](#fomodpy)
-  - [2.13. ini_files.py](#ini_filespy)
-  - [2.14. initialization.py](#initializationpy)
-  - [2.15. load_order.py](#load_orderpy)
-  - [2.16. localize.py](#localizepy)
-  - [2.17. mod_files.py](#mod_filespy)
-  - [2.18. parsers.py](#parserspy)
-  - [2.19. ScriptParser.py](#scriptparserpy)
-  - [2.20. windows.py](#windowspy)
+  - [2.10. exception.py](#exceptionpy)
+  - [2.11. fomod.py](#fomodpy)
+  - [2.12. ini_files.py](#ini_filespy)
+  - [2.13. initialization.py](#initializationpy)
+  - [2.14. load_order.py](#load_orderpy)
+  - [2.15. localize.py](#localizepy)
+  - [2.16. mod_files.py](#mod_filespy)
+  - [2.17. parsers.py](#parserspy)
+  - [2.18. ScriptParser.py](#scriptparserpy)
 
 ## Core Bash
 
@@ -132,6 +131,24 @@ record_structs.py    : abstract base classes and APIs for representing records a
                        subrecords in memory
 utils_constants.py   : misc stuff that didn't fit elsewhere/needs to be imported
                        everywhere in brec
+```
+
+### env package
+Contains files implementing a common API for each operating system Wrye Bash
+supports. So windows.py contains Windows-specific code, linux.py contains
+Linux-specific code, etc. The common API then allows unconditional imports
+from here that will use the right implementation without the rest of the
+codebase having to guard imports.
+
+Still very WIP, especially the file operations - see
+[issue 241](https://github.com/wrye-bash/wrye-bash/issues/241).
+
+Its current layout is:
+
+```
+__init__.py : the central import point, *only* import from here
+windows.py  : Windows implementation
+linux.py    : Linux implementation
 ```
 
 ### game package
@@ -265,12 +282,6 @@ applicable game definition package as the 'bush.game' module.
 Used to contain a bunch of game-specific constants, but those
 have slowly been moved into `game/*/constants.py` over time.
 
-### env.py
-WIP module to encapsulate environment access. Mostly contains
-OS-specific code to access the registry, get certain
-environment variables, read app icons and file versions,
-batch-copy and batch-move files, handle UAC, etc.
-
 ### exception.py
 Houses almost all custom exceptions defined by Wrye Bash.
 
@@ -318,7 +329,3 @@ Code for parsing text into a script language. No keywords,
 functions, etc are defined here, this is just the framework
 for a parser (so it's pretty well refactored out of the main
 Bash code already).
-
-### windows.py
-Contains Windows-specific code - mostly a ctypes-based
-`TaskDialog` wrapper.
