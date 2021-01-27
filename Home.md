@@ -24,6 +24,7 @@ Organized by category and topic - recommended to read each section from top to b
         *   **[[dev] Set up Pycharm for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash)** - Configuring PyCharm, the recommended Wrye Bash development tool
         *   **[[dev] Python links](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Python-links)** - Collection of useful links regarding gotchas and tidbits about python
         *   **[[dev] Gotchas](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Gotchas)** - Common python/Wrye Bash gotchas (could use some love)
+        *   **[[dev] Profiling](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Profiling)** - Copy-pastable code for profiling in Python
     *   **Game-Specific Info:**
         *   **[[dev] Distant LOD](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Distant-LOD)** - Distant LOD for Oblivion
     *   **The `gui` API**
