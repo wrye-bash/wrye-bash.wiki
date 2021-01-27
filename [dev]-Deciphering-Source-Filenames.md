@@ -140,8 +140,8 @@ Linux-specific code, etc. The common API then allows unconditional imports
 from here that will use the right implementation without the rest of the
 codebase having to guard imports.
 
-Still very WIP, especially the file operations - see
-[issue 241](https://github.com/wrye-bash/wrye-bash/issues/241).
+Still very WIP, especially the file operations - see issue
+[#241](https://github.com/wrye-bash/wrye-bash/issues/241).
 
 Its current layout is:
 
