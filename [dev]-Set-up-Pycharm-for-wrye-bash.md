@@ -1,4 +1,6 @@
-WIP: cleanup, add more detailed instructions on setting the interpreter etc
+**NB: Most of the instructions are probably obsolete by now. The scopes were
+really useful when CBash still existed, but that's gone now - as is a lot of
+other cruft.**
 
 Pycharm is the _recommended_ way of developing Wrye Bash. This way we
 can have common code formatting, warnings, run/debug configurations
