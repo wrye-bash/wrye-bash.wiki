@@ -36,3 +36,26 @@
 
 I skipped over a whole ton of complexity - long fids vs short fids, mappers,
  swappers, the interaction with records code, etc.
+
+# Deeper dive into the three main phases
+
+### `initData`
+Run through every source for this patcher, load them with a LoadFactory that accepts *all* record types that this patcher could possibly patch.
+This is also where we could get a massive performance boost - basically just by mirroring what the scanLoadMods phase does, i.e. collecting all the record types and sources from each patcher, then loading all the sources once for all collected record types and passing the loaded files to each patcher.
+
+After we've loaded the sources, we then check which record types the sources *actually* have. So a patcher might be able to patch, say, fifty different record types, but if its sources only have an intersection of ten record types, then loading the other fourty for the rest of the load order is a waste.
+We store those in `srcClasses`. What `classestemp` does, I don't know - seems to just duplicate what `srcClasses` is doing for some reason.
+
+Then the actual work of `initData` is done - collecting the data from the sources based on `recAttrs_class`, comparing it to the source's masters to skip ITMs and storing it in `id_data` for usage in the next phase.
+
+### `scanLoadMods`
+Now we have the changed data from each source. We now collect all the `srcClasses` of the patchers, i.e. the record types that are *actually* present and load every mod in the load order with them.
+
+Do note that we have to do this step by step, since merging a mod into the BP will have to alter the factories we use for loading - i.e., if we have our previous ten record types and then merge a mod that has three new ones, we now have to load all subsequent mods with these thirteen record types. The reason for that is because merging should behave exactly like the game's conflict resolution: if a merged file has records that are overriden by a later-loading plugin, we need to load those records in that plugin and let them win in the BP (this might kick the merged record(s) out of course).
+
+We then check for every mod in the load order if it has any records that aren't in the BP already, but that are in the `id_data` (i.e. one of the sources wants to change the record) and where the data from `id_data` isn't equivalent to the data in the mod's record.
+We don't have to worry about updating this record to match later-loading mods, that's taken care of by `update_patch_records_from_mod`.
+
+### `buildPatch`
+Once again, we iterate through all the record types that are *actually* present (i.e. in `srcClasses`). We check if we've forwarded any records for each of those record types into the BP and, if so, we check if we want to keep them in the BP.
+This is done in `_inner_loop`. We first check if the last forwarded version of the record has identical data to what the sources want to set it to. If it does, we skip the record. If it doesn't, we forward the data from the sources and keep the record in the BP.
