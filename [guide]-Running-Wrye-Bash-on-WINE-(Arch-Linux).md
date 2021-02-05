@@ -1,5 +1,4 @@
-*Note: These attempts are in chronological order, so you may want to look at the most recent ones first.
-Please also only add new attempts in chronological order.*
+# Warning: These instructions are almost certainly out of date at this point. We recommend using [katawful's wrye-install script](https://github.com/katawful/wrye-install) instead to automate the process.
 
 # Table of Contents
 1. [Utumno's Turn](#utumnos-turn)
