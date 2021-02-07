@@ -18,4 +18,5 @@ ps.print_stats()
 bolt.deprint(s.getvalue())
 ```
 
-TODO: On py3, change `StringIO` import to `io`
+TODO: On py3, change `StringIO` import to `io` (can't do that
+on py2 because print_stats writes `str`s, grr)
