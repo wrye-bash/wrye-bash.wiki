@@ -50,20 +50,21 @@ One Python 2, we have to establish the unicode import hook absolutely first, oth
     * Standalone: not required, dependencies are packaged
     * Python version: check all required modules are present
     * This *should* be the first point that the user sees an error message that can halt startup.
-7. Load UI related saved settings:  If any fail we need to gracefully fall back to defaults.
+7. Perform the single instance check.  As an added goody we could have this bring the current bash instance to the foreground.
+8. Load UI related saved settings:  If any fail we need to gracefully fall back to defaults.
     * UI settings
     * UI state
     * Here might be a good place to ask about restoring/backing up settings?
-8. Setup the GUI in working order:
+9. Setup the GUI in working order:
     * With a properly decoupled UI, we can show the full Wrye Bash UI even if there are issues with detecting the game or loading settings.  This one's probably a long way off.
     * This would also allow us to change what game is being managed without relaunching.
     * Our goal should be that this state is always reachable unless there are bugs in the UI code, which will be reported via our error reporting and exiting.
-9. Select a game to manage:
+10. Select a game to manage:
     * Either specified by the user (command line (or ?) INI)
     * Or detected automatically
     * This would be the first time any game/*.py file should be loaded.
     * We should also provide more information about why game detection fails: currently we just don't show it and say it wasn't detected (unless you read deprint outputs: then you might see a traceback), but we should split this into at least two reasons: not detected but the code is in working order, or errors in the game specific code means bash cannot manage it even if present.
-10. Read game specific data:
+11. Read game specific data:
     * Read plugin data cache
     * Read BAIN data cache
     * Read saves data cache
