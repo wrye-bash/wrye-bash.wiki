@@ -1,3 +1,10 @@
+## Blockers & Related Issues
+* Tests ([#508](https://github.com/wrye-bash/wrye-bash/issues/508)) - any specification we come up with should be tested for regressions
+* Python 3 ([#460](https://github.com/wrye-bash/wrye-bash/issues/460)) for sure, no way are we proceeding with complicated stuff like this on py2
+* Profiles ([#250](https://github.com/wrye-bash/wrye-bash/issues/250)) - any specification for the boot procedure should take profiles into account
+* Settings refactoring ([#178](https://github.com/wrye-bash/wrye-bash/issues/178)) is part of this
+* Persistent language setting ([#26](https://github.com/wrye-bash/wrye-bash/issues/26)) should be addressed here
+
 ## Main Goals
 * We need a reliable way to show the users intelligible errors, so if any issues pop up either:
     * The user can fix it if it's a configuration/installation error.
@@ -5,13 +12,14 @@
 * We need to read in user's configuration options:
     * Command line options
     * INI settings
+    * Some early boot data file (at least for language - or store in the INI?)
     * Settings stored in BashSettings.dat
 * We want to get to a "working" GUI state without any code issues causing problems getting there.
 * This is also related to *where* user settings are stored (but not how those settings are logically presented in the code).
 
 ## Thoughts on settings:
 * Extremely early user settings that are needed even before we know there are no bugs in the code should be provided via the command line.
-* Settings specified via command line should override those in the INI. This makes the most sense to me (lojack5), but we can decide which way to go.  In either case we do not want some INI settings to trump command line while others the command line wins.  Consistency here.  Ideally no settings would be provided via both, but there are some benefits to allowing both.
+* Settings specified via command line should override those in the INI (extremely useful for testing something, e.g. launching with a bunch of different languages quickly).
 * Early settings via INI:
     * The INI should be used for persistent settings, so probably want to logically divide it into two sections:
         * Early boot settings (which game, which language, etc)
@@ -47,10 +55,12 @@ One Python 2, we have to establish the unicode import hook absolutely first, oth
     * Complicated interplay between python and wx unfortunately
     * Sets up the translation function (`_`)
 6. Verify Dependencies:
-    * Standalone: not required, dependencies are packaged
+    * Standalone: not required, dependencies are packaged (except for python-lz4, which fails if the MSVC 2010 x64 redist is missing)
     * Python version: check all required modules are present
     * This *should* be the first point that the user sees an error message that can halt startup.
 7. Perform the single instance check.  As an added goody we could have this bring the current bash instance to the foreground.
+    * We will want to move this until after the game is chosen -> allow multiple WB's, one per game
+    * And remember profiles - no two WB instances for the same game, even if different profiles are used
 8. Load UI related saved settings:  If any fail we need to gracefully fall back to defaults.
     * UI settings
     * UI state
@@ -60,10 +70,11 @@ One Python 2, we have to establish the unicode import hook absolutely first, oth
     * This would also allow us to change what game is being managed without relaunching.
     * Our goal should be that this state is always reachable unless there are bugs in the UI code, which will be reported via our error reporting and exiting.
 10. Select a game to manage:
-    * Either specified by the user (command line (or ?) INI)
+    * Either specified by the user (command line or INI)
     * Or detected automatically
     * This would be the first time any game/*.py file should be loaded.
     * We should also provide more information about why game detection fails: currently we just don't show it and say it wasn't detected (unless you read deprint outputs: then you might see a traceback), but we should split this into at least two reasons: not detected but the code is in working order, or errors in the game specific code means bash cannot manage it even if present.
+    * Keep profiles in mind here: in the future we want to show a profile selection GUI instead of a game selection GUI!
 11. Read game specific data:
     * Read plugin data cache
     * Read BAIN data cache
@@ -72,4 +83,6 @@ One Python 2, we have to establish the unicode import hook absolutely first, oth
     * Update UI components with updated data
     * By waiting until the UI is in working order, we can show any errors and allow the user to correct them without restarting bash (Many times when tinkering with python 3, I had load order reading issues that could only be corrected by fixing up the code as well as deleting my settings pickle).  To allow users to correct these issues, we probably want a way for users to manually reload any of the above game specific settings, or wipe them out completely to be reconstructed.
 
-An important goal here to ensure 1 and 2 happen reliable is to seperate these out into modules that can be loaded without touching any other modules of bash, or where they do touch them they are wrapped in try/excepts.  The code in this module needs to be heavily scrutinized for errors (read tests!).  Ideally we'll have tests for everything, but this one would have highest priority for writings tests first.
+An important goal here to ensure 1 and 2 happen reliably is to separate these out into modules that can be loaded without touching any other modules of bash, or where they do touch them they are wrapped in try/excepts.
+The code in this module needs to be heavily scrutinized for errors (read tests!).
+Ideally we'll have tests for everything, but this one would have highest priority for writings tests first.
