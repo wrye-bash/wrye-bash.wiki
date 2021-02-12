@@ -1,4 +1,5 @@
 ## Blockers & Related Issues
+* Configuring paths via settings ([#572](https://github.com/wrye-bash/wrye-bash/issues/572)), see profiles below
 * Tests ([#508](https://github.com/wrye-bash/wrye-bash/issues/508)) - any specification we come up with should be tested for regressions
 * Python 3 ([#460](https://github.com/wrye-bash/wrye-bash/issues/460)) for sure, no way are we proceeding with complicated stuff like this on py2
 * Profiles ([#250](https://github.com/wrye-bash/wrye-bash/issues/250)) - any specification for the boot procedure should take profiles into account
