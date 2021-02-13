@@ -6,6 +6,9 @@
 * Settings refactoring ([#178](https://github.com/wrye-bash/wrye-bash/issues/178)) is part of this
 * Persistent language setting ([#26](https://github.com/wrye-bash/wrye-bash/issues/26)) should be addressed here
 
+## Open Problems & TODOs
+* We need a headless mode - ref [#568](https://github.com/wrye-bash/wrye-bash/issues/568), [#554](https://github.com/wrye-bash/wrye-bash/issues/554), [#508](https://github.com/wrye-bash/wrye-bash/issues/508), etc.
+
 ## Main Goals
 * We need a reliable way to show the users intelligible errors, so if any issues pop up either:
     * The user can fix it if it's a configuration/installation error.
