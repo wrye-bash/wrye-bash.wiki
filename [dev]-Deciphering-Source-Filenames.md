@@ -147,8 +147,9 @@ Its current layout is:
 
 ```
 __init__.py : the central import point, *only* import from here
-windows.py  : Windows implementation
+common.py   : APIs shared between operating systems
 linux.py    : Linux implementation
+windows.py  : Windows implementation
 ```
 
 ### game package
