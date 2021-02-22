@@ -8,6 +8,7 @@
 
 ## Open Problems & TODOs
 * We need a headless mode - ref [#568](https://github.com/wrye-bash/wrye-bash/issues/568), [#554](https://github.com/wrye-bash/wrye-bash/issues/554), [#508](https://github.com/wrye-bash/wrye-bash/issues/508), etc.
+* Keep non-Bethesda games in mind! The long-term goal of (most) of our refactoring is to get Wrye Bash to handle *all* games.
 
 ## Main Goals
 * We need a reliable way to show the users intelligible errors, so if any issues pop up either:
