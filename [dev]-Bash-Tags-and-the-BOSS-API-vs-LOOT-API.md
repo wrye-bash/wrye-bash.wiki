@@ -3,7 +3,7 @@ As of 305 Wrye Bash bundles the LOOT API and gathers Bash Tags suggestions from 
 - Plugin Header (in the plugin description)
 - `Mopy\Bash Patches\GAME\taglist.yaml` - bundled with Bash, used if all other fails. Do not modify this file
 - masterlist.yaml - `C:\Users\USER\AppData\Local\LOOT\GAME\masterlist.yaml`
-- userlist.yaml - `C:\Users\USER\AppData\Local\LOOT\GAME\masterlist.yaml`
+- userlist.yaml - `C:\Users\USER\AppData\Local\LOOT\GAME\userlist.yaml`
 - `[GAME]\Data\BashTags\[PLUGIN NAME].txt`
 - Manual Bash Tags. Manual bash tags override all 4 of the (automatic) sources listed above. Can be set by the user in the
 mods list. Bash will remember them on restart.
