@@ -39,6 +39,7 @@ be still open) and let you edit them and then will generate three files in the `
 ### 4. Build the Distributables
 Follow the process in [Building Wrye Bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash).
 In particular, make sure you use the `--production` and `--update-taglists` parameters.
+Production releases are points where we definitely want to update our local taglist copies.
 
 Do any last-minute testing (e.g. launching and building a Bashed Patch for each game) now.
 
