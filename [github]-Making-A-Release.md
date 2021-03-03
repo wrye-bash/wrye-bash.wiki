@@ -27,19 +27,18 @@ Commit the changes to `dev` using a commit message like `Bump Bash version to <v
 
 ### 3. Make Changes to Your Release Branch
 This entails quite a bit.
-* Update the Taglists. Run the script `update_taglist.py` from the `scripts` folder of the main repo. This will update the `taglist.yaml` files in the `Mopy\Bash Patches\<Game Name>\` folders.
 * Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/dev-tools.  This will download the closed issues from github (the milestone for the current release must
 be still open) and let you edit them and then will generate three files in the `ChangeLogs` directory, 
-  * `Changelog - <rel>.bbcode.txt` - This you will use for updating the Nexus and Bethesda Forums posts.
-  * `Changelog - <rel>.md` - This you will use for the release entry here on GitHub.
-  * `Changelog - <rel>.txt` - This is what will be inserted into `Wrye Bash Version History.html`
-* Update `Wrye Bash Version History.html` with this change log - use the `generate_version_history` script in https://github.com/wrye-bash/dev-tools. The script should copy this file in the [Online Readme](https://github.com/wrye-bash/wrye-bash.github.io "Online Readme") repository, provided you cloned it in the same root dir as the dev-tools repo. Otherwise update manually. Commit the resulting updated version history.
-* Currently manual: Copy the remaining readme files from the main wrye-bash repository to the online readme repository.  This will sync any changes to ensure the online readme is current up to the most recent release.
+  * `Changelog - <rel>.bbcode.txt` - Used to be for the Nexus and Bethesda.net forums, now unused.
+  * `Changelog - <rel>.md` - Use this for the release entry here on GitHub.
+  * `Changelog - <rel>.txt` - Insert this into `Wrye Bash Version History.html`
+* Update `Wrye Bash Version History.html` with the `.txt` version of the change log created above. Commit the resulting updated version history.
+* Currently manual: Copy the remaining readme files from the main wrye-bash repository to the online readme repository. This will sync any changes to ensure the online readme is current up to the most recent release.
 
 
 ### 4. Build the Distributables
 Follow the process in [Building Wrye Bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash).
-In particular, make sure you use the `--production` parameter.
+In particular, make sure you use the `--production` and `--update-taglists` parameters.
 
 Do any last-minute testing (e.g. launching and building a Bashed Patch for each game) now.
 
