@@ -89,7 +89,7 @@ __Never__ import from this package.
 Common functions and classes that are non-UI/wx related. Tons of utility
 classes in here - Path, GPath, BinaryFile, unicode functions, CsvReader,
 etc, etc. Could (read should) be split fairly easily into submodules, but
-still some thought needed for pickling - so 308+.
+still some thought needed for pickling - so 309+.
 
 ### bosh package
 The data model. Data sources for Bash's UILists. Used to be a single file, now
