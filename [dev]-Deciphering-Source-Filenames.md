@@ -16,9 +16,7 @@ document down to the level of important classes
   - [1.6. env](#env-package)
   - [1.7. game](#game-package)
   - [1.8. gui](#gui-package)
-  - [1.9. patcher](#patcher-package)
-  - [1.10. tests](#tests-package)
-- [2. Modules](#modules)
+- [2. The Rest](#the-rest)
   - [2.1. \_\_init\_\_.py](#__init__py)
   - [2.2. _games_lo.py](#_games_lopy)
   - [2.3. archives.py](#_games_lopy)
@@ -36,12 +34,14 @@ document down to the level of important classes
   - [2.15. localize.py](#localizepy)
   - [2.16. mod_files.py](#mod_filespy)
   - [2.17. parsers.py](#parserspy)
-  - [2.18. ScriptParser.py](#scriptparserpy)
+  - [2.18. patcher](#patcher-package)
+  - [2.19. ScriptParser.py](#scriptparserpy)
+  - [2.20. tests](#tests-package)
 
 ## Core Bash
 
-Those modules should all be packages (some already split). They define the data model,
-the GUI and the patchers.
+These form the heart of Wrye Bash. They define the GUI and the data model
+behind it, etc.
 
 ### balt.py
 Used to house a bunch of thin wrappers around wx classes and methods, but
@@ -211,40 +211,9 @@ text_components.py   : components for displaying and allowing users to enter/edi
 top_level_windows.py : windows and dialogs - still somewhat WIP
 ```
 
-### patcher package
-Contains the implementation of the patchers. Used to be in
-bosh.py, but is now its own package. Its current layout is:
+## The Rest
 
-```
-__init__.py    : some leftover utility functions
-base.py        : abstract base classes for the patchers
-patch_files.py : code for writing the Bashed Patch files
-patchers
- |- __init__.py            : empty, just some docs
- |- base.py                : Base classes
- |- mergers.py             : 'Import X' patchers that merge changes
- |- multitweak_actors.py   : the 'Tweak Actors' patcher
- |- multitweak_assorted.py : the 'Tweak Assorted' patcher
- |- multitweak_clothes.py  : the 'Tweak Clothes' patcher
- |- multitweak_names.py    : the 'Tweak Names' patcher
- |- multitweak_settings:py : the 'Tweak Settings' patcher
- |- preservers.py          : 'Import X' patchers that carry forward changes
- |- races_multitweaks.py   : the 'Race Records' patcher - must become three patchers
- |- special.py             : the 'Leveled Lists', 'FormID Lists' and 'Contents Checker' patchers
-```
-
-### tests package
-Contains pytest test cases for Wrye Bash functionality. Layout is still
-in flux, but has somewhat crystallized around mirroring the layout of
-Bash itself, with `test_` prefixed to every package and file.
-
-`test_resources` is a submodule containing binary blobs used for testing
-(e.g. saves, BSAs, plugins, etc.). Tracking issue is
-[#508](https://github.com/wrye-bash/wrye-bash/issues/508).
-
-## Modules
-
-Some of these should be packages too.
+These aren't *core* Wrye Bash.
 
 ### \_\_init\_\_.py
 Empty.
@@ -319,6 +288,28 @@ Contains the high-level entry point for reading and writing
 plugin files via PBash (in the form of LoadFactory and
 ModFile) as well as a few related utility classes.
 
+### patcher package
+Contains the implementation of the patchers. Used to be in
+bosh.py, but is now its own package. Its current layout is:
+
+```
+__init__.py    : some leftover utility functions
+base.py        : abstract base classes for the patchers
+patch_files.py : code for writing the Bashed Patch files
+patchers
+ |- __init__.py            : empty, just some docs
+ |- base.py                : Base classes
+ |- mergers.py             : 'Import X' patchers that merge changes
+ |- multitweak_actors.py   : the 'Tweak Actors' patcher
+ |- multitweak_assorted.py : the 'Tweak Assorted' patcher
+ |- multitweak_clothes.py  : the 'Tweak Clothes' patcher
+ |- multitweak_names.py    : the 'Tweak Names' patcher
+ |- multitweak_settings:py : the 'Tweak Settings' patcher
+ |- preservers.py          : 'Import X' patchers that carry forward changes
+ |- races_multitweaks.py   : the 'Race Records' patcher - must become three patchers
+ |- special.py             : the 'Leveled Lists', 'FormID Lists' and 'Contents Checker' patchers
+```
+
 ### parsers.py
 Contains classes implementing so-called 'parsers', which can
 read both CSV files as well as plugin files and can be used
@@ -330,3 +321,12 @@ Code for parsing text into a script language. No keywords,
 functions, etc are defined here, this is just the framework
 for a parser (so it's pretty well refactored out of the main
 Bash code already).
+
+### tests package
+Contains pytest test cases for Wrye Bash functionality. Layout is still
+in flux, but has somewhat crystallized around mirroring the layout of
+Bash itself, with `test_` prefixed to every package and file.
+
+`test_resources` is a submodule containing binary blobs used for testing
+(e.g. saves, BSAs, plugins, etc.). Tracking issue is
+[#508](https://github.com/wrye-bash/wrye-bash/issues/508).
