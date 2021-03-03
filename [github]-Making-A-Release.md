@@ -21,6 +21,8 @@ Immediately after creating the `rel-` branch switch to `dev` and update the vers
   `py -2 -m pyfiglet -f big "Bash.ini 308" > out.txt`
  * In `Mopy\Docs`, the `<div id="version">` footers show the current version in the docs.
 
+*TODO: It would be nice to have a `scripts/bump_ver.py` to bump all these and make a commit.*
+
 Commit the changes to `dev` using a commit message like `Bump Bash version to <version>`.
 
 ### 3. Make Changes to Your Release Branch
