@@ -62,17 +62,27 @@ model (mostly `bosh` and `patcher`) and the GUI which the user interacts
 with. Its current layout is:
 
 ```
-__init.py__        : ex basher.py core, must be further split
-constants.py       : constants, will grow
-dialogs.py         : subclasses of balt.Dialog (except patcher dialog)
-frames.py          : subclasses of wx.Frame (except BashFrame)
-gui_fomod.py       : the fomod installer gui
-gui_patchers.py    : the gui patcher classes used by the patcher dialog
-*_links.py         : menus and buttons (app_buttons.py)
-links_init.py      : the initialization functions for menus, defines menu order
-patcher_dialog.py  : the patcher dialog
-settings_dialog.py : the settings dialog, including all its pages
+__init.py__         : ex basher.py core, must be further split
+app_buttons.py      : buttons shown in the status bar
+bsa_links.py        : menu items for the (unreleased) BSAs tab
+constants.py        : constants, will grow
+dialogs.py          : subclasses of balt.Dialog (except patcher dialog)
+files_links.py      : generic menu items that apply to all kinds of files
+frames.py           : subclasses of wx.Frame (except BashFrame)
+gui_fomod.py        : the fomod installer gui
+gui_patchers.py     : the gui patcher classes used by the patcher dialog
+ini_links.py        : menu items for the INI Edits tab
+installer_links.py  : context menu items for the Installers tab
+installers_linky.py : global menu items for the Installers tab
+links_init.py       : the initialization functions for menus, defines menu order
+misc_links.py       : houses all the menu items that didn't fit anywhere else
+mod_links.py        : context menu items for the Mods tab
+mods_links.py       : global menu items for the Mods tab
+patcher_dialog.py   : the patcher dialog
+saves_links.py      : menu items for the Saves tab
+settings_dialog.py  : the settings dialog, including all its pages
 ```
+
 __Never__ import from this package.
 
 ### bolt.py
