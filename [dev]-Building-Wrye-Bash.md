@@ -17,5 +17,6 @@ path/to/python.exe scripts\build.py
 
 The three built distributables will be under `scripts\dist`.
 
-To create a commit with the change, add the `--commit` parameter.
-To build a stable release instead of a nightly, add the `--production` parameter.
+* To create a commit with the change, add the `--commit` parameter.
+* To build a stable release instead of a nightly, add the `--production` parameter.
+* To update the taglists before building, add the `--update-taglists` parameter.
