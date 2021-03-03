@@ -108,7 +108,8 @@ faces.py           : Oblivion-only (for now) code for importing/exporting NPC fa
 loot_conditions.py : evaluation of LOOT conditions
 loot_parser.py     : parsing of LOOT masterlists, provides a high-level API for
                      retrieving info from them
-mods_metadata.py   : LOOT support, mod checker, ITM & UDR reporting
+mods_metadata.py   : bit of a kitchen sink - mod details, fog fixer, UDR checker,
+                     mod checker, `BashTags` file reading/writing
 omods.py           : code for unpacking OMOD files (from OBMM) into projects
 save_headers.py    : reading/writing the headers of save files
 ```
