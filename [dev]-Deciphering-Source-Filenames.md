@@ -136,7 +136,7 @@ advanced_elements.py : complex Mel* classes, often involve conditional loading
 basic_elements.py    : houses most of the Mel* classes
 common_records.py    : Mre* classes and base classes for commonly used record types
 common_subrecords.py : Mel* classes that define commonly used subrecords
-mod_io.py            : low-level classes for reading and writing bytes
+mod_io.py            : low-level classes for reading bytes
 record_groups.py     : houses all Mob* classes
 record_structs.py    : abstract base classes and APIs for representing records and
                        subrecords in memory
@@ -220,6 +220,7 @@ misc_components.py   : the kitchen sink - mostly intended to be a temporary plac
 multi_choices.py     : components that offer a choice from several possible values
 text_components.py   : components for displaying and allowing users to enter/edit text
 top_level_windows.py : windows and dialogs - still somewhat WIP
+wizards.py           : high level API for implementing wizards; replacement for wx.adv.Wizard
 ```
 
 ## The Rest
