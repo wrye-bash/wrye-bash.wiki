@@ -310,16 +310,16 @@ base.py        : abstract base classes for the patchers
 patch_files.py : code for writing the Bashed Patch files
 patchers
  |- __init__.py            : empty, just some docs
- |- base.py                : Base classes
+ |- base.py                : base classes
+ |- checkers.py            : the 'X Checker' patchers
  |- mergers.py             : 'Import X' patchers that merge changes
  |- multitweak_actors.py   : the 'Tweak Actors' patcher
  |- multitweak_assorted.py : the 'Tweak Assorted' patcher
  |- multitweak_clothes.py  : the 'Tweak Clothes' patcher
  |- multitweak_names.py    : the 'Tweak Names' patcher
+ |- multitweak_races.py    : the 'Tweak Races' patcher
  |- multitweak_settings:py : the 'Tweak Settings' patcher
  |- preservers.py          : 'Import X' patchers that carry forward changes
- |- races_multitweaks.py   : the 'Race Records' patcher - must become three patchers
- |- special.py             : the 'Leveled Lists', 'FormID Lists' and 'Contents Checker' patchers
 ```
 
 ### parsers.py
