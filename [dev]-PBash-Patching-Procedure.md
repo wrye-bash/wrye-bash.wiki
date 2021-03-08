@@ -7,10 +7,10 @@ technical detail.
 ### Importing
 The BP consists of multiple *patchers*, which are split into two categories:
 *preservers* and *mergers*. Each patcher manages one or more tags, each tag
-corresponds to one or more subrecords. A preserver simply forwards values
-from tagged mods. `Import Keywords`, which manages the `Keywords` tag, for
-example, forwards the `KWDA`/`KSIZ` subrecords. A merger merges values from
-all tagged mods.
+corresponds to one or more fields (i.e. full subrecords or parts of
+subrecords). A preserver simply forwards values from tagged mods.
+`Import Keywords`, which manages the `Keywords` tag, for example, forwards
+the `KWDA`/`KSIZ` subrecords. A merger merges values from all tagged mods.
 
 Any subrecord that is not subject to a tag or comes from plugins that don't
 have the corresponding tag applied will not be touched by the BP - it will
