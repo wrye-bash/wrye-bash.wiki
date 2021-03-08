@@ -1,4 +1,40 @@
-## Short summary of how the PBash version of the BP building process works:
+# Contents
+This page describes how the Bashed Patch works, at three different levels of
+technical detail.
+
+# Short, high-level summary
+
+### Importing
+The BP consists of multiple *patchers*, which are split into two categories:
+*preservers* and *mergers*. Each patcher manages one or more tags, each tag
+corresponds to one or more subrecords. A preserver simply forwards values
+from tagged mods. `Import Keywords`, which manages the `Keywords` tag, for
+example, forwards the `KWDA`/`KSIZ` subrecords. A merger merges values from
+all tagged mods.
+
+Any subrecord that is not subject to a tag or comes from plugins that don't
+have the corresponding tag applied will not be touched by the BP - it will
+obey the rule of one, same as always.
+
+### Merging
+Merging (using the `Merge Patches` patcher) works differently. Merging imitates
+the behavior of the game engine wrt. overrides of records exactly. That is, if
+you have a mergeable plugin and you merge it into the BP, the resulting winning
+records ingame will be exactly the same records as if you had the merged plugin
+active in your load order. Any records that are in the merged plugin and don't
+get overriden by a later plugin will be copied wholesale into the BP.
+
+If records in there do get overriden by later-loading plugins, then the BP won't
+include those records at all. After that, the regular import logic takes place
+(if you have any tags on the merged plugin or later-loading ones that override
+its records).
+
+That's the reason why you can use the BP to merge 'patch plugins' created via xEdit
+without breaking manual conflict resolution (as long as you disable all import
+patchers and the Leveled List patcher (which should really be called Import Leveled
+Lists)).
+
+# Technical summary
 
 1. The user clicks `Build Patch`
 2. `PatchDialog.PatchExecute` is called. This is the central method.
@@ -37,7 +73,7 @@
 I skipped over a whole ton of complexity - long fids vs short fids, mappers,
  swappers, the interaction with records code, etc.
 
-# Deeper dive into the three main phases
+# Deep dive into the three main phases
 
 ### `initData`
 Run through every source for this patcher, load them with a LoadFactory that accepts *all* record types that this patcher could possibly patch.
