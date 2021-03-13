@@ -218,6 +218,7 @@ list_ctrl.py         : lists of elements - still very WIP
 misc_components.py   : the kitchen sink - mostly intended to be a temporary place to put classes
                        until enough similar ones accumulate, then break them into a new module
 multi_choices.py     : components that offer a choice from several possible values
+popups.py            : small dialogs that ask for a single piece of information (e.g. a number)
 text_components.py   : components for displaying and allowing users to enter/edit text
 top_level_windows.py : windows and dialogs - still somewhat WIP
 wizards.py           : high level API for implementing wizards; replacement for wx.adv.Wizard
