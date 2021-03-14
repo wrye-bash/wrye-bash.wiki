@@ -174,12 +174,11 @@ game for {game_name}):
 ```
 __init__.py : GameInfo, base class that provides common defaults
 {game_name}
- |- patcher           : may contain files implementing any game-specific patchers for this game
-    |- __init__.py    : initializes game-specific patchers, if applicable
+ |- patcher           : contains files implementing game-specific patchers for this game [optional]
+    |- __init__.py    : stores patcher info and initializes game-specific patchers
  |- __init__.py       : the GameInfo override, stores game info, ESP info, CK info, etc.
- |- constants.py      : constants that are too large to comfortably store in __init__.py
  |- default_tweaks.py : INI tweaks that come shipped with WB
- |- records.py        : record definitions for plugin files (ESP/ESM/etc.)
+ |- records.py        : record definitions for plugin files (ESP/ESM/etc.) [optional]
  |- vanilla_files.py  : a list of every file in the 'Data' folder in a vanilla installation
                         if you want to know why this is separate, look at skyrim/vanilla_files.py
 ```
