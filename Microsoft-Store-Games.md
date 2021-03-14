@@ -1,0 +1,43 @@
+Detecting games that are installed via the Microsoft Store is much more complicated than usual games, due to the way Windows stores them on your hard-drive.
+
+## Background
+Windows Store stores its games in a virtual file system, and provides a few links into that virtual file system with varying properties.
+ - The vitual file systems are stored in `%PROGRAMFILES%\MSIVC\%.
+ - A highly protected view of it is accessible via volumes, the initial volume is located at %PROGRAMFILES\WindowsApps\%.  However installing to different locations can more volumes created on different hard drives.
+ - Some apps have a "modifiable" component, used for apps that allow users to make changes (aka mods) to the app.  This is the case for Bethesda's games.
+ - The location for the first volume's modifiable view is at %PROGRAMFILES%\ModifiableWindowsApps`.  However, this location cannot be relied upon, in fact even its relative location to the highly protected view is not gauranteed.
+ - These view locations are stored in the Windows Registry, but not in a nicely accessible way.
+
+## Finding a game
+There are multiple steps involved to reliable find the modifiable location for the particular Windows Store App.
+
+### First, you need to know the common name of the game, and Publisher ID for the game.  Currently we only support Bethesda games, so here are those:
+
+#### Publisher IDs
+- Bethesda: `3275kfvn8vcwc`
+
+#### Common Names
+- Skyrim SE: `BethesdaSoftworks.SkyrimSE-PC`
+- Morrowind: `BethesdaSoftworks.TESMorrowind-PC`
+
+### Finding the PackageFullName
+Next, you can get the full name of the package using common name and Publisher ID.  These are stored as sub-keys of
+`HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\{common_name}_{publisher_id}`
+Each sub-key corresponds to a different version and/or architecture, so these should be enumerated.
+
+### Finding the Package Index
+Now that you know the package's full name, we can query the registry for the index the package uses to find its mutable location.  These are stored as a single subkey to
+`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Index\PackageFullName\{package_full_name}`
+
+### Finally finding the Mutable location
+Home stretch, the mutable locations are stored in the registry as well, in the string value `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Data\{index}\MutableLocation`
+
+## Example: Morrowind GOTY
+Here's the steps involved to determine the modding location for Morrowind GOTY on my computer:
+1. First, I need the common name and Publisher ID for the game.  These are `BethesdaSoftworks.TESMorrowind-PC` and `3275kfvn8vcwc`  We use those to access `HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\BethesdaSoftworks.TESMorrowind-PC_3275kfvn8vcwc`.  On my computer, this has a single sub key (you should always enumerate through all of them in the case of multiple versions), that sub key is `BethesdaSoftworks.TESMorrowind-PC_1.0.0.0_x86__3275kfvn8vcwc`, the Package Full Name for my Morrowind install.
+2. Next, I need the index for the game.  For this I enumerate `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Index\PackageFullName\BethesdaSoftworks.TESMorrowind-PC_1.0.0.0_x86__3275kfvn8vcwc` to get its unique sub key `c9` on my computer.  **Note: it's `c9` on my computer, but it almost always be something different on your computer.
+3. Using the index `c9` and the PackageFullName, I can finally look up the mutable location.  That's stored in the string key `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Data\c9\MutableLocation`.  On my computer this is `C:\Program Files\ModifiableWindowsApps\Morrowind GOTY (PC)`.
+
+Now I've found the install location for my Morrowind GOTY Microsoft Store version.
+
+From this point there may be complications based on the game.  For example, Morrowind has sub directories based on which language of the game to run.  Theres `Morrowind GOTY English`, `Morrowind GOTY French`, and `Morrowind GOTY German`.  For this we can look inside `launcher_settings.cfg` or `MicrosoftGame.Config` and see that those three languages are indeed listed inside.  This indicates that this app uses the Windows language preferences to determine which version to launch.  However it doesn't help with which directory to use for each language.  At this point, I don't see a reliable way to check which one to use.  We can get the system default language, and use a hard-coded map to map that to the subfolders, this is the best I've come up with at this point.  **NOTE: Other games don't have this issue.  For example Skyrim SE has the mutable location pointing directly at the desired directory.  This is because Skyrim SE directly handles the language settings within the program, whereas Morrowind has different binaries and everything per language.
