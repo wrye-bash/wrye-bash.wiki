@@ -3,7 +3,7 @@ Detecting games that are installed via the Microsoft Store is much more complica
 ## Background
 Windows Store stores its games in a virtual file system, and provides a few links into that virtual file system with varying properties.
  - The vitual file systems are stored in `%PROGRAMFILES%\MSIVC\`.
- - A highly protected view of it is accessible via volumes, the initial volume is located at `%PROGRAMFILES\WindowsApps\`.  However installing to different locations can more volumes created on different hard drives.
+ - A highly protected view of it is accessible via volumes, the initial volume is located at `%PROGRAMFILES\WindowsApps\`.  However installing to different locations can lead to multiple volumes on differing hard drives.
  - Some apps have a "modifiable" component, used for apps that allow users to make changes (aka mods) to the app.  This is the case for Bethesda's games.
  - The location for the first volume's modifiable view is at `%PROGRAMFILES%\ModifiableWindowsApps`.  However, this location cannot be relied upon, in fact even its relative location to the highly protected view is not gauranteed.
  - These view locations are stored in the Windows Registry, but not in a nicely accessible way.
