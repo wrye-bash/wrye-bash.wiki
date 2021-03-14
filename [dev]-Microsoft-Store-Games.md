@@ -19,6 +19,7 @@ There are multiple steps involved to reliable find the modifiable location for t
 #### Common Names
 - Skyrim SE: `BethesdaSoftworks.SkyrimSE-PC`
 - Morrowind: `BethesdaSoftworks.TESMorrowind-PC`
+- Oblivion: `BethesdaSoftworks.TESOblivion-PC`
 
 ### Finding the PackageFullName
 Next, you can get the full name of the package using common name and Publisher ID.  These are stored as sub-keys of
