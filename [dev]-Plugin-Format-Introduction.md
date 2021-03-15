@@ -48,7 +48,7 @@ succession of same signature records - with the exception of
 ## Wrye Bash's Model
 **Headers**: are implemented in `RecordHeader` and its subclasses, `GrupHeader` and `TopGrupHeader` - more to follow
 
-**Groups**: Most top-level groups are implemented in `MobObjects`. The exceptions are obviously `CELL` (implemented in `MobICells`), `DIAL` (implemented in `MobDials`) and `WRLD` (implemented in `MobWorlds`). _Subgroups_ are implemented as `MobCell`, `MobWorld` and some strange code in `MobDials`.
+**Groups**: Most top-level groups are implemented in `MobObjects`. The exceptions are obviously `CELL` (implemented in `MobICells`), `DIAL` (implemented in `MobDials`) and `WRLD` (implemented in `MobWorlds`). _Subgroups_ are implemented as `MobCell`, `MobWorld` and `MobDial`.
 
 **Records**: Are called `Mre*`, e.g. `MreAchr`, `MreRegn`, `MreWthr`, etc. They define a `MelSet`, which then includes
 the subrecord and field definitions for the record. Remember that the main "header" of a mod file is the single top level
