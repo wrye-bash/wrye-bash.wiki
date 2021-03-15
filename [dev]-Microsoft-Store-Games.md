@@ -58,3 +58,34 @@ Here's the steps involved to determine the modding location for Morrowind GOTY o
 Now I've found the install location for my Morrowind GOTY Microsoft Store version.
 
 From this point there may be complications based on the game.  For example, Morrowind has sub directories based on which language of the game to run.  There's `Morrowind GOTY English`, `Morrowind GOTY French`, and `Morrowind GOTY German`.  For this we can look inside `launcher_settings.cfg` or `MicrosoftGame.Config` and see that those three languages are indeed listed inside.  This indicates that this app uses the Windows language preferences to determine which version to launch.  However it doesn't help with which directory to use for each language.  At this point, I don't see a reliable way to check which one to use.  We can get the system default language, and use a hard-coded map to map that to the subfolders, this is the best I've come up with at this point.  **NOTE:** Other games don't have this issue (except Oblivion).  For example Skyrim SE has the mutable location pointing directly at the desired directory.  This is because Skyrim SE directly handles the language settings within the program, whereas Morrowind has different binaries and everything per language.
+
+## Common Location References
+### Skyrim Special Edition
+* **Game Pass Publisher ID:** 3275kfvn8vcwc
+* **Game Pass ID:** BethesdaSoftworks.SkyrimSE-PC
+* **Mod Install Location:** C:\Program Files\ModifiableWindowsApps\Skyrim Special Edition (PC)
+* **INI/Saves Location:** C:\Users{USER}\Documents\My Games\Skyrim Special Edition MS
+* **Plugins.txt Location:** %localappdata%\Packages\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc\LocalCache\Local\Skyrim Special Edition MS\Plugins.txt
+
+### Fallout 4
+* **Game Pass Publisher ID:** 3275kfvn8vcwc
+* **Game Pass ID:** BethesdaSoftworks.Fallout4-PC
+* **Mod Install Location:** C:\Program Files\ModifiableWindowsApps\Fallout 4 (PC)
+* **INI/Saves Location:**  C:\Users{USER}\Documents\My Games\Fallout4 MS
+* **Plugins.txt Location:** %localappdata%\Packages\BethesdaSoftworks.Fallout4-PC_3275kfvn8vcwc\LocalCache\Local\Fallout4 MS\Plugins.txt
+> _*Note: The Fallout 4 version on Game Pass does not include any of the DLCs, they can be purchased separately. *_
+
+### Oblivion
+* **Game Pass Publisher ID:** 3275kfvn8vcwc
+* **Game Pass ID:** BethesdaSoftworks.TESOblivion-PC
+* **Mod Install Location:** C:\Program Files\ModifiableWindowsApps\Oblivion GOTY (PC)
+* **INI/Saves Location:**  C:\Users{USER}\Documents\My Games\Oblivion
+* **Plugins.txt Location:** %localappdata%\Packages\BethesdaSoftworks.TESOblivion-PC_3275kfvn8vcwc\LocalCache\Local\Oblivion
+> _*Note: Oblivion installs several different language versions of the game in separate folders. The mod installation location will vary depending on which version you are trying to play. *_
+
+### Morrowind
+* **Game Pass Publisher ID:** 3275kfvn8vcwc
+* **Game Pass ID:** BethesdaSoftworks.TESMorrowind-PC
+* **Mod Install Location:** C:\Program Files\ModifiableWindowsApps\Morrowind GOTY (PC)
+* **INI/Saves Location:**  C:\Program Files\ModifiableWindowsApps\Morrowind GOTY (PC)
+> _*Note: Morrowind installs several different language versions of the game in separate folders. The INI and mod installation locations will vary depending on which version you are trying to play. *_
