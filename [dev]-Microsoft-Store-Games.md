@@ -73,7 +73,7 @@ From this point there may be complications based on the game.  For example, Morr
 * **Mod Install Location:** `C:\Program Files\ModifiableWindowsApps\Skyrim Special Edition (PC)`
 * **INI/Saves Location:** `C:\Users\{USER}\Documents\My Games\Skyrim Special Edition MS`
 * **Plugins.txt Location 1:** `%LOCALAPPDATA%\Packages\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc\LocalCache\Local\Skyrim Special Edition MS\Plugins.txt`
-* **Plugins.txt Location 2:** `%LOCALAPPDATA%\\Skyrim Special Edition MS\Plugins.txt`
+* **Plugins.txt Location 2:** `%LOCALAPPDATA%\Skyrim Special Edition MS\Plugins.txt`
 
 ### Fallout 4
 * **Game Pass Publisher ID:** `3275kfvn8vcwc`
