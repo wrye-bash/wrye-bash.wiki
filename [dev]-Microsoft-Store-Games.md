@@ -35,15 +35,18 @@ There are multiple steps involved to reliable find the modifiable location for t
 Next, you can get the full name of the package using common name and Publisher ID.  These are stored as sub-keys of
 `HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\{common_name}_{publisher_id}`
 Each sub-key corresponds to a different version and/or architecture, so these should be enumerated.
+
 ![Package Full Name](images/ws_package_full_name.png)
 
 ### Finding the Package Index
 Now that you know the package's full name, we can query the registry for the index the package uses to find its mutable location.  These are stored as a single subkey to
 `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Index\PackageFullName\{package_full_name}`
+
 ![Package Index](images/ws_package_index.png)
 
 ### Finally finding the Mutable location
 Home stretch, the mutable locations are stored in the registry as well, in the string value `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Data\{index}\MutableLocation`
+
 ![Mutable Location](images/ws_mutable_location.png)
 
 ## Example: Morrowind GOTY
