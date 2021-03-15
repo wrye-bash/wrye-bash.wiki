@@ -7,6 +7,7 @@ Windows Store stores its games in a virtual file system, and provides a few link
  - Some apps have a "modifiable" component, used for apps that allow users to make changes (aka mods) to the app.  This is the case for Bethesda's games.
  - The location for the first volume's modifiable view is at `%PROGRAMFILES%\ModifiableWindowsApps`.  However, this location cannot be relied upon, in fact even its relative location to the highly protected view is not gauranteed.
  - These view locations are stored in the Windows Registry, but not in a nicely accessible way.
+ - Even after finding the correct modifiable location, writing is protected by UAC.  The usual methods for dealing with this should all work (changing permissions, running as admin).
 
 For a read on figuring all this out, see [#585](//github.com/wrye-bash/wrye-bash/issues/585).
 
