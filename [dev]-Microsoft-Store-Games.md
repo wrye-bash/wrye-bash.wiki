@@ -63,7 +63,7 @@ From this point there may be complications based on the game.  For example, Morr
 > Other games don't have this issue (except Oblivion).  For example Skyrim SE has the mutable location pointing directly at the desired directory.  This is because Skyrim SE directly handles the language settings within the program, whereas Morrowind has different binaries and everything per language.
 
 ## Common Location References
-> Gathered and compiled by the Nexus Mods team
+> Gathered and compiled by the Nexus Mods team.  Note (lojack): These are the *default* locations for these, but if the user chooses to install them to a different drive the method above should be used to find (in particular) the Mod Install Location.
 ### Skyrim Special Edition
 * **Game Pass Publisher ID:** `3275kfvn8vcwc`
 * **Game Pass ID:** `BethesdaSoftworks.SkyrimSE-PC`
