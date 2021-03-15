@@ -27,6 +27,7 @@ Organized by category and topic - recommended to read each section from top to b
         *   **[[dev] Profiling](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Profiling)** - Copy-pastable code for profiling in Python
     *   **Game-Specific Info:**
         *   **[[dev] Distant LOD](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Distant-LOD)** - Distant LOD for Oblivion
+        *   **[[dev] Microsoft Store Games](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Microsoft-Store-Games)** - Detecting Windows Store versions of games.
     *   **The `gui` API**
         *   **[[dev] High DPI](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-High-DPI)** - Intro to and guidelines for high DPI in Wrye Bash
     *   **Guidelines:**
