@@ -10,6 +10,12 @@ Windows Store stores its games in a virtual file system, and provides a few link
 
 For a read on figuring all this out, see [#585](//github.com/wrye-bash/wrye-bash/issues/585).
 
+Some issues we ran into that lead to this method:
+- PowerShell commands can give an `InstallLocation` for the app, but it's the highly protected location.
+- There are other registry keys that also give the `InstallLocation`, matching what PowerShell gives.
+- Both of these values however, do **not** point to the correct directory.  They both point to the main system drive, even when the actual files are installed to a different drive.
+- Even after getting the correct `InstallLocation` for the app, there's no good method to find the modifiable location from that.  For example for one install on my main drive, the `ModifiableWindowsApps` directory is in the same directory as the `WindowsApps` directory.  However for a different install to a different drive, they are not.
+
 ## Finding a game
 There are multiple steps involved to reliable find the modifiable location for the particular Windows Store App.
 
