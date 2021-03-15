@@ -72,14 +72,16 @@ From this point there may be complications based on the game.  For example, Morr
 * **Game Pass ID:** `BethesdaSoftworks.SkyrimSE-PC`
 * **Mod Install Location:** `C:\Program Files\ModifiableWindowsApps\Skyrim Special Edition (PC)`
 * **INI/Saves Location:** `C:\Users\{USER}\Documents\My Games\Skyrim Special Edition MS`
-* **Plugins.txt Location:** `%LOCALAPPDATA%\Packages\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc\LocalCache\Local\Skyrim Special Edition MS\Plugins.txt`
+* **Plugins.txt Location 1:** `%LOCALAPPDATA%\Packages\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc\LocalCache\Local\Skyrim Special Edition MS\Plugins.txt`
+* **Plugins.txt Location 2:** `%LOCALAPPDATA%\\Skyrim Special Edition MS\Plugins.txt`
 
 ### Fallout 4
 * **Game Pass Publisher ID:** `3275kfvn8vcwc`
 * **Game Pass ID:** `BethesdaSoftworks.Fallout4-PC`
 * **Mod Install Location:** `C:\Program Files\ModifiableWindowsApps\Fallout 4 (PC)`
 * **INI/Saves Location:**  `C:\Users\{USER}\Documents\My Games\Fallout4 MS`
-* **Plugins.txt Location:** `%LOCALAPPDATA%\Packages\BethesdaSoftworks.Fallout4-PC_3275kfvn8vcwc\LocalCache\Local\Fallout4 MS\Plugins.txt`
+* **Plugins.txt Location 1:** `%LOCALAPPDATA%\Packages\BethesdaSoftworks.Fallout4-PC_3275kfvn8vcwc\LocalCache\Local\Fallout4 MS\Plugins.txt`
+* **Plugins.txt Location 2:** `%LOCALAPPDATA%\Fallout4 MS\Plugins.txt`
 > _*Note: The Fallout 4 version on Game Pass does not include any of the DLCs, they can be purchased separately. *_
 
 ### Oblivion
@@ -87,7 +89,8 @@ From this point there may be complications based on the game.  For example, Morr
 * **Game Pass ID:** `BethesdaSoftworks.TESOblivion-PC`
 * **Mod Install Location:** `C:\Program Files\ModifiableWindowsApps\Oblivion GOTY (PC)`
 * **INI/Saves Location:**  `C:\Users\{USER}\Documents\My Games\Oblivion`
-* **Plugins.txt Location:** `%LOCALAPPDATA%\Packages\BethesdaSoftworks.TESOblivion-PC_3275kfvn8vcwc\LocalCache\Local\Oblivion`
+* **Plugins.txt Location 1:** `%LOCALAPPDATA%\Packages\BethesdaSoftworks.TESOblivion-PC_3275kfvn8vcwc\LocalCache\Local\Oblivion\Plugins.txt`
+* **Plugins.txt Location 2:** `%LOCALAPPDATA%\Oblivion\Plugins.txt`
 > _*Note: Oblivion installs several different language versions of the game in separate folders. The mod installation location will vary depending on which version you are trying to play. *_
 
 ### Morrowind
