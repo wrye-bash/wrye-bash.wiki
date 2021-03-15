@@ -1,4 +1,4 @@
-Detecting games that are installed via the Microsoft Store is much more complicated than usual games, due to the way Windows stores them on your hard-drive.
+Detecting games that are installed via the Microsoft Store is much more complicated than usual games, due to the way Windows stores them on your hard-drive.  Note there are varying names given to this platform, all or some might be used by different authors: Windows Store, Microsoft Store, and Game Pass.
 
 ## Background
 Windows Store stores its games in a virtual file system, and provides a few links into that virtual file system with varying properties.
