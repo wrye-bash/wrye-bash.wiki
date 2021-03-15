@@ -60,7 +60,7 @@ Now I've found the install location for my Morrowind GOTY Microsoft Store versio
 From this point there may be complications based on the game.  For example, Morrowind has sub directories based on which language of the game to run.  There's `Morrowind GOTY English`, `Morrowind GOTY French`, and `Morrowind GOTY German`.  For this we can look inside `launcher_settings.cfg` or `MicrosoftGame.Config` and see that those three languages are indeed listed inside.  This indicates that this app uses the Windows language preferences to determine which version to launch.  However it doesn't help with which directory to use for each language.  At this point, I don't see a reliable way to check which one to use.  We can get the system default language, and use a hard-coded map to map that to the subfolders, this is the best I've come up with at this point.  **NOTE:** Other games don't have this issue (except Oblivion).  For example Skyrim SE has the mutable location pointing directly at the desired directory.  This is because Skyrim SE directly handles the language settings within the program, whereas Morrowind has different binaries and everything per language.
 
 ## Common Location References
-> Gathered and compiled by Pickysaurus
+> Gathered and compiled by Pickysaurus and the Vortex team
 ### Skyrim Special Edition
 * **Game Pass Publisher ID:** 3275kfvn8vcwc
 * **Game Pass ID:** BethesdaSoftworks.SkyrimSE-PC
