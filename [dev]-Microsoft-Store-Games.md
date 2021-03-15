@@ -8,6 +8,8 @@ Windows Store stores its games in a virtual file system, and provides a few link
  - The location for the first volume's modifiable view is at `%PROGRAMFILES%\ModifiableWindowsApps`.  However, this location cannot be relied upon, in fact even its relative location to the highly protected view is not gauranteed.
  - These view locations are stored in the Windows Registry, but not in a nicely accessible way.
 
+For a read on figuring all this out, see [#585](//github.com/wrye-bash/wrye-bash/issues/585).
+
 ## Finding a game
 There are multiple steps involved to reliable find the modifiable location for the particular Windows Store App.
 
