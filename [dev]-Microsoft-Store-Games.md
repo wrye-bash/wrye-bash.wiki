@@ -63,19 +63,22 @@ From this point there may be complications based on the game.  For example, Morr
 > Other games don't have this issue (except Oblivion).  For example Skyrim SE has the mutable location pointing directly at the desired directory.  This is because Skyrim SE directly handles the language settings within the program, whereas Morrowind has different binaries and everything per language.
 
 ## Common Location References
-> Gathered and compiled by the Nexus Mods team.  Note (lojack): These are the *default* locations for these, but if the user chooses to install them to a different drive the method above should be used to find (in particular) the Mod Install Location.
+> Gathered and compiled by the Nexus Mods team.
+
+> Note (lojack): These are the *default* locations for these, but if the user chooses to install them to a different drive the method above should be used to find (in particular) the Mod Install Location.
+
 ### Skyrim Special Edition
 * **Game Pass Publisher ID:** `3275kfvn8vcwc`
 * **Game Pass ID:** `BethesdaSoftworks.SkyrimSE-PC`
 * **Mod Install Location:** `C:\Program Files\ModifiableWindowsApps\Skyrim Special Edition (PC)`
-* **INI/Saves Location:** `C:\Users{USER}\Documents\My Games\Skyrim Special Edition MS`
+* **INI/Saves Location:** `C:\Users\{USER}\Documents\My Games\Skyrim Special Edition MS`
 * **Plugins.txt Location:** `%LOCALAPPDATA%\Packages\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc\LocalCache\Local\Skyrim Special Edition MS\Plugins.txt`
 
 ### Fallout 4
 * **Game Pass Publisher ID:** `3275kfvn8vcwc`
 * **Game Pass ID:** `BethesdaSoftworks.Fallout4-PC`
 * **Mod Install Location:** `C:\Program Files\ModifiableWindowsApps\Fallout 4 (PC)`
-* **INI/Saves Location:**  `C:\Users{USER}\Documents\My Games\Fallout4 MS`
+* **INI/Saves Location:**  `C:\Users\{USER}\Documents\My Games\Fallout4 MS`
 * **Plugins.txt Location:** `%LOCALAPPDATA%\Packages\BethesdaSoftworks.Fallout4-PC_3275kfvn8vcwc\LocalCache\Local\Fallout4 MS\Plugins.txt`
 > _*Note: The Fallout 4 version on Game Pass does not include any of the DLCs, they can be purchased separately. *_
 
@@ -83,7 +86,7 @@ From this point there may be complications based on the game.  For example, Morr
 * **Game Pass Publisher ID:** `3275kfvn8vcwc`
 * **Game Pass ID:** `BethesdaSoftworks.TESOblivion-PC`
 * **Mod Install Location:** `C:\Program Files\ModifiableWindowsApps\Oblivion GOTY (PC)`
-* **INI/Saves Location:**  `C:\Users{USER}\Documents\My Games\Oblivion`
+* **INI/Saves Location:**  `C:\Users\{USER}\Documents\My Games\Oblivion`
 * **Plugins.txt Location:** `%LOCALAPPDATA%\Packages\BethesdaSoftworks.TESOblivion-PC_3275kfvn8vcwc\LocalCache\Local\Oblivion`
 > _*Note: Oblivion installs several different language versions of the game in separate folders. The mod installation location will vary depending on which version you are trying to play. *_
 
