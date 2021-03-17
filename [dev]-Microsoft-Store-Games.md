@@ -9,6 +9,7 @@ Windows Store stores its games in a virtual file system, and provides a few link
  - The location for the first volume's modifiable view is at `%PROGRAMFILES%\ModifiableWindowsApps`.  However, this location cannot be relied upon, in fact even its relative location to the highly protected view is not guaranteed.
  - These view locations are stored in the Windows Registry, but not in a nicely accessible way.
  - Even after finding the correct modifiable location, writing is protected by UAC.  The usual methods for dealing with this should all work (changing permissions, running as admin).
+ - From the Mutable view location, executables are in a half-way state of not existing and existing at the same time.  For example testing if `SkyrimSE.exe` exists from Python gives this error: `[WinError 650] The device object parameter is either not a valid device object or is not attached to the volume specified by the file name: 'C:\\Program Files\\ModifiableWindowsApps\\Skyrim Special Edition (PC)\\SkyrimSE.exe`.   The game can still be launched (with a different command), but this means we cannot read the EXE for its file version.
 
 For a read on figuring all this out, see [#585](//github.com/wrye-bash/wrye-bash/issues/585).
 
@@ -61,6 +62,18 @@ Now I've found the install location for my Morrowind GOTY Microsoft Store versio
 
 From this point there may be complications based on the game.  For example, Morrowind has sub directories based on which language of the game to run.  There's `Morrowind GOTY English`, `Morrowind GOTY French`, and `Morrowind GOTY German`.  For this we can look inside `launcher_settings.cfg` or `MicrosoftGame.Config` and see that those three languages are indeed listed inside.  This indicates that this app uses the Windows language preferences to determine which version to launch.  However it doesn't help with which directory to use for each language.  At this point, I don't see a reliable way to check which one to use.  We can get the system default language, and use a hard-coded map to map that to the subfolders, this is the best I've come up with at this point.
 > Other games don't have this issue (except Oblivion).  For example Skyrim SE has the mutable location pointing directly at the desired directory.  This is because Skyrim SE directly handles the language settings within the program, whereas Morrowind has different binaries and everything per language.
+
+## Launching a Game
+Once you've found the mutable location for the game, you might thing you're done.  I challenge you: launch the game from the filesystem (not the Xbox App).  This doesn't work because the executable isn't actually there, and unlike other files in the mutable view of the virtual file system, the executable is still protected from modification.  To most programs, it probably shows up as not existing.
+
+So how do you launch the game?  With the windows `start` command.  Execute the following: `start shell:AppsFolder\\{game_id}!{entry_point}`.  Where `{game_id}` is that same `{common_name}_{publisher_id}` used for locating the game.  For Bethesda's games, the `entry_point` is `Game`.  However this might not always be the case.  For other apps, parse `appxmanifest.xml` and find the node `Package->Applications->Application` and read its `Id` attribute.  For example, for SSE the applicable line looks like this:
+```xml
+<Application Id="Game" Executable="SkyrimSELauncher.exe" EntryPoint="Windows.FullTrustApplication">
+```
+
+This makes the full command for SkryimSE:
+```start shell:AppsFolder\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc!Game```
+
 
 ## Common Location References
 > Gathered and compiled by the Nexus Mods team.
