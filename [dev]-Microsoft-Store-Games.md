@@ -3,39 +3,44 @@ Detecting games that are installed via the Microsoft Store is much more complica
 
 ## Background
 Windows Store stores its games in a virtual file system, and provides a few links into that virtual file system with varying properties.
- - The virtual file systems are stored in `%PROGRAMFILES%\MSIVC\`.
- - A highly protected view of it is accessible via volumes, the initial volume is located at `%PROGRAMFILES\WindowsApps\`.  However installing to different locations can lead to multiple volumes on differing hard drives.
- - Some apps have a "modifiable" component, used for apps that allow users to make changes (aka mods) to the app.  This is the case for Bethesda's games.
- - The location for the first volume's modifiable view is at `%PROGRAMFILES%\ModifiableWindowsApps`.  However, this location cannot be relied upon, in fact even its relative location to the highly protected view is not guaranteed.
- - These view locations are stored in the Windows Registry, but not in a nicely accessible way.
- - Even after finding the correct modifiable location, writing is protected by UAC.  The usual methods for dealing with this should all work (changing permissions, running as admin).
- - From the Mutable view location, executables are in a half-way state of not existing and existing at the same time.  For example testing if `SkyrimSE.exe` exists from Python gives this error: `[WinError 650] The device object parameter is either not a valid device object or is not attached to the volume specified by the file name: 'C:\\Program Files\\ModifiableWindowsApps\\Skyrim Special Edition (PC)\\SkyrimSE.exe`.   The game can still be launched (with a different command), but this means we cannot read the EXE for its file version.
+ - All of the actual files are stored in a virtual file system.   The virtual filesystems are in `%PROGRAMFILES%\MSIVS\`.
+ - A highly protected (read: permissions are strictly controlled, and even taking ownership is difficult) view is available at the default location of `%PROGRAMFILES%\WindowsApps\`.  While this is the closest you can get to an actual filesystem view of the files for the app, due to the permission issues you should basically never access these locations.
+ - Some apps provide a "Mutable" view of the files.  This works similar to other virtual file systems: you can modify/edit/create files here, and any changes override whatever is in the actual virtual filesystem.  Apps that intend to be modifiable (ex: Bethesda games) provide this location.  This is where you should be reading/writing to to modify an app.  The default location for these is at `%PROGAMFILES\ModifiableWindowsApps`.
+   - **Note**: Even though this is the most modifiable location, executables (EXEs) *still* act very abnormally here.  They show up in the File Explorer, but to most programs they do not exist, resulting in errors (ie: `[WinError 650] The device object parameter is either not a valid device object or is not attached to the volume specified by the file name: 'C:\\Program Files\\ModifiableWindowsApps\\Skyrim Special Edition (PC)\\SkyrimSE.exe` from a python script).  Clearly the rational is modifying assets is OK, but modifying the executable opens the system up to vulnerabilities.  This is the major reason why script extenders (xSE) and tools that utilize their own virtual file systems - which hook into the executables, don't work).
+   - This also means reading the EXE to obtain version information is a non-starter.  You need an alternative method to determine an app's version.
+   - Similarly, attempting to start an app by executing the EXE directly won't work.  We need an alternative method (see below).
+ - The default locations for the above are not reliable.  For example in the Xbox app if you choose to install a game to a different drive, these location will be on that drive.  In fact, the *relative* locations of the highly protected view and the mutable view may be different from drive to drive (**rant:** Sometimes even telling the Xbox app to install to the `D:` drive will **still** install everything to the **C:** drive, ugh!  Thankfully, the Windows Registry has the correct locations).
+ - The location where AppData is stored per application seems to include two locations:
+    - The "normal" location: `%LOCALAPPDATA\{progam_folder}`
+    - A "virtual" location: `%LOCALAPPDATA\Local\Packages\{app_full_name}\LocalCache\Local\{program_folder}
+    - It's unclear at the moment if this is 100% the case, but it seems that the "normal" location is used as a fallback in case data in the "virtual" location does not exist.  For the moment Wrye Bash reads/writes to both, for [Justin](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Acronyms), prioritizing the "virtual" location when conflicts occur.
+
+So the hurdles to overcome are:
+ - Determine the mutable location for an app
+ - Figure out how to launch an app, since the EXE technically doesn't exist in the mutable location, and the highly protected view by default isn't accessible.
+ - Determine the version of an app (again, the EXE technically doesn't exist in the mutable location).
 
 For a read on figuring all this out, see [#585](//github.com/wrye-bash/wrye-bash/issues/585).
 
-Some issues we ran into that lead to this method:
-- PowerShell commands can give an `InstallLocation` for the app, but it's the highly protected location.
-- There are other registry keys that also give the `InstallLocation`, matching what PowerShell gives.
-- Both of these values however, do **not** point to the correct directory.  They both point to the main system drive, even when the actual files are installed to a different drive.
-- Even after getting the correct `InstallLocation` for the app, there's no good method to find the modifiable location from that.  For example for one install on my main drive, the `ModifiableWindowsApps` directory is in the same directory as the `WindowsApps` directory.  However for a different install to a different drive, they are not.
+All of the information about a Windows Store app exist in the Windows Registry, but in varying locations, sometimes requiring multiple queries to actually get to the information you want.
 
 ## Finding a game
-There are multiple steps involved to reliable find the modifiable location for the particular Windows Store App.
+There are multiple steps involved to reliably find the modifiable location for the particular Windows Store App.
 
-### First, you need to know the common name of the game, and Publisher ID for the game.  Currently we only support Bethesda games, so here are those:
+### First, you need to know the App Name of the game and Publisher ID for the game.  Currently we only support Bethesda games, so here are those:
 
 #### Publisher IDs
 - Bethesda: `3275kfvn8vcwc`
 
-#### Common Names
+#### App Names
 - Skyrim SE: `BethesdaSoftworks.SkyrimSE-PC`
 - Morrowind GOTY: `BethesdaSoftworks.TESMorrowind-PC`
 - Oblivion GOTY: `BethesdaSoftworks.TESOblivion-PC`
 - Fallout 4: `BethesdaSoftworks.Fallout4-PC`
 
 ### Finding the PackageFullName
-Next, you can get the full name of the package using common name and Publisher ID.  These are stored as sub-keys of
-`HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\{common_name}_{publisher_id}`
+Next, you can get the full name of the package using App Name and Publisher ID.  These are stored as sub-keys of
+`HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\{app_name}_{publisher_id}`
 Each sub-key corresponds to a different version and/or architecture, so these should be enumerated.
 
 ![Package Full Name](images/ws_package_full_name.png)
@@ -51,9 +56,23 @@ Home stretch, the mutable locations are stored in the registry as well, in the s
 
 ![Mutable Location](images/ws_mutable_location.png)
 
+## Launching an App
+Once you've found the mutable location for the app, you might think you're done.  I challenge you: launch the game from the filesystem (not the Xbox App).  This doesn't work because the executable isn't actually there, and unlike other files in the mutable view of the virtual file system, the executable is still protected from modification.  To most programs, it probably shows up as not existing.
+
+So how do you launch the app?  With the windows `start` command.  Execute the following: `start shell:AppsFolder\{app_id}!{entry_point}` (**Note:** A backslash here is important, a forward slash will *not* work).  Where `{app_id}` is `{app_name}_{publisher_id}`, the same used for locating the game.  For Bethesda's games, the `entry_point` is `Game`.  However this might not always be the case.  For other apps, parse `appxmanifest.xml` (in the mutable location) and find the node `Package->Applications->Application` and read its `Id` attribute.  For example, for SSE the applicable line looks like this:
+```xml
+<Application Id="Game" Executable="SkyrimSELauncher.exe" EntryPoint="Windows.FullTrustApplication">
+```
+
+This makes the full command for SkryimSE:
+```start shell:AppsFolder\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc!Game```
+
+## Getting an App Version
+TODO(lojack) Fill this out
+
 ## Example: Morrowind GOTY
-Here's the steps involved to determine the modding location for Morrowind GOTY on my computer:
-1. First, I need the common name and Publisher ID for the game.  These are `BethesdaSoftworks.TESMorrowind-PC` and `3275kfvn8vcwc`  We use those to access `HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\BethesdaSoftworks.TESMorrowind-PC_3275kfvn8vcwc`.  On my computer, this has a single sub key (you should always enumerate through all of them in the case of multiple versions), that sub key is `BethesdaSoftworks.TESMorrowind-PC_1.0.0.0_x86__3275kfvn8vcwc`, the Package Full Name for my Morrowind install.
+Here's the steps involved to determine the mutable location for Morrowind GOTY on my computer:
+1. First, I need the app name and Publisher ID for the game.  These are `BethesdaSoftworks.TESMorrowind-PC` and `3275kfvn8vcwc`  We use those to access `HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\BethesdaSoftworks.TESMorrowind-PC_3275kfvn8vcwc`.  On my computer, this has a single sub key (you should always enumerate through all of them in the case of multiple versions), that sub key is `BethesdaSoftworks.TESMorrowind-PC_1.0.0.0_x86__3275kfvn8vcwc`, the Package Full Name for my Morrowind install.
 2. Next, I need the index for the game.  For this I enumerate `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Index\PackageFullName\BethesdaSoftworks.TESMorrowind-PC_1.0.0.0_x86__3275kfvn8vcwc` to get its unique sub key `c9` on my computer.
  > It's `c9` on my computer, but it almost always will be something different on your computer.
 3. Using the index `c9` and the PackageFullName, I can finally look up the mutable location.  That's stored in the string key `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Data\c9\MutableLocation`.  On my computer this is `C:\Program Files\ModifiableWindowsApps\Morrowind GOTY (PC)`.
@@ -63,17 +82,7 @@ Now I've found the install location for my Morrowind GOTY Microsoft Store versio
 From this point there may be complications based on the game.  For example, Morrowind has sub directories based on which language of the game to run.  There's `Morrowind GOTY English`, `Morrowind GOTY French`, and `Morrowind GOTY German`.  For this we can look inside `launcher_settings.cfg` or `MicrosoftGame.Config` and see that those three languages are indeed listed inside.  This indicates that this app uses the Windows language preferences to determine which version to launch.  However it doesn't help with which directory to use for each language.  At this point, I don't see a reliable way to check which one to use.  We can get the system default language, and use a hard-coded map to map that to the subfolders, this is the best I've come up with at this point.
 > Other games don't have this issue (except Oblivion).  For example Skyrim SE has the mutable location pointing directly at the desired directory.  This is because Skyrim SE directly handles the language settings within the program, whereas Morrowind has different binaries and everything per language.
 
-## Launching a Game
-Once you've found the mutable location for the game, you might thing you're done.  I challenge you: launch the game from the filesystem (not the Xbox App).  This doesn't work because the executable isn't actually there, and unlike other files in the mutable view of the virtual file system, the executable is still protected from modification.  To most programs, it probably shows up as not existing.
-
-So how do you launch the game?  With the windows `start` command.  Execute the following: `start shell:AppsFolder\\{game_id}!{entry_point}`.  Where `{game_id}` is that same `{common_name}_{publisher_id}` used for locating the game.  For Bethesda's games, the `entry_point` is `Game`.  However this might not always be the case.  For other apps, parse `appxmanifest.xml` and find the node `Package->Applications->Application` and read its `Id` attribute.  For example, for SSE the applicable line looks like this:
-```xml
-<Application Id="Game" Executable="SkyrimSELauncher.exe" EntryPoint="Windows.FullTrustApplication">
-```
-
-This makes the full command for SkryimSE:
-```start shell:AppsFolder\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc!Game```
-
+If I want to launch Morrowind, I'll run the command `start shell:AppFolder\BethesdaSoftworks.TESMorrowind-PC_3275kfvn8vcwc!Game`.
 
 ## Common Location References
 > Gathered and compiled by the Nexus Mods team.
