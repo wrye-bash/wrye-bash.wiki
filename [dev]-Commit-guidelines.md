@@ -20,7 +20,7 @@ doing one thing, clearly documented in the commit message and with the least num
 changes in your commit. The reviewer needs to spend time to check every line in there and the realization that _hey those_
 _lines just differ in formatting_ will make him/her very impatient with your patch.
 
-###Tips
+### Tips
 
 - Commit often, it'll save your butt. Fire up git gui and _select lines you want in your commit_.
 - Make separate small commits - this way if you want to undo something it 's super easy and
