@@ -12,7 +12,7 @@ Windows Store stores its games in a virtual file system, and provides a few link
  - The default locations for the above are not reliable.  For example in the Xbox app if you choose to install a game to a different drive, these location will be on that drive.  In fact, the *relative* locations of the highly protected view and the mutable view may be different from drive to drive (**rant:** Sometimes even telling the Xbox app to install to the `D:` drive will **still** install everything to the **C:** drive, ugh!  Thankfully, the Windows Registry has the correct locations).
  - The location where AppData is stored per application seems to include two locations:
     - The "normal" location: `%LOCALAPPDATA\{progam_folder}`
-    - A "virtual" location: `%LOCALAPPDATA\Local\Packages\{app_full_name}\LocalCache\Local\{program_folder}
+    - A "virtual" location: `%LOCALAPPDATA\Local\Packages\{full_name}\LocalCache\Local\{program_folder}
     - It's unclear at the moment if this is 100% the case, but it seems that the "normal" location is used as a fallback in case data in the "virtual" location does not exist.  For the moment Wrye Bash reads/writes to both, for [Justin](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Acronyms), prioritizing the "virtual" location when conflicts occur.
 
 So the hurdles to overcome are:
@@ -23,6 +23,12 @@ So the hurdles to overcome are:
 For a read on figuring all this out, see [#585](//github.com/wrye-bash/wrye-bash/issues/585).
 
 All of the information about a Windows Store app exist in the Windows Registry, but in varying locations, sometimes requiring multiple queries to actually get to the information you want.
+
+## Names
+There are they name strings that show up in various contexts, Wrye Bash uses these names internally for each:
+- App Name: The human readable name of the game.  Ex: `BethesdaSoftworks.SkryimSE-PC`.
+- Package Name: The name of the game, including the Publisher ID.  The basic format is `{app_name}_{publisher_id}`.  Ex: `BethesdaSoftworks.SkryimSE-PC_3275kfvn8vcwc`.
+- Package Full Name (or Full Name): The unique string identifying an installation of the game, including version and architecture.  The basic format is `{app_name}_{version}_{architecture}__{publisher_id}`.  Ex: `BethesdaSoftworks.SkrimSE-PC_1.11.0.0_x64__3275kfvn8vcwc`.
 
 ## Finding a game
 There are multiple steps involved to reliably find the modifiable location for the particular Windows Store App.
@@ -38,16 +44,16 @@ There are multiple steps involved to reliably find the modifiable location for t
 - Oblivion GOTY: `BethesdaSoftworks.TESOblivion-PC`
 - Fallout 4: `BethesdaSoftworks.Fallout4-PC`
 
-### Finding the PackageFullName
-Next, you can get the full name of the package using App Name and Publisher ID.  These are stored as sub-keys of
-`HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\{app_name}_{publisher_id}`
+### Finding the Package Full Name (Full Name)
+Next, you can get the Full Name of the package using App Name and Publisher ID.  First the Package Name is given by `{app_name}_{publisher_id}`.  Next look up the Full Name, which exist as sub-keys of
+`HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\{package_name}`
 Each sub-key corresponds to a different version and/or architecture, so these should be enumerated.
 
 ![Package Full Name](images/ws_package_full_name.png)
 
 ### Finding the Package Index
-Now that you know the package's full name, we can query the registry for the index the package uses to find its mutable location.  These are stored as a single subkey to
-`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Index\PackageFullName\{package_full_name}`
+Now that you know the package's Full Name, we can query the registry for the index the package uses to find its mutable location.  These are stored as a single subkey to
+`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Index\PackageFullName\{full_name}`
 
 ![Package Index](images/ws_package_index.png)
 
@@ -59,7 +65,7 @@ Home stretch, the mutable locations are stored in the registry as well, in the s
 ## Launching an App
 Once you've found the mutable location for the app, you might think you're done.  I challenge you: launch the game from the filesystem (not the Xbox App).  This doesn't work because the executable isn't actually there, and unlike other files in the mutable view of the virtual file system, the executable is still protected from modification.  To most programs, it probably shows up as not existing.
 
-So how do you launch the app?  With the windows `start` command.  Execute the following: `start shell:AppsFolder\{app_id}!{entry_point}` (**Note:** A backslash here is important, a forward slash will *not* work).  Where `{app_id}` is `{app_name}_{publisher_id}`, the same used for locating the game.  For Bethesda's games, the `entry_point` is `Game`.  However this might not always be the case.  For other apps, parse `appxmanifest.xml` (in the mutable location) and find the node `Package->Applications->Application` and read its `Id` attribute.  For example, for SSE the applicable line looks like this:
+So how do you launch the app?  With the windows `start` command.  Execute the following: `start shell:AppsFolder\{package_name}!{entry_point}` (**Note:** A backslash here is important, a forward slash will *not* work).  Where `{package_name}` is `{app_name}_{publisher_id}`, the same used for locating the game.  For Bethesda's games, the `entry_point` is `Game`.  However this might not always be the case.  For other apps, parse `appxmanifest.xml` (in the mutable location) and find the node `Package->Applications->Application` and read its `Id` attribute.  For example, for SSE the applicable line looks like this:
 ```xml
 <Application Id="Game" Executable="SkyrimSELauncher.exe" EntryPoint="Windows.FullTrustApplication">
 ```
@@ -68,14 +74,17 @@ This makes the full command for SkryimSE:
 ```start shell:AppsFolder\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc!Game```
 
 ## Getting an App Version
-TODO(lojack) Fill this out
+There are two ways you can get the version of the game:
+1. The first is to parse the Full Name, taking out the version string in it.  Recall the Full Name is of the form `{app_name}_{version}_{architecture}__{publisher_id}`.
+2. The second method is to parse the file `appxmanifest.xml` located in the mutable location.  The version is an attribute on the `Identity` node.
+> Note: appxmanifest.xml uses XML Namespaces, so make sure your parsing tool either handles these for you or you handle them on your end.
 
 ## Example: Morrowind GOTY
 Here's the steps involved to determine the mutable location for Morrowind GOTY on my computer:
-1. First, I need the app name and Publisher ID for the game.  These are `BethesdaSoftworks.TESMorrowind-PC` and `3275kfvn8vcwc`  We use those to access `HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\BethesdaSoftworks.TESMorrowind-PC_3275kfvn8vcwc`.  On my computer, this has a single sub key (you should always enumerate through all of them in the case of multiple versions), that sub key is `BethesdaSoftworks.TESMorrowind-PC_1.0.0.0_x86__3275kfvn8vcwc`, the Package Full Name for my Morrowind install.
+1. First, I need the App Name and Publisher ID for the game.  These are `BethesdaSoftworks.TESMorrowind-PC` and `3275kfvn8vcwc`  We use those to access `HKEY_CLASSES_ROOT\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Families\BethesdaSoftworks.TESMorrowind-PC_3275kfvn8vcwc`.  On my computer, this has a single sub key (you should always enumerate through all of them in the case of multiple versions), that sub key is `BethesdaSoftworks.TESMorrowind-PC_1.0.0.0_x86__3275kfvn8vcwc`, the Full Name for my Morrowind install.
 2. Next, I need the index for the game.  For this I enumerate `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Index\PackageFullName\BethesdaSoftworks.TESMorrowind-PC_1.0.0.0_x86__3275kfvn8vcwc` to get its unique sub key `c9` on my computer.
  > It's `c9` on my computer, but it almost always will be something different on your computer.
-3. Using the index `c9` and the PackageFullName, I can finally look up the mutable location.  That's stored in the string key `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Data\c9\MutableLocation`.  On my computer this is `C:\Program Files\ModifiableWindowsApps\Morrowind GOTY (PC)`.
+3. Using the index `c9` and the Full Name, I can finally look up the mutable location.  That's stored in the string key `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModel\StateRepository\Cache\Package\Data\c9\MutableLocation`.  On my computer this is `C:\Program Files\ModifiableWindowsApps\Morrowind GOTY (PC)`.
 
 Now I've found the install location for my Morrowind GOTY Microsoft Store version.
 
