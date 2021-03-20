@@ -1,6 +1,20 @@
 Detecting games that are installed via the Microsoft Store is much more complicated than usual games, due to the way Windows stores them on your hard-drive.
 > Note there are varying names given to this platform, all or some might be used by different authors: Windows Store, Microsoft Store, and Game Pass.
 
+##### Table of Contents
+- [Background](#background)
+  - [Names](#Names)
+- [Finding a Game](#finding-a-Game)
+  - [Publisher IDs](#publisher-ids)
+  - [App Names](#app-names)
+  - [Package Full Name](#finding-the-package-full-name-full-name)
+  - [Package Index](#finding-the-package-index)
+  - [Mutable Location](#finally-finding-the-mutable-location)
+- [Launching an App](#launching-an-app)
+- [Getting an App's Version](#getting-an-app-version)
+- [Example](#example-morrowind-goty)
+- [Default Location Reference](#common-location-reference)
+
 ## Background
 Windows Store stores its games in a virtual file system, and provides a few links into that virtual file system with varying properties.
  - All of the actual files are stored in a virtual file system.   The virtual filesystems are in `%PROGRAMFILES%\MSIVS\`.
@@ -67,7 +81,7 @@ Home stretch, the mutable locations are stored in the registry as well, in the s
 ## Launching an App
 Once you've found the mutable location for the app, you might think you're done.  I challenge you: launch the game from the filesystem (not the Xbox App).  This doesn't work because the executable isn't actually there, and unlike other files in the mutable view of the virtual file system, the executable is still protected from modification.  To most programs, it probably shows up as not existing.
 
-So how do you launch the app?  With the windows `start` command.  Execute the following: `start shell:AppsFolder\{package_name}!{entry_point}` (**Note:** A backslash here is important, a forward slash will *not* work).  Where `{package_name}` is `{app_name}_{publisher_id}`, the same used for locating the game.  For Bethesda's games, the `entry_point` is `Game`.  However this might not always be the case.  For other apps, parse `appxmanifest.xml` (in the mutable location) and find the node `Package->Applications->Application` and read its `Id` attribute.  For example, for SSE the applicable line looks like this:
+So how do you launch the app?  With the windows `start` command.  Execute the following: `start shell:AppsFolder\{package_name}!{entry_point}` (**Note:** A backslash here is important, a forward slash will *not* work).  Where `{package_name}` is `{app_name}_{publisher_id}`, the same used for locating the game.  For Bethesda's games, the `entry_point` is `Game`.  However this might not always be the case.  For other apps, parse `appxmanifest.xml` or `MicrosoftGame.config` (in the mutable location) and find the node `Package->Applications->Application` (or `Game->ExecutableList->Executable) and read its `Id` attribute.  For example, for SSE the applicable line looks like this:
 ```xml
 <Application Id="Game" Executable="SkyrimSELauncher.exe" EntryPoint="Windows.FullTrustApplication">
 ```
@@ -76,10 +90,11 @@ This makes the full command for SkryimSE:
 ```start shell:AppsFolder\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc!Game```
 
 ## Getting an App Version
-There are two ways you can get the version of the game:
-1. The first is to parse the Full Name, taking out the version string in it.  Recall the Full Name is of the form `{app_name}_{version}_{architecture}__{publisher_id}`.
-2. The second method is to parse the file `appxmanifest.xml` located in the mutable location.  The version is an attribute on the `Identity` node.
-> Note: appxmanifest.xml uses XML Namespaces, so make sure your parsing tool either handles these for you or you handle them on your end.
+There are three ways you can get the version of the game:
+1. Parse the Full Name string, taking out the version string in it.  Recall the Full Name is of the form `{app_name}_{version}_{architecture}__{publisher_id}`.
+2. Parse `appxmanifest.xml` located in the mutable location.  The version is an attribute on the `Identity` node.
+3. Parse `MicrosoftGame.config` located in the mutable location.  This is an XML file as well, the version is an attribute on the `Identity` node.
+> Note: appxmanifest.xml and `MicrosoftGame.config` use XML Namespaces, so make sure your parsing tool either handles these for you or you handle them on your end.
 
 ## Example: Morrowind GOTY
 Here's the steps involved to determine the mutable location for Morrowind GOTY on my computer:
