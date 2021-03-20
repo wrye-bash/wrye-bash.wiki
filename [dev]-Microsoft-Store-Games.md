@@ -51,7 +51,7 @@ Each sub-key corresponds to a different version and/or architecture, so these sh
 
 ![Package Full Name](images/ws_package_full_name.png)
 
-> Note: The `InstallTime` key is a 64-bit hex value holding the [FileTime](http://fileformats.archiveteam.org/wiki/Windows_FILETIME#:~:text=Windows%20FILETIME%20is%20a%20timestamp,UTC%20(ignoring%20leap%20seconds).) for which the app was installed, in case you want to gather that information as well.
+> Note: The `InstallTime` key is a 64-bit hex value holding the [FileTime](https://docs.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime) for which the app was installed, in case you want to gather that information as well.
 
 ### Finding the Package Index
 Now that you know the package's Full Name, we can query the registry for the index the package uses to find its mutable location.  These are stored as a single subkey to
