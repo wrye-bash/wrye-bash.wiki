@@ -6,7 +6,7 @@ Windows Store stores its games in a virtual file system, and provides a few link
  - All of the actual files are stored in a virtual file system.   The virtual filesystems are in `%PROGRAMFILES%\MSIVS\`.
  - A highly protected (read: permissions are strictly controlled, and even taking ownership is difficult) view is available at the default location of `%PROGRAMFILES%\WindowsApps\`.  While this is the closest you can get to an actual filesystem view of the files for the app, due to the permission issues you should basically never access these locations.
  - Some apps provide a "Mutable" view of the files.  This works similar to other virtual file systems: you can modify/edit/create files here, and any changes override whatever is in the actual virtual filesystem.  Apps that intend to be modifiable (ex: Bethesda games) provide this location.  This is where you should be reading/writing to to modify an app.  The default location for these is at `%PROGAMFILES\ModifiableWindowsApps`.
-   - **Note**: Even though this is the most modifiable location, executables (EXEs) *still* act very abnormally here.  They show up in the File Explorer, but to most programs they do not exist, resulting in errors (ie: `[WinError 650] The device object parameter is either not a valid device object or is not attached to the volume specified by the file name: 'C:\\Program Files\\ModifiableWindowsApps\\Skyrim Special Edition (PC)\\SkyrimSE.exe` from a python script).  Clearly the rational is modifying assets is OK, but modifying the executable opens the system up to vulnerabilities.  This is the major reason why script extenders (xSE) and tools that utilize their own virtual file systems - which hook into the executables, don't work).
+   - **Note**: Even though this is the most modifiable location, executables (EXEs) *still* act very abnormally here.  They show up in the File Explorer, but to most programs they do not exist or at the very least cannot be opened or run, resulting in errors (ie: `[WinError 650] The device object parameter is either not a valid device object or is not attached to the volume specified by the file name: 'C:\\Program Files\\ModifiableWindowsApps\\Skyrim Special Edition (PC)\\SkyrimSE.exe` from a python script).  Clearly the rational is modifying assets is OK, but modifying the executable opens the system up to vulnerabilities.  This is the major reason why script extenders (xSE) and tools that utilize their own virtual file systems - which hook into the executables, don't work).
    - This also means reading the EXE to obtain version information is a non-starter.  You need an alternative method to determine an app's version.
    - Similarly, attempting to start an app by executing the EXE directly won't work.  We need an alternative method (see below).
  - The default locations for the above are not reliable.  For example in the Xbox app if you choose to install a game to a different drive, these location will be on that drive.  In fact, the *relative* locations of the highly protected view and the mutable view may be different from drive to drive (**rant:** Sometimes even telling the Xbox app to install to the `D:` drive will **still** install everything to the **C:** drive, ugh!  Thankfully, the Windows Registry has the correct locations).
@@ -17,12 +17,12 @@ Windows Store stores its games in a virtual file system, and provides a few link
 
 So the hurdles to overcome are:
  - Determine the mutable location for an app
- - Figure out how to launch an app, since the EXE technically doesn't exist in the mutable location, and the highly protected view by default isn't accessible.
- - Determine the version of an app (again, the EXE technically doesn't exist in the mutable location).
+ - Figure out how to launch an app, since the EXE cannot be read from the mutable location, and the highly protected view by default isn't accessible.
+ - Determine the version of an app (again, the EXE cannot be read from the mutable location).
 
 For a read on figuring all this out, see [#585](//github.com/wrye-bash/wrye-bash/issues/585).
 
-All of the information about a Windows Store app exist in the Windows Registry, but in varying locations, sometimes requiring multiple queries to actually get to the information you want.
+Most of the information about a Windows Store app exist in the Windows Registry, but in varying locations, sometimes requiring multiple queries to actually get to the information you want.  Some additional information can be found in `appxmanifest.xml` located in the mutable location (launch entry point, version string).  Although the version string can also be obtained by parsing the full name of the app.
 
 ## Names
 There are they name strings that show up in various contexts, Wrye Bash uses these names internally for each:
