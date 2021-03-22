@@ -22,13 +22,17 @@ Here is some frequently used slang of the natives...
  > * **OML** - **O**pen **M**odding **L**icense
 
 ## Games
- > * **TES** - Normally references **T**he **E**lder **S**crolls series of PC games.
- > * **DF** - TES2: **D**agger<b>f</b>all(The PC Game)
- > * **MW** - TES3: **M**orro<b>w</b>ind(The PC Game)
- > * **OB** - TES4: **Ob**livion(The PC Game)
- > * **SKY** - TES5: **Sky**rim(The PC Game)
- > * **FO** - **F**all<b>o</b>ut3 (The PC Game)
- > * **NV** - Fallout: **N**ew **V**egas (The PC Game)
+ > * **TES** - **T**he **E**lder **S**crolls series of games.
+ > * **TES3** - **TES3**: Morrowind
+ > * **TES4** - **TES4**: Oblivion
+ > * **TES5** - **TES5**: Skyrim
+ > * **SSE** - TES5: **S**kyrim **S**pecial **E**dition
+ > * **TES5VR** - **TES5**: Skyrim **VR**
+ > * **FO** - The **F**all**o**ut series of games.
+ > * **FO3** - **F**all**o**ut **3**
+ > * **FNV** - **F**allout: **N**ew **V**egas
+ > * **FO4** - **F**all**o**ut **4**
+ > * **FO4VR** - **F**all**o**ut **4 VR**
 
 ## Game Related
  > * **NPC** - **N**on **P**layable **C**haracter
