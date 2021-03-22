@@ -32,7 +32,7 @@ Windows Store stores its games in a virtual file system, and provides a few link
 So the hurdles to overcome are:
  - Determine the mutable location for an app
  - Figure out how to launch an app, since the EXE cannot be read from the mutable location, and the highly protected view by default isn't accessible.
- - Determine the version of an app (again, the EXE cannot be read from the mutable location).
+ - Determine the version of an app: it looks like this comes down to the developer.  In some cases (Bethsoft's initial Windows Store releases), the executable cannot be parsed for version information.  In some cases (Bethsoft updated this sometime before March 22, 2021), the executable *can* be parsed, so the usual methods work.
 
 For a read on figuring all this out, see [#585](//github.com/wrye-bash/wrye-bash/issues/585).
 
@@ -90,11 +90,13 @@ This makes the full command for SkryimSE:
 ```start shell:AppsFolder\BethesdaSoftworks.SkyrimSE-PC_3275kfvn8vcwc!Game```
 
 ## Getting an App Version
-There are three ways you can get the version of the game:
+There are three ways you can get the version of the game in the event that the executables are not able to be parsed:
 1. Parse the Full Name string, taking out the version string in it.  Recall the Full Name is of the form `{app_name}_{version}_{architecture}__{publisher_id}`.
 2. Parse `appxmanifest.xml` located in the mutable location.  The version is an attribute on the `Identity` node.
 3. Parse `MicrosoftGame.config` located in the mutable location.  This is an XML file as well, the version is an attribute on the `Identity` node.
 > Note: appxmanifest.xml and `MicrosoftGame.config` use XML Namespaces, so make sure your parsing tool either handles these for you or you handle them on your end.
+
+> Note: The version gathered using this method may not match that of the actual game.  For example, SkryimSE has the executable version at 1.5.111, while the manifest and full name have 1.11.0.0.  You'll have to evaluate based on a game-by-game basis, but at least for Bethsoft games, the executable version is readable and the accurate version.
 
 ## Example: Morrowind GOTY
 Here's the steps involved to determine the mutable location for Morrowind GOTY on my computer:
