@@ -4,10 +4,9 @@ All this AlphabetSoup has been getting to me lately and my mind goes blank.
 IIRC all this meant something at one time... I just can't remember what...
 
 Sites like these sometimes help... 
- * http://www.uesp.net/wiki/Tes3Mod:Acronyms
- * http://www.uesp.net/wiki/Tes4Mod:Acronyms
+ * http://www.uesp.net/wiki/Morrowind_Mod:Acronyms
+ * http://www.uesp.net/wiki/Oblivion_Mod:Acronyms
  * http://www.uesp.net/wiki/User:Wrye/Somewhat_Acerbic_Modders_Dictionary
- * http://www.gaarde.org/acronyms/
 
 But once you step into the realm of the **M**onkey **G**od **O**f **M**odding, there are a few things you should know...
 
