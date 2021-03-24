@@ -26,7 +26,7 @@ Windows Store stores its games in a virtual file system, and provides a few link
  - The default locations for the above are not reliable.  For example in the Xbox app if you choose to install a game to a different drive, these location will be on that drive.  In fact, the *relative* locations of the highly protected view and the mutable view may be different from drive to drive (**rant:** Sometimes even telling the Xbox app to install to the `D:` drive will **still** install everything to the **C:** drive, ugh!  Thankfully, the Windows Registry has the correct locations).
  - The location where AppData is stored per application seems to include two locations:
     - The "normal" location: `%LOCALAPPDATA\{progam_folder}`
-    - A "virtual" location: `%LOCALAPPDATA\Local\Packages\{full_name}\LocalCache\Local\{program_folder}
+    - A "virtual" location: `%LOCALAPPDATA\Local\Packages\{full_name}\LocalCache\Local\{program_folder}`
     - It's unclear at the moment if this is 100% the case, but it seems that the "normal" location is used as a fallback in case data in the "virtual" location does not exist.  For the moment Wrye Bash reads/writes to both, for [Justin](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Acronyms), prioritizing the "virtual" location when conflicts occur.
 
 So the hurdles to overcome are:
