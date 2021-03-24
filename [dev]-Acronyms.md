@@ -33,6 +33,7 @@ Here is some frequently used slang of the natives...
  > * **FNV** - **F**allout: **N**ew **V**egas
  > * **FO4** - **F**all**o**ut **4**
  > * **FO4VR** - **F**all**o**ut **4 VR**
+ > * **WS** - **W**indows **S**tore, also known as *Game Pass* or *Microsoft Store*
 
 ## Game Related
  > * **NPC** - **N**on **P**layable **C**haracter
