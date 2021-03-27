@@ -172,8 +172,9 @@ sub-package in here. Its current layout is (substitute the name of any
 game for {game_name}):
 
 ```
-__init__.py   : GameInfo, base class that provides common defaults
-patch_game.py : PatchGame, subclass of GameInfo for BP games, stores patcher info
+__init__.py           : GameInfo, base class that provides common defaults
+patch_game.py         : PatchGame, subclass of GameInfo for BP games, stores patcher info
+windows_store_game.py : WindowsStoreMixin, provides defaults for WS games
 {game_name}
  |- patcher           : contains files implementing game-specific patchers for this game [optional]
     |- __init__.py    : stores patcher info and initializes game-specific patchers
