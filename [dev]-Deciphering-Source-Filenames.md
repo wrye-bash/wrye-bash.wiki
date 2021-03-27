@@ -169,7 +169,7 @@ game-specific stuff is here now, but it's still a WIP that we're constantly
 moving more stuff into. Every sub-package in this package implements a single
 new game, so to add support for a new game, you just need to create a new
 sub-package in here. Its current layout is (substitute the name of any
-game for {game_name}):
+game for `{game_name}`):
 
 ```
 __init__.py           : GameInfo, base class that provides common defaults
