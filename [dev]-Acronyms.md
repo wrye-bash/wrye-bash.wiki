@@ -38,6 +38,12 @@ Here is some frequently used slang of the natives...
 ## Game Related
  > * **NPC** - **N**on **P**layable **C**haracter
  > * **PC** - **P**layer **C**haracter *or* **P**ersonal **C**omputer
+ > * **DR** - **D**eleted **R**eference, a reference (REFR, ACHR, etc.) record that has been marked as deleted. Very bad.
+ > * **UDR** - **U**n**d**eleted Reference, what remains of a deleted reference after xEdit fixes it
+ > * **ITM** - **I**dentical **T**o **M**aster, a record that's identical to the last version defined in the masters that the file that defines the record has
+ > * **ITPO** - **I**dentical **T**o **P**revious **O**verride, a record that's identical to the last version before it in the load order
+ > * **HITME** - **HI**gher **T**han **M**asterlist **E**ntries or **H**igher **I**ndex **T**han **M**asterlist **E**ntries. Actually a whimsical backronym based on HTEMI (see below)
+ > * **HTEMI** - **H**igher **T**han **E**xpected **M**od **I**ndex, a record that has a mod index > the number of masters (e.g. for 2 masters, a mod index < 2 is an override, a mod index of 2 is a new record and a mod index > 2 is a HTEMI)
 
 ## Game Files
  > * **ESM** - **E**lder **S**crolls **M**aster
