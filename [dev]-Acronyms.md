@@ -3,16 +3,16 @@ All this AlphabetSoup has been getting to me lately and my mind goes blank.
 
 IIRC all this meant something at one time... I just can't remember what...
 
-Sites like these sometimes help... 
+Sites like these sometimes help:
  * http://www.uesp.net/wiki/Morrowind_Mod:Acronyms
  * http://www.uesp.net/wiki/Oblivion_Mod:Acronyms
  * http://www.uesp.net/wiki/User:Wrye/Somewhat_Acerbic_Modders_Dictionary
 
-But once you step into the realm of the **M**onkey **G**od **O**f **M**odding, there are a few things you should know...
+But once you step into the realm of the **M**onkey **G**od **O**f **M**odding, there are a few things you should know.
 
-Anywho, you will inevitably be served up a cup of some soup eventually by some traveling inhabitant of the realm and it will give you a strange case of the CRS syndrom. oook.
+Anywho, you will inevitably be served up a cup of some soup eventually by some traveling inhabitant of the realm and it will give you a strange case of the CRS syndrome. oook.
 
-Here is some frequently used slang of the natives...
+Here is some frequently used slang of the natives.
 
 ## Wrye Bash
  * **WB** - **W**rye **B**ash. duh. **Not** Warner Brothers or whatever.
