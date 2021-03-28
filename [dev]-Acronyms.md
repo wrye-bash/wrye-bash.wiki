@@ -94,5 +94,6 @@ Here is some frequently used slang of the natives...
  * **AFAICT** - **A**s **F**ar **A**s **I** **C**an **T**ell
  * **ICYMI** - **I**n **C**ase **Y**ou **M**issed **I**t
  * **TIL** - **T**oday **I** **L**earned
+ * **IIRC** - **I**f **I** **R**ecall **C**orrectly
 
 The CIA, FBI, ATF & the MIB know I'm really not on crutches. LOL
