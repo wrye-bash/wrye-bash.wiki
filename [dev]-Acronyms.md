@@ -39,7 +39,7 @@ Here is some frequently used slang of the natives...
  > * **NPC** - **N**on **P**layable **C**haracter
  > * **PC** - **P**layer **C**haracter *or* **P**ersonal **C**omputer
  > * **DR** - **D**eleted **R**eference, a reference (REFR, ACHR, etc.) record that has been marked as deleted. Very bad.
- > * **UDR** - **U**n**d**eleted Reference, what remains of a deleted reference after xEdit fixes it
+ > * **UDR** - **U**n**d**eleted **R**eference, what remains of a deleted reference after xEdit fixes it
  > * **ITM** - **I**dentical **T**o **M**aster, a record that's identical to the last version defined in the masters that the file that defines the record has
  > * **ITPO** - **I**dentical **T**o **P**revious **O**verride, a record that's identical to the last version before it in the load order
  > * **HITME** - **HI**gher **T**han **M**asterlist **E**ntries or **H**igher **I**ndex **T**han **M**asterlist **E**ntries. Actually a whimsical backronym based on HTEMI (see below)
