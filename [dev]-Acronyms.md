@@ -90,6 +90,9 @@ Here is some frequently used slang of the natives...
  * **TBW** - **T**o **B**e **W**ritten...
  * **TBC** - **T**o **B**e **C**ontinued...
  * **Justin** - **Just** **In** Case.  Commonly used as "Working for Justin" to mean, "we're doing this just in case..."
-
+ * **AFAIK** - **A**s **F**ar **A**s **I** **K**now
+ * **AFAICT** - **A**s **F**ar **A**s **I** **C**an **T**ell
+ * **ICYMI** - **I**n **C**ase **Y**ou **M**issed **I**t
+ * **TIL** - **T**oday **I** **L**earned
 
 The CIA, FBI, ATF & the MIB know I'm really not on crutches. LOL
