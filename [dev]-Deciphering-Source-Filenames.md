@@ -213,6 +213,7 @@ checkables.py        : components that can be in one of two states, checked or u
 combos.py            : high-level components formed by combining other components
 doc_viewer.py        : can render various document types (HTML, PDF, text, etc.) in WB's GUI
 events.py            : event handling, see text above and this module's docstring
+functions.py         : functions and function-like objects (non-components, basically)
 layouts.py           : defines how components are organized on the screen - the heart of this
                        package
 list_ctrl.py         : lists of elements - still very WIP
