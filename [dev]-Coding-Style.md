@@ -23,8 +23,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 unique and descriptive as target_ini_file - go ahead and rename variables with appended underscores.
 * `_` is reserved for the translation function - do *not* use it for iteration
  variables, that will blow up!
-* Where possible, write Python 3 compatible code. Ask a developer if unsure, as
- [`six.py`](https://pypi.python.org/pypi/six) might be an option we might consider.
+* Write Python 3 compatible code if possible.
 * All Python files shebangs should be universally portable.
  Use this: `#!/usr/bin/env python`.
 * Prefer single quotes for strings, except when the string contains single quotes.
