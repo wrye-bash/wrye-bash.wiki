@@ -18,14 +18,12 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 * Spell check.
 * Prepend unused variables with an underscore (see
  [here](http://stackoverflow.com/questions/5477134/how-can-i-get-around-declaring-an-unused-variable-in-a-for-loop)).
-* _Append_ an underscore to built in symbols that you use as names of local
- variables. Do not name your variable `file`. Name it ~~`file_`~~ - actually name it something
-unique and descriptive as target_ini_file - go ahead and rename variables with appended underscores.
+* **Never** name something the same as a builtin.
 * `_` is reserved for the translation function - do *not* use it for iteration
- variables, that will blow up!
+  variables, that will blow up!
 * Write Python 3 compatible code if possible.
 * All Python files shebangs should be universally portable.
- Use this: `#!/usr/bin/env python`.
+  Use this: `#!/usr/bin/env python`.
 * Prefer single quotes for strings, except when the string contains single quotes.
 * Inner functions must start with an underscore.
 
