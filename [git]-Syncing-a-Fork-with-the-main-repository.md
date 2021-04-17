@@ -47,8 +47,11 @@ on your local dev this is as simple as:
 git checkout dev
 git pull upstream dev # will fast-forward merge your (clean) local dev to upstream/dev
 ```
-You can issue above two commands instead of fetch if your dev is clean - be sure to always look at the tree with gitk
-_If however you have committed in your local dev __do not issue `git pull` as above___. First repair your local dev:
+You can issue above two commands instead of fetch if your dev is clean - be sure to always look at the tree with gitk.
+
+If you *have* erroneously committed to your local dev, then `git pull` will fail
+(assuming you set `pull.ff` correctly, as you should have done in step 0). In that
+case, first fix your dev:
 
   1. right click on the local dev HEAD in gitk and choose create new branch -
 name it something like 'my-commits-on-dev-that-shouldnt-be-here`
