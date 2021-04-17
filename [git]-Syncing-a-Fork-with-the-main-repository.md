@@ -44,7 +44,7 @@ Fire up `gitk --all &` and have a look at the `remote\upstream\<branch>` that gi
 You now must sync your local `dev` branch with the upstream one - if you have not (erroneously) committed
 on your local dev this is as simple as:
 ```
-git checkout dev
+git switch dev
 git pull upstream dev # will fast-forward merge your (clean) local dev to upstream/dev
 ```
 You can issue above two commands instead of fetch if your dev is clean - be sure to always look at the tree with gitk.
@@ -62,7 +62,7 @@ Then pull.
 
 Finally, you can push the updated `dev` branch to your fork.
 ```
-git checkout dev # if not already
+git switch dev # if not already
 git push origin dev # origin is your fork
 ```
 
@@ -78,7 +78,7 @@ perform these extra steps:
 
   ![clipboard02](images/fork-guide/Clipboard02.jpg)
 
-2. checkout your local branch (step above omitted)
+2. Checkout your local branch (step above omitted)
 
   ![clipboard03](images/fork-guide/Clipboard03.jpg)
 
@@ -101,7 +101,7 @@ Now, you can finally rebase the branches you're working on.  You will want to re
 initially branched off of (usually `dev` but if you branched off a branch that was forced updated upstream
 be sure to first rebase the local branch that tracks it).  For example, if you had a branch called `me-190-sizers`, you would first switch to the branch, then rebase, and force push to your fork.  In this case, a forced push is almost always required, because your local `me-190-sizers` will now contain new commits from `dev`.
 
-    git checkout me-190-sizers
+    git switch me-190-sizers
     git rebase --interactive dev # time to clean up - local dev updated in step 2
     git push -f origin me-190-sizers
 
