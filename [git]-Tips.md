@@ -1,5 +1,12 @@
 The commands are typed in the msysgit Bash window.
 
+- **pull.ff only**
+
+        git config --global pull.ff only
+
+  That way you will never get bogus merge commits from `git pull`.
+  Turns a timebomb into a nice shortcut.
+
 - **List files**:
 
         git ls-tree -r dev --name-only
