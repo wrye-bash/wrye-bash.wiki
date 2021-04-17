@@ -1,5 +1,9 @@
 NB: We only support the msysgit suite - any support requests should be for that platform.
 
+*It is highly recommended that you first read the instructions on the
+[[dev] Set up Pycharm for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash)
+page to set up PyCharm with the right settings for WB development.*
+
 So you have a fork of `wrye-bash/wrye-bash`, and you want to do some work on it.  This guide will walk you
 through mainly using the git Bash command window but you must at all times have the tree open with `gitk --all &`.
 Some actions are much more easily (and correctly) performed by this wonderful tool.
