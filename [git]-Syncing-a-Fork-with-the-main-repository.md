@@ -25,7 +25,9 @@ This step only needs to be performed once.  After you have the remotes set up pr
 git remote add upstream https://github.com/wrye-bash/wrye-bash.git
 ```
 
-**While we're here:** if you have not done so yet, setting `git config --global pull.ff only` is a real lifesaver.
+**While we're here:** if you have not done so yet, setting `git config --global pull.ff only`
+is a real lifesaver. See also [[git] Tips](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Tips) for some
+more git tips.
 
 Now you need to perform steps 1-4 _in order_.
 
