@@ -41,7 +41,7 @@ In short
 | dev           | No             | rel-| never | master      |
 | master      | No  |   No | never | [svn 3177](https://github.com/wrye-bash/wrye-bash/tree/SVN-3177-dev-fork) |
 | rel-* | No  |    No | master and dev | dev |
-| issue-* | Depends<sup>2</sup>  |    No | dev or rel-* | dev or rel-* |
+| issue-* | Depends<sup>2</sup>  |    No | dev | dev |
 | devname-* | Yes  |    No | dev | any |
 
 <sup>1</sup>: of course you can and should branch off from wherever you want locally and even publish those local branches as `devname-*` ones.
