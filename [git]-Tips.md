@@ -50,6 +50,21 @@ Essentially you just need to issue :
 
   (for Notepad++ for instance) but see [here](http://stackoverflow.com/questions/10564/how-can-i-set-up-an-editor-to-work-with-git-on-windows/773973#773973) for latest updates and more flexible ways.
 
+- Listing people who contributed to a release
+
+  Since git 2.29, you can finally handle Co-authored-by as well:
+  ```
+  $ git shortlog -ns --group=author --group=trailer:signed-off-by v307..v308
+   258  Infernio
+   145  MrD
+    10  Daniel Nunes
+     4  lojack5
+     1  Kenneth M. Glassey
+     1  LordNyriox
+     1  Luna
+     1  valda
+  ```
+
 - __[Show all changed files between two commits](http://stackoverflow.com/a/1552353/281545)__
 
    `git diff --name-only SHA1 SHA2`
