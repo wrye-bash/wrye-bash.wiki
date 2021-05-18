@@ -146,8 +146,7 @@ Do _not_ base your control flow on exceptions. [Google c++ style guide](https://
 forbids exceptions - in python we can't quite, but certainly avoid them in your
 methods. Exception throwing methods are difficult to reason about - unfortunately,
 unlike Java's, Python's exceptions are not required to be caught or declared in the method signature leading to even more
-confusion - as a lot of methods (including some std ones) throw undocumented exceptions.
-Plus Bash exceptions were well defined in the beginning to get blurred up later (like the rest of the code).
+confusion - as a lot of methods (including some std ones) throw undocumented exceptions (things are fixed in py3).
 
 ### General
 
