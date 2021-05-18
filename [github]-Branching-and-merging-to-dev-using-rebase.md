@@ -22,8 +22,8 @@ Give it a [nice name](http://youtu.be/4XpnKHJAok8?t=41m27s), check it out (right
 The standard procedure for contributing to the repo is branching off `dev`, whether you do it
 from your fork or you have write rights in wrye-bash/wrye-bash
 
-		git checkout dev # local branch set up to track remotes/origin/dev
-		git checkout -b devname-branchname
+	$ git checkout dev # local branch set up to track remotes/origin/dev
+	$ git checkout -b devname-branchname
 
 `devname` is your username in lowercase
 
@@ -44,8 +44,8 @@ can be resolved more easily. So if you have:
 
 To easily rebase:
 ```
-git checkout dev
-git pull # take in upstream changes
+$ git checkout dev
+$ git pull # take in upstream changes
 ```
 
 		dev* A - B  - C - E
@@ -127,6 +127,10 @@ git merge yourbranch [--no-ff] # use --no-ff when you want to preserve the branc
 ```
 
 
-<sup>1</sup>: mostly due to working on the same code area as the current `dev` commits.
+<sup>1</sup>: mostly due to working on the same code area as the current `dev` commits, but you should take
+the opportunity to also check your new code compatibility - for instance a function you use might have changed
+signature
 
-<sup>2</sup>: this is the point when conflicts may arise - good luck.
+<sup>2</sup>: this is the point when conflicts may arise - good luck
+([and](https://github.com/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Tips) don't forget `rerere` and
+`git config merge.conflictStyle diff3`)
