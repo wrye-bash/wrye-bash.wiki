@@ -95,6 +95,10 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     table # only use for FileInfos table attr
     fmt # records refactoring - hunt down along with attr
     next # builtin, plus breaks 2to3 fixers
+    default # records but also parameter in library functions (and some of our own - avoid)
+    full # we're full of it
+    level # records vs _saves, rename there
+    rfid_? # use only in iter_present_records loops
 
 ### PEP8 naming
 
