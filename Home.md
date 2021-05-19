@@ -39,7 +39,8 @@ Organized by category and topic - recommended to read each section from top to b
         *   **[[dev] What to call released builds](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)** - Formal reference, the release scripts (see **Building Wrye Bash** below) handle this automatically
     *   **Misc Internals:**
         *   **[[dev] Bash Tags and the BOSS API vs LOOT API](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Bash-Tags-and-the-BOSS-API-vs-LOOT-API)** - An overview of how Wrye Bash retrieves its Bash Tags suggestions
-        *   **[[dev] Fomod for Devs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fomod-for-Devs)** - An comprehensive overview of the FOMOD format
+        *   **[[dev] Fomod for Devs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fomod-for-Devs)** - Comprehensive overview of the FOMOD format
+        *   **[[dev] Settings Versions](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Settings-Versions)** - Overview of all versions of the settings format that Wrye Bash has used over the years
         *   **[[dev] The types of refreshes](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-The-types-of-refreshes)** - Explanation what the types of 'refresh' are and how each one works
     *   **Navigating the Codebase:**
         *   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)** - Navigating Wrye Bash's weird file and folder names
