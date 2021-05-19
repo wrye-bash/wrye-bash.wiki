@@ -15,4 +15,4 @@ to clean up without a settings bump.
 ## `VDATA3`
 The third format. Currently in use. Converts all bytestrings to unicode
 strings in preparation for the Python 3 upgrade and drops old backwards
-compatibility code.
+compatibility code (e.g. `boltPaths` in `vdata`).
