@@ -36,6 +36,8 @@ This entails quite a bit.
 
 
 ### 4. Build the Distributables
+**Make sure you're on the right branch (i.e. your `rel-*` branch) when building!**
+
 Follow the process in [Building Wrye Bash](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Building-Wrye-Bash).
 In particular, make sure you use the `--production` and `--update-taglists` parameters.
 Production releases are points where we definitely want to update our local taglist copies.
