@@ -68,7 +68,7 @@ Push.
 
 ```
 git branch -d rel-<version>
-git push origin :rel-<version>
+git push --delete origin rel-<version>
 ```
 
 ### 7. Tag the Release
