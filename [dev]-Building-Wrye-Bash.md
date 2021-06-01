@@ -1,5 +1,7 @@
 This is a short and quick guide to building Wrye Bash from source. The process has been modified to make it as easy and painless as possible.
 
+*If you are looking to make a full release, see [[github] Making A Release](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Making-A-Release).*
+
 ## Requirements
 
 There is only one hard requirement - [Python 2 32bit](https://www.python.org/ftp/python/2.7.18/python-2.7.18.msi) (it *really* must be 32bit). To download the source repository either download the [archived repository](https://github.com/wrye-bash/wrye-bash/archive/nightly.zip) or use [Git](https://git-scm.com/download/win) - `git clone https://github.com/wrye-bash/wrye-bash.git`.
