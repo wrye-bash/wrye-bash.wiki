@@ -19,7 +19,7 @@ Immediately after creating the `rel-` branch switch to `dev` and update the vers
  * In `Mopy/Wrye Bash Debug.bat`: Here it's output to the console.
  * In `Mopy/bash_default.ini` and `Mopy/bash_default_russian.ini`: Do this by running `pyfiglet` (which is included in our `requirements.txt`, so should already be installed) with the `big` font. It's easiest to use by piping the output to a text file for copy/paste:
   `py -2 -m pyfiglet -f big "Bash.ini 308" > out.txt`
- * In `Mopy\Docs`, the `<div id="version">` footers show the current version in the docs.
+ * In `Mopy/Docs`, the `<div id="version">` footers show the current version in the docs.
 
 *TODO: It would be nice to have a `scripts/bump_ver.py` to bump all these and make a commit.*
 
