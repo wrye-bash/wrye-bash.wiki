@@ -60,7 +60,11 @@ Note that for the dev-tools/readme repo it may be less commit noise to just squa
 Merge the `rel-` branch back to dev - the changes on the release branch we always want
 to keep (usually they would be just the changes in the Version History html but also
 changes that do not affect the users, such as in the build script - and there
-is always the chance of some last minute quick fix).
+is always the chance of some last minute quick fix):
+```
+git switch dev
+git merge --no-ff rel-<version>
+```
 
 Push.
 
