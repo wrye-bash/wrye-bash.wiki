@@ -155,3 +155,11 @@ more features_ is a great motto.
 - Code wrapping at 79 chars (and line count) is a measurable code metric - a space after a
 comma is not. Prefer omitting the space than splitting the line.
 - One line of code [equals](https://youtu.be/OSGv2VnC0go?t=45m58s) one sentence in English
+
+### PY3
+
+- `fstrings`: we are currently converting debug/internal strings to fstrings - yey. Still toying but seems best:
+  - to avoid unnecessary specifiers such as `f'{len([1,2]):d}'` -> `f'{len([1,2])}'` - less visual clutter
+  - currently, I keep repr format specifier as in `f'{obj!r}` - the reason is that most of the time we use
+  repr in those debug strings something is amiss (also pycharm automated fstringifier uses this format, we can
+  always edit in bulk or while we revisit)
