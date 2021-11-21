@@ -99,6 +99,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     full # we're full of it
     level # records vs _saves, rename there
     rfid_? # use only in iter_present_records loops
+    debug # reserved for eventual better logging
 
 ### PEP8 naming
 
@@ -161,5 +162,5 @@ comma is not. Prefer omitting the space than splitting the line.
 - `fstrings`: we are currently converting debug/internal strings to fstrings - yey. Still toying but seems best:
   - to avoid unnecessary specifiers such as `f'{len([1,2]):d}'` -> `f'{len([1,2])}'` - less visual clutter
   - currently, I keep repr format specifier as in `f'{obj!r}` - the reason is that most of the time we use
-  repr in those debug strings something is amiss (also pycharm automated fstringifier uses this format, we can
-  always edit in bulk or while we revisit)
+    repr in those debug strings something is amiss (also pycharm automated fstringifier uses this format, we can
+    always edit in bulk or while we revisit)
