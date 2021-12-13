@@ -4,7 +4,7 @@ You can set these up with PyCharm as [live templates](https://www.jetbrains.com/
 #### Enable (put before code you want to profile)
 
 ```python
-import cProfile, pstats, StringIO
+import cProfile, pstats, io
 pr = cProfile.Profile()
 pr.enable()
 ```
@@ -13,11 +13,8 @@ pr.enable()
 
 ```python
 pr.disable()
-s = StringIO.StringIO()
+s = io.StringIO()
 ps = pstats.Stats(pr, stream=s).sort_stats('cumulative')
 ps.print_stats()
 bolt.deprint(s.getvalue())
 ```
-
-TODO: On py3, change `StringIO` import to `io` (can't do that
-on py2 because print_stats writes `str`s, grr)
