@@ -14,7 +14,7 @@ pr.enable()
 ```python
 pr.disable()
 s = io.StringIO()
-ps = pstats.Stats(pr, stream=s).sort_stats('cumulative')
+ps = pstats.Stats(pr, stream=s).sort_stats('cumtime')
 ps.print_stats()
 bolt.deprint(s.getvalue())
 ```
