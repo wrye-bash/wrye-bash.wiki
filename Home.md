@@ -26,6 +26,7 @@ Organized by category and topic - recommended to read each section from top to b
         *   **[[dev] Python links](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Python-links)** - Collection of useful links regarding gotchas and tidbits about python
         *   **[[dev] Gotchas](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Gotchas)** - Common python/Wrye Bash gotchas (could use some love)
         *   **[[dev] Profiling](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Profiling)** - Copy-pastable code for profiling in Python
+        *   **[[dev] Parent call tracing](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Parent-call-tracing)** - Helpful recipe for figuring out where profiled calls are coming from
     *   **Game-Specific Info:**
         *   **[[dev] Distant LOD](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Distant-LOD)** - Distant LOD for Oblivion
         *   **[[dev] Microsoft Store Games](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Microsoft-Store-Games)** - Everything we know about Windows Store versions of games.
