@@ -51,15 +51,19 @@ sure to include the *commit SHA*.
 The `BashBugDump.log` contains precious information on your python install, encodings etc -
 _you must add this to your report._ To generate it:
 
-### Installer version
+#### Installer version
 
 The installer creates shortcuts in your Start menu. They're named like the usual shortcuts, but with a ` (Debug Log)` appended.
 Simply click the one for the game you're managing (e.g. for Skyrim, launch `Wrye Bash - Skyrim (Debug Log)`).
 
 Then, scroll down to the `Retrieving the log file` section.
 
-### Standalone version
+#### Standalone version
 
+In current Standalone versions, the log will be created on every run (overwritting the
+previous one). Skip to the `Retrieving the log file` section.
+
+<!--
 Fire up a command prompt, which will look similar to this:
 
     C:\Users\Username>
@@ -79,7 +83,9 @@ Now type:
 
 Then, scroll down to the `Retrieving the log file` section.
 
-### Python version
+-->
+
+#### Python version
 
 Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigate to Mopy and issue:
 
@@ -95,8 +101,8 @@ Then, scroll down to the `Retrieving the log file` section.
 Wrye Bash should now launch, and doing it this way the output of errors will be
 redirected to `Mopy/bashbugdump.log` and no more stdout/stderr windows will pop up.
 Reproduce whatever you did that caused the error so that it will get logged into
-this file. Note that you will have to close Wrye Bash afterwards for it to actually
-write the log file.
+this file.  Note that you will have to close Wrye Bash afterward for the log file
+to be complete.
 
 The **bashbugdump.log** is a text file (loads into Windows Notepad), and the
 contents can be pasted into forum posts.  (Please use "spoiler tags".)
@@ -106,7 +112,8 @@ Otherwise, it will be in the Mopy folder from which you launched Wrye Bash.
 
 ### Bash Log Files
 
-Apart from the `bashbugdump.log` Bash may create a couple other log files in the Mopy directory:
+Apart from the `bashbugdump.log` Bash may create a couple of other log files in the Mopy
+directory:
 
 * `bashbugdump_startup.log` - if using `Wrye Bash Debug.bat` all info before we
 redirect it to the bashbugdump.log ends up here - and it is usually not very
