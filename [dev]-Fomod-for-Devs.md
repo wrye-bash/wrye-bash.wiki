@@ -96,7 +96,7 @@ If __type__ is "And" (the default) then all top-level conditions need to
 evaluate to true for this structure to be true. If __type__ is "Or" then only
 one top-level condition needs to be true for this to be true.
 
-There are 4 different types of conditions avilable, they can apppear in any
+There are 6 different types of conditions avilable, they can apppear in any
 order and in any amount.
 
 `fileDependency` checks the state of a file or folder in the installation
@@ -111,8 +111,23 @@ against in in the __state__ attribute. The possible states are:
 __flag__ and the value to compare against is in the attribute __value__.
 
 `gameDependency` checks the game version (current game version should be equal
-or higher that this). The version to compare against is in the attribute
+or higher than this). The version to compare against is in the attribute
 __version__.
+
+`fommDependency` checks the FOMM version (current FOMM version should be equal
+or higher than this). The version to compare against is in the attribute
+__version__.
+
+Note that all mod managers besides FOMM can't really implement this, for
+obvious reasons. WB simply evaluates all `fommDependency` conditions to true.
+
+`foseDependency` checks the script extender version (current SE version should
+be equal or higher than this). The version to compare against is in the attribute
+__version__.
+
+The schema does not mention what should be done if there is no script extender
+for this game (e.g. Subnautica). In that situation, WB evaluates all
+`foseDependency` conditions to true.
 
 `dependencies`, the last possible condition, is this struture, allowing for
 nested conditions.
