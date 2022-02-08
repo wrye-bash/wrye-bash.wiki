@@ -45,7 +45,7 @@ version, doing high DPI with wxPython was basically impossible.
 ## High DPI in Wrye Bash
 Wrye Bash works entirely with device-independent pixels as of the commit linked
 above. The only exceptions are a couple classes that need a lot of de-wx work
-anyways (e.g. gui.Picture). As long as you only interact with our gui library,
+anyways (e.g. `gui.Picture`). As long as you only interact with our `gui` library,
 all conversions to/from device-independent pixels should be done automatically
 without you even noticing. If you ever edit the gui library itself though, and
 as a result interact with wx directly, keep the guidelines in the section above
