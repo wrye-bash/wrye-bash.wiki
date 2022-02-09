@@ -53,10 +53,12 @@ There are multiple steps involved to reliably find the modifiable location for t
 - Bethesda: `3275kfvn8vcwc`
 
 #### App Names
-- Skyrim SE: `BethesdaSoftworks.SkyrimSE-PC`
+- Fallout 3: `BethesdaSoftworks.Fallout3`
+- Fallout 4: `BethesdaSoftworks.Fallout4-PC`
+- Fallout NV: `BethesdaSoftworks.FalloutNewVegas`
 - Morrowind GOTY: `BethesdaSoftworks.TESMorrowind-PC`
 - Oblivion GOTY: `BethesdaSoftworks.TESOblivion-PC`
-- Fallout 4: `BethesdaSoftworks.Fallout4-PC`
+- Skyrim SE: `BethesdaSoftworks.SkyrimSE-PC`
 
 ### Finding the Package Full Name (Full Name)
 Next, you can get the Full Name of the package using App Name and Publisher ID.  First the Package Name is given by `{app_name}_{publisher_id}`.  Next look up the Full Name, which exist as sub-keys of
