@@ -49,19 +49,23 @@ sure to include the *commit SHA*.
 ## **The bashbugdump.log**
 
 The `BashBugDump.log` contains precious information on your python install, encodings etc -
-_you must add this to your report._ To generate it:
+_you must add this to your report._
 
-#### Installer version
+#### Standalone version
+
+In current Standalone versions, the log will be created on every run (overwriting the
+previous one). Skip to the **`Retrieving the log file`** section.
+
+----
+
+If using python or the shortcuts from the installer you must generate this file - to do so:
+
+##### Installer version
 
 The installer creates shortcuts in your Start menu. They're named like the usual shortcuts, but with a ` (Debug Log)` appended.
 Simply click the one for the game you're managing (e.g. for Skyrim, launch `Wrye Bash - Skyrim (Debug Log)`).
 
 Then, scroll down to the `Retrieving the log file` section.
-
-#### Standalone version
-
-In current Standalone versions, the log will be created on every run (overwritting the
-previous one). Skip to the `Retrieving the log file` section.
 
 <!--
 Fire up a command prompt, which will look similar to this:
@@ -85,7 +89,7 @@ Then, scroll down to the `Retrieving the log file` section.
 
 -->
 
-#### Python version
+##### Python version
 
 Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigate to Mopy and issue:
 
