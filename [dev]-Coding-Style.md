@@ -67,7 +67,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     sort(ed) # builtin status, hey
     setting(s)
     master(s)
-    abs_path # bosh.AFile#abs_path, thanks
+    abs_path # bolt.AFile#abs_path, thanks
     merged, imported (with or without leading underscore(s))
     fullpath
     factory
@@ -100,6 +100,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     level # records vs _saves, rename there
     rfid_? # use only in iter_present_records loops
     debug # reserved for eventual better logging
+    inst # reserved for Installer instances
 
 ### PEP8 naming
 
