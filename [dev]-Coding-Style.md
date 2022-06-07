@@ -26,6 +26,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
   Use this: `#!/usr/bin/env python`.
 * Prefer single quotes for strings, except when the string contains single quotes.
 * Inner functions must start with an underscore.
+* Type hints: use them where it doesn't make the code less readable.  See the [wiki page](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Type-hints) for more information, policy on them is not set yet.
 
 Note on `globals()` and co: _forbidden_. Used in places in the code (most
  notably in the patcher dialog and in setting the game) but this is not to be imitated
