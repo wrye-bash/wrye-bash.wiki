@@ -12,6 +12,7 @@ single space from the markdown engine used in the wiki.
 People looking to contribute to the code should read at least:
 
 *   **[[dev] Set up Pycharm for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash)**
+*   **[[dev] Set up VS Code for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Setting-up-VS-Code-for-Wrye-Bash)**
 *   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)**
 *   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)**
 *   **[[dev] Commit guidelines](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Commit-guidelines)**
