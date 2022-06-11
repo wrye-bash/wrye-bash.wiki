@@ -1,4 +1,4 @@
-I (lojack)[/users/lojack5] use VS Code for my python programming.  Most of these steps are for general python projects, but I have a few steps in here for setting up specifics for Wrye Bash.  I also code on Windows, some of these steps might be different if using VS Code on Linux or macOS.
+I (lojack) use VS Code for my python programming.  Most of these steps are for general python projects, but I have a few steps in here for setting up specifics for Wrye Bash.  I also code on Windows, some of these steps might be different if using VS Code on Linux or macOS.
 
 ## Prerequisites
 Python 3.8+ is installed.  I'm working on windows, so I'll also assume you installed the Python Launcher for Windows (default in the Python installer).  I'm also using Python 3.10, so there are a few extra steps for wxPython later on.
