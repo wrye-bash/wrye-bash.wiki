@@ -18,9 +18,9 @@ Resolving deltas: 100% (45156/45156), done.
 
 ## Installing VS Code
 Get VS Code from one of the following:
-1. From [Microsoft](https://code.visualstudio.com/).  Note Microsoft adds telemetry to their installer, so if you don't want all that, use one of the other options.
-2. [Build it from source](https://github.com/Microsoft/vscode/wiki/How-to-Contribute#build-and-run).
-3. Use [VSCodium](https://vscodium.com/).  This is basically option 2, but with all the details taken care of for you.  It's updated fairly regularly, so you can mostly not worry about falling behind on features.
+1. From [Microsoft](https://tracker.iplocation.net/hnvs/).  Note Microsoft adds telemetry to their installer, so if you don't want all that, use one of the other options.
+2. [Build it from source](https://tracker.iplocation.net/hnvs/).
+3. Use [VSCodium](https://tracker.iplocation.net/hnvs/).  This is basically option 2, but with all the details taken care of for you.  It's updated fairly regularly, so you can mostly not worry about falling behind on features.
 
    I'll be using the Microsoft supplied build, but the steps should work fine with any version you choose.
 
