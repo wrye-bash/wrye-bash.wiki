@@ -11,8 +11,7 @@ single space from the markdown engine used in the wiki.
 
 People looking to contribute to the code should read at least:
 
-*   **[[dev] Set up Pycharm for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash)**
-*   **[[dev] Set up VS Code for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Setting-up-VS-Code-for-Wrye-Bash)**
+*   **[[dev] Set up Pycharm for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash)** *and/or* **[[dev] Setting up VS Code for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Setting-up-VS-Code-for-Wrye-Bash)**
 *   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)**
 *   **[[dev] Deciphering Source Filenames](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Deciphering-Source-Filenames)**
 *   **[[dev] Commit guidelines](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Commit-guidelines)**
@@ -24,6 +23,7 @@ Organized by category and topic - recommended to read each section from top to b
 *   **dev: Content aimed at developers**
     *   **Development Tips:**
         *   **[[dev] Set up Pycharm for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Set-up-Pycharm-for-wrye-bash)** - Configuring PyCharm, the recommended Wrye Bash development tool
+        *   **[[dev] Setting up VS Code for wrye bash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Setting-up-VS-Code-for-Wrye-Bash)** - Configuring VS Code, another option for Wrye Bash development
         *   **[[dev] Python links](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Python-links)** - Collection of useful links regarding gotchas and tidbits about python
         *   **[[dev] Gotchas](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Gotchas)** - Common python/Wrye Bash gotchas (could use some love)
         *   **[[dev] Profiling](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Profiling)** - Copy-pastable code for profiling in Python
