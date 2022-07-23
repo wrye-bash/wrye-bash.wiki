@@ -34,7 +34,7 @@ that pops up with errors (python tracebacks).
  bug.** That is, deselect all batch patch options and deactivate all the mods
  then try to pin down which options and which mods trigger the bug.
 
-The rest of the info we need is also contained in **`bashbugdump.log`**. In
+The rest of the info we need is also contained in **`BashBugDump.log`**. In
 particular we need to know:
 
 * **Your operating system!** If on Windows Vista or later and the game is in
@@ -46,88 +46,18 @@ lots of problems, due to UAC (User Account Control).
 Standalone Wrye Bash exe ( WBSA ). If you're using a development version, be
 sure to include the *commit SHA*.
 
-## **The bashbugdump.log**
+## **The BashBugDump.log**
 
 The `BashBugDump.log` contains precious information on your python install, encodings etc -
 _you must add this to your report._
 
-#### Standalone version
-
-In current Standalone versions, the log will be created on every run (overwriting the
-previous one). Skip to the **`Retrieving the log file`** section.
-
-----
-
-If using python or the shortcuts from the installer you must generate this file - to do so:
-
-##### Installer version
-
-The installer creates shortcuts in your Start menu. They're named like the usual shortcuts, but with a ` (Debug Log)` appended.
-Simply click the one for the game you're managing (e.g. for Skyrim, launch `Wrye Bash - Skyrim (Debug Log)`).
-
-Then, scroll down to the `Retrieving the log file` section.
-
-<!--
-Fire up a command prompt, which will look similar to this:
-
-    C:\Users\Username>
-
-Ensure you know the full path to your Wrye Bash installation, and type
-(changing `C:\path\to\mopy` accordingly):
-
-    chdir /D "C:\path\to\Mopy"
-
-Your command prompt should now read the equivalent of ..
-
-    C:\path\to\Mopy>
-
-Now type:
-
-    "Wrye Bash.exe" -d
-
-Then, scroll down to the `Retrieving the log file` section.
-
--->
-
-##### Python version
-
-Launch `Wrye Bash Debug.bat` (recommended)  or fire up a command prompt, navigate to Mopy and issue:
-
-    C:\path\to\Mopy>c:\path\to\Python27\python.exe "Wrye Bash Launcher.pyw" -d
-
-NB: `C:\path\to\Mopy>"Wrye Bash Launcher.pyw" -d` alone won't work. You need to
-include the full path to the python executable.
-
-Then, scroll down to the `Retrieving the log file` section.
+In previous versions, you had to use a command line switch to enter debug mode. Since Wrye
+Bash 310, this is no longer necessary. The file will always be generated, no matter what.
 
 ### Retrieving the log file
 
-Wrye Bash should now launch, and doing it this way the output of errors will be
-redirected to `Mopy/bashbugdump.log` and no more stdout/stderr windows will pop up.
-Reproduce whatever you did that caused the error so that it will get logged into
-this file.  Note that you will have to close Wrye Bash afterward for the log file
-to be complete.
+The **BashBugDump.log** is a text file (loads into Windows Notepad), and the
+contents can be pasted into forum posts (Please use "spoiler tags").
 
-The **bashbugdump.log** is a text file (loads into Windows Notepad), and the
-contents can be pasted into forum posts.  (Please use "spoiler tags".)
-
-If you used the installer shortcuts, **bashbugdump.log** will be in the game's Mopy folder.
-Otherwise, it will be in the Mopy folder from which you launched Wrye Bash.
-
-### Bash Log Files
-
-Apart from the `bashbugdump.log` Bash may create a couple of other log files in the Mopy
-directory:
-
-* `bashbugdump_startup.log` - if using `Wrye Bash Debug.bat` all info before we
-redirect it to the bashbugdump.log ends up here - and it is usually not very
-important.
-* If something goes wrong with the Standalone Wrye Bash before we redirect to
-`bashbugdump.log` you may see a message from windows reading:
-
-```
-Errors occurred
-
-See the logfile 'C:\path\to\Mopy\Wrye Bash.exe.log' for details
-```
- and a `Wrye Bash.exe.log` will be created. Post it if there.
+If you're using the Installer version, **BashBugDump.log** will be in the game's Mopy
+folder. Otherwise, it will be in the Mopy folder from which you launched Wrye Bash.
