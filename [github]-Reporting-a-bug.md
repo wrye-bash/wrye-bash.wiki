@@ -60,4 +60,5 @@ The **BashBugDump.log** is a text file (loads into Windows Notepad), and the
 contents can be pasted into forum posts (Please use "spoiler tags").
 
 If you're using the Installer version, **BashBugDump.log** will be in the game's Mopy
-folder. Otherwise, it will be in the Mopy folder from which you launched Wrye Bash.
+folder (e.g. `G:\steam\steamapps\common\Skyrim\Mopy`). Otherwise, it will be in the
+Mopy folder from which you launched Wrye Bash.
