@@ -27,7 +27,7 @@ Commit the changes to `dev` using a commit message like `Bump Bash version to <v
 ### 3. Make Changes to Your Release Branch
 This entails quite a bit.
 * Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/dev-tools.  This will download the closed issues from github, let you edit them and then will generate three files in the `ChangeLogs` directory:
-  * `Changelog - <rel>.bbcode.txt` - Used to be for the Nexus and Bethesda.net forums, now unused.
+  * `Changelog - <rel>.bbcode.txt` - Used to be for the Nexus and Bethesda.net forums, now **unused**.
   * `Changelog - <rel>.md` - Use this for the release entry here on GitHub.
   * `Changelog - <rel>.txt` - Insert this into `Wrye Bash Version History.html`
 * Update `Wrye Bash Version History.html` with the `.txt` version of the change log created above. Commit the resulting updated version history.
