@@ -85,8 +85,8 @@ Now we need to tag the release in the repository. It's easiest to do this at the
 
 ### 8. Update the Nexus
 We now need to upload the packages to the Nexus pages, and update the information there as well.
-You probably want to hide all the Nexus page while you're doing this (use a message like
-`Updating to <version>` to make it clear why you're hiding them). On the Nexus site for each game:
+You probably want to hide all the Nexus page while you're doing this (use the 'Updating the mod page' reason).
+On the Nexus site for each game:
 * Update the version number.
 * Update the Skyrim/Oblivion/etc. Nexus description pages to list the new version (easiest to Ctrl+F for the old version).
 * Upload each of the generated packages. The build scripts should already name these correctly, but
