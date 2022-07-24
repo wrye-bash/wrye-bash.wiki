@@ -80,7 +80,7 @@ Now we need to tag the release in the repository. It's easiest to do this at the
 * Click the "Draft a new release button". For the tag version field, use the format `v<version>`, like all the other tags. **Make sure that the target is the `master` branch.** For the release title, use `Wrye Bash v<version>`. 
 * In the description box use the markdown (`.md`) changelog from dev-tools (the list of closed issues)
 * Drag 'n' drop the 3 packages you generated into the box where it says to. Wait until all 3 packages are listed.
-* Click the "Publish release" button. The page will refresh - copy the URL.
+* Click the "Publish release" button.
 
 
 ### 8. Update the Nexus
