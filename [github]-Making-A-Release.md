@@ -104,3 +104,9 @@ On the Nexus site for each game:
   * Edit the post in the `#release-builds` channel, then select and copy it, and finally delete it.
   * Now, make a new post with the version edited. We do this so that the channel will show up as
     having a new message (= a new version).
+  * Probably also a good idea to post a message in `#announcements` - just see some of the previous
+    announcements in there.
+
+* Reddit (optional)
+  * If you don't want to bother with this, I totally understand 😅
+  * If you do, just post the same highlights you'd post to the `#announcements` channel to /r/skyrimmods.
