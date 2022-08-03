@@ -131,17 +131,19 @@ The classes all have a prefix to separate them into three categories:
 Its current layout is:
 
 ```
-__init__.py          : the central import point, *only* import from here
-advanced_elements.py : complex Mel* classes, often involve conditional loading
-basic_elements.py    : houses most of the Mel* classes
-common_records.py    : Mre* classes and base classes for commonly used record types
-common_subrecords.py : Mel* classes that define commonly used subrecords
-mod_io.py            : low-level classes for reading bytes
-record_groups.py     : houses all Mob* classes
-record_structs.py    : abstract base classes and APIs for representing records and
-                       subrecords in memory
-utils_constants.py   : misc stuff that didn't fit elsewhere/needs to be imported
-                       everywhere in brec
+__init__.py           : the central import point, *only* import from here
+advanced_elements.py  : complex Mel* classes, often involve conditional loading
+basic_elements.py     : houses most of the Mel* classes
+common_records.py     : Mre* classes and base classes for commonly used record types
+common_subrecords.py  : Mel* classes that define commonly used subrecords
+complex_subredords.py : very complex subrecord definitions that need custom code to
+                        handle (e.g. NVNM or VMAD)
+mod_io.py             : low-level classes for reading bytes
+record_groups.py      : houses all Mob* classes
+record_structs.py     : abstract base classes and APIs for representing records and
+                        subrecords in memory
+utils_constants.py    : misc stuff that didn't fit elsewhere/needs to be imported
+                        everywhere in brec
 ```
 
 ### env package
