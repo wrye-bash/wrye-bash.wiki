@@ -64,8 +64,11 @@ I'll use Python 3's built in `venv` for this, but VS Code supports others as wel
    `> Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`
 
 #### Install dependencies:
-1. Run `> py -m pip install -r requirements.txt`.  Or if you want to skip out on some of the packages that are only needed for building releases, you can open the requirements file and install each one manually.
-2. Since I'm running on Python 3.10 which has no official wxPython builds yet (and the nightly snapshots are incompatible with our codebase), you can get a working wheel from [here](https://gist.github.com/oleksis/8637f096b97e18e00786e46465e97b34).
+Run
+
+`> py -m pip install -r requirements.txt`
+
+Or if you want to skip out on some of the packages that are only needed for building releases, you can open the requirements file and install each one manually.
 
 
 #### Configure tests:
