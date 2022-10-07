@@ -30,7 +30,7 @@ Organized by category and topic - recommended to read each section from top to b
         *   **[[dev] Parent call tracing](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Parent-call-tracing)** - Helpful recipe for figuring out where profiled calls are coming from
     *   **Game-Specific Info:**
         *   **[[dev] Distant LOD](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Distant-LOD)** - Distant LOD for Oblivion
-        *   **[[dev] Microsoft Store Games](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Microsoft-Store-Games)** - Everything we know about Windows Store versions of games.
+        *   **[[dev] Microsoft Store Games (Legacy)](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Microsoft-Store-Games-(Legacy))** - Everything we know about legacy Windows Store versions of games.
     *   **The `gui` API**
         *   **[[dev] High DPI](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-High-DPI)** - Intro to and guidelines for high DPI in Wrye Bash
     *   **Guidelines:**
