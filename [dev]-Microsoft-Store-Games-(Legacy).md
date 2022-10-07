@@ -1,3 +1,5 @@
+## WARNING: This is now mostly obsolete. Microsoft have changed how new installations of these games work. We still support this method for existing installations though, so the information may still be useful.
+
 Detecting games that are installed via the Microsoft Store is much more complicated than usual games, due to the way Windows stores them on your hard-drive.
 > Note there are varying names given to this platform, all or some might be used by different authors: Windows Store, Microsoft Store, and Game Pass.
 
