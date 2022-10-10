@@ -4,9 +4,9 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 
 * Follow [PEP 8](http://legacy.python.org/dev/peps/pep-0008/),
  readability counts.
-* Wrap your code: new code should conform to the PEP8 79 characters
+  * Wrap your code: new code should conform to the PEP8 79 characters
  rule - [discussion](https://github.com/wrye-bash/wrye-bash/issues/74).
-* Whitespace: do not follow PEP8 two newlines between classes guideline - _one_ newline
+  * Whitespace: do not follow PEP8 two newlines between classes guideline - _one_ newline
  (existing convention + we really can't make the files even bigger).
  _Do follow PEP8_ on the rest on newlines (including avoiding them as hell).
  If you miss blank lines, time to consider helper methods. All files should end in
@@ -21,12 +21,13 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 * **Never** name something the same as a builtin.
 * `_` is reserved for the translation function - do *not* use it for iteration
   variables, that will blow up!
-* Write Python 3 compatible code if possible.
 * All Python files shebangs should be universally portable.
   Use this: `#!/usr/bin/env python`.
 * Prefer single quotes for strings, except when the string contains single quotes.
 * Inner functions must start with an underscore.
-* Type hints: use them where it doesn't make the code less readable.  See the [wiki page](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Type-hints) for more information, policy on them is not set yet.
+* Type hints: use them where it doesn't make the code less readable.  See the
+[wiki page](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Type-hints) for more information,
+policy on them is not set yet.
 
 Note on `globals()` and co: _forbidden_. Used in places in the code (most
  notably in the patcher dialog and in setting the game) but this is not to be imitated
@@ -34,10 +35,10 @@ and actually those uses must be revisited.
 
 Variable naming: do _not_ name your local variable (or even worse, a class attribute)
 _data, items_ or, for heaven's sake, _list_. If in doubt do a search - if your newly
-named variable has some 100 occurrences you are doing it wrong. There are a couple
-thousand occurrences of the word _data_ and half a thousand _items_ in the code. Always
-choose a descriptive name for your variable/attribute (data ? items ?) and **never** a
-python builtin/method.
+named variable has some 100 occurrences use a more special name - except if this is a
+standard convention in existing code. Always choose a descriptive name for your
+variable/attribute (there ~~are~~ were a couple of thousand occurrences of the
+word _data_ and half a thousand _items_ in the code) and **never** a python builtin/method.
 If possible, try to come up with completely unique names - but *never* sacrifice
 readability just for that!
 
@@ -102,14 +103,15 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     rfid_? # use only in iter_present_records loops
     debug # reserved for eventual better logging
     inst # reserved for Installer instances
+    _?rid # used in iterations of getActiveData
 
 ### PEP8 naming
 
-Currently, Bash uses mixed style - for the greater part the APIs I introduced in 306 and
-the code I write to these APIs use pep8_style while older code traditionalBashStyle.
-I did it this way cause initially I just mimicked the coding style of surrounding code but
-as the APIs matured I started using new_style. This gives an historical perspective which,
-trust me, helps in groking the code. Camel case regions is code which is not (heavily) rewritten
+Currently, Bash uses mixed style - for the greater part the APIs introduced in 306 and
+the code we write to these APIs use pep8_style while older code traditionalBashStyle.
+We did it this way cause initially we just mimicked the coding style of surrounding code but
+as the APIs matured we started using new_style. This gives a historical perspective which,
+trust me, helps in groking the code. Camel case regions are code that is not (heavily) rewritten
 and should probably be revisited.
 Another issue is wx - MethodsAreLikeThis - so one part of Bash should/can _not_ be PEP8'd anyway.
 Bottom line:
@@ -123,7 +125,7 @@ PEP8 warnings currently emitted, but most importantly due to wx. The end goal (i
 is to be able to judge by the CodeStyle of methods alone if the code at hand is directly or indirectly
 wx bound or pure Python.
 
-2018-11-28: Holy cow - what I intended doing is discussed by Joel Spolsky in
+2018-11-28: Holy cow - what I intended to do is discussed by Joel Spolsky in
 [Making Wrong Code Look Wrong](https://www.joelonsoftware.com/2005/05/11/making-wrong-code-look-wrong/):
 
 > This is the real art: making robust code by literally inventing conventions that make
@@ -147,7 +149,7 @@ Except if the method parameter is indeed only used inside the class, which may b
 
 Do _not_ base your control flow on exceptions. [Google c++ style guide](https://google.github.io/styleguide/cppguide.html#Exceptions)
 forbids exceptions - in python we can't quite, but certainly avoid them in your
-methods. Exception throwing methods are difficult to reason about - unfortunately,
+methods. Exception-throwing methods are difficult to reason about - unfortunately,
 unlike Java's, Python's exceptions are not required to be caught or declared in the method signature leading to even more
 confusion - as a lot of methods (including some std ones) throw undocumented exceptions (things are fixed in py3).
 
