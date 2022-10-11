@@ -103,7 +103,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     rfid_? # use only in iter_present_records loops
     debug # reserved for eventual better logging
     inst # reserved for Installer instances
-    _?rid # used in iterations of getActiveData
+    _?rid # used in iterations of getActiveRecords
 
 ### PEP8 naming
 
