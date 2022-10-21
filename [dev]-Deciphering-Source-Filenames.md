@@ -175,6 +175,7 @@ game for `{game_name}`):
 
 ```
 __init__.py           : GameInfo, base class that provides common defaults
+egs_game.py           : EGSMixin, provides defaults for EGS games
 gog_game.py           : GOGMixin, provides defaults for GOG games
 patch_game.py         : PatchGame, subclass of GameInfo for BP games, stores patcher info
 windows_store_game.py : WindowsStoreMixin, provides defaults for WS games
