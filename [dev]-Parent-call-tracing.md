@@ -57,7 +57,15 @@ many are coming from where, this minor variation is useful:
          return os.path.isfile(self._s)
 ```
 
-Use as before, but once done, `pprint` the contents of _parent_counter.
+Use as before, but once done, `pprint` the contents of _parent_counter:
+
+```
+Counter({'E:\\Infernio\\Desktop\\Programming\\wrye-bash\\Mopy\\bash\\load_order.py:104(__init__)': 144537,
+         'E:\\Infernio\\Desktop\\Programming\\wrye-bash\\Mopy\\bash\\load_order.py:109(<dictcomp>)': 144537,
+         'E:\\Infernio\\Desktop\\Programming\\wrye-bash\\Mopy\\bash\\bolt.py:633(forward_compat_path_to_fn_list)': 133558,
+         'E:\\Infernio\\Desktop\\Programming\\wrye-bash\\Mopy\\bash\\load_order.py:112(__init__)': 133558,
+         'E:\\Infernio\\Desktop\\Programming\\wrye-bash\\Mopy\\bash\\load_order.py:113(<dictcomp>)': 133558})
+```
 
 Copy-pastable version:
 
