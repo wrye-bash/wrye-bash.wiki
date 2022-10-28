@@ -38,3 +38,37 @@ if self._is_on:
         self._parent_cache.add(calling_loc)
         deprint(f'Called from {calling_loc}')
 ```
+
+## Counter Version
+
+When you want to know not just where the calls are coming from, but how
+many are coming from where, this minor variation is useful:
+
+```diff
++    _parent_counter = collections.Counter()
++    _is_on = False
+    def isfile(self):
++        if self._is_on:
++            parent_frame = sys._getframe(1)
++            code_obj = parent_frame.f_code
++            calling_loc = f'{code_obj.co_filename}:{parent_frame.f_lineno}' \
++                          f'({code_obj.co_name})'
++            self._parent_counter[calling_loc] += 1
+         return os.path.isfile(self._s)
+```
+
+Use as before, but once done, `pprint` the contents of _parent_counter.
+
+Copy-pastable version:
+
+```python
+_parent_counter = collections.Counter()
+_is_on = False
+
+if self._is_on:
+    parent_frame = sys._getframe(1)
+    code_obj = parent_frame.f_code
+    calling_loc = f'{code_obj.co_filename}:{parent_frame.f_lineno}' \
+                  f'({code_obj.co_name})'
+    self._parent_counter[calling_loc] += 1
+```
