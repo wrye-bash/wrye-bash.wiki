@@ -2,16 +2,20 @@ It can be really annoying to figure out where some mysterious calls found via [p
 Something like this helps:
 ```diff
 +    _parent_cache = set()
++    _is_on = False
      def isfile(self):
-+        parent_frame = sys._getframe(1)
-+        code_obj = parent_frame.f_code
-+        calling_loc = f'{code_obj.co_filename}:{parent_frame.f_lineno}' \
-+                      f'({code_obj.co_name})'
-+        if calling_loc not in self._parent_cache:
-+            self._parent_cache.add(calling_loc)
-+            deprint(f'Called from {calling_loc}')
++        if self._is_on:
++            parent_frame = sys._getframe(1)
++            code_obj = parent_frame.f_code
++            calling_loc = f'{code_obj.co_filename}:{parent_frame.f_lineno}' \
++                          f'({code_obj.co_name})'
++            if calling_loc not in self._parent_cache:
++                self._parent_cache.add(calling_loc)
++                deprint(f'Called from {calling_loc}')
          return os.path.isfile(self._s)
 ```
+
+Change `_is_on` to True once you want to start monitoring, change it to False once you're done.
 
 Output looks like this:
 ```
@@ -23,12 +27,14 @@ Copy-pastable version:
 
 ```python
 _parent_cache = set()
+_is_on = False
 
-parent_frame = sys._getframe(1)
-code_obj = parent_frame.f_code
-calling_loc = f'{code_obj.co_filename}:{parent_frame.f_lineno}' \
-              f'({code_obj.co_name})'
-if calling_loc not in self._parent_cache:
-    self._parent_cache.add(calling_loc)
-    deprint(f'Called from {calling_loc}')
+if self._is_on:
+    parent_frame = sys._getframe(1)
+    code_obj = parent_frame.f_code
+    calling_loc = f'{code_obj.co_filename}:{parent_frame.f_lineno}' \
+                  f'({code_obj.co_name})'
+    if calling_loc not in self._parent_cache:
+        self._parent_cache.add(calling_loc)
+        deprint(f'Called from {calling_loc}')
 ```
