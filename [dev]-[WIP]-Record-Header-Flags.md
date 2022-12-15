@@ -41,8 +41,9 @@ Resources:
 | 18  | 0x00040000 | All       | Compressed        |
 | 19  | 0x00080000 | CELL?, WRLD? | Can't wait        | CELL, WRLD in TES5
 
-# (TES5) Skyrim
+# (TES5) Skyrim LE and SE
 
+- Came out after FO3, shares much in common with it (based on FO3?)
 - PXXX is shorthand for placed object types: PARW, PBAR, PBEA, PCON, PFLA, PGRE, PHZD, PMIS
 - General header flag comments: [xEdit][TES5.HeaderFlags]
 
@@ -127,8 +128,9 @@ Resources:
 | 31  | 0x80000000 | [REFR][TES5.REFR] | Multi bound       |
 |     |            | [NAVM][TES5.NAVM] | NavMesh gen cell  |
 
-# FO3 (Fallout 3)
+# (FO3) Fallout 3
 
+- Game is based on TES4, but came before Skyrim and shares a lot in common with Skyrim
 - General header flags in [xEdit][FO3.HeaderFlags]
 
 | Bit | Hex        | Record(s) | Description       | Notes |
@@ -182,7 +184,107 @@ Resources:
 | 30  | 0x40000000 | ?         | NavMesh ground    | see TES5
 | 31  | 0x80000000 | ?         | Multibound        | see TES5
 
+# (FO4) Fallout 4
+
+- Game is based on TES5
+- PXXX is shorthand for placed object types: PARW, PBAR, PBEA, PCON, PFLA, PGRE, PHZD, PMIS
+- General header flag comments: [xEdit][FO4.HeaderFlags]
+
+| Bit | Hex        | Record(s)        | Description       | Notes |
+| --- | ---------- | ---------------- | ----------------- | ----- |
+| 0   | 0x00000001 | [TES4][FO4.TES4] | ESM flag
+| 1   | 0x00000002 |
+| 2   | 0x00000004 | [ACTI][FO4.ACTI] | Never fades
+|     |            | [AMMO][FO4.AMMO], [ARMO][FO4.ARMO], [EYES][FO4.EYES], [HDPT][FO4.HDPT], [PERK][FO4.PERK], [CLFM][FO4.CLFM] | Not playable
+|     |            | [FURN][FO4.FURN] | Has container
+|     |            | [REFR][FO4.REFR] | Minimal use door | REFR to DOOR
+|     |            | [STAT][FO4.STAT] | Heading marker
+| 3   | 0x00000008 |
+| 4   | 0x00000010 | [ACTI][FO4.ACTI], [DOOR][FO4.DOOR], [STAT][FO4.STAT] | Non occluder
+|     |            | [FURN][FO4.FURN] | ?
+|     |            | [REFR][FO4.REFR] | Ground piece    | REFR to non- DOOR, LIGH, ADDN
+|     |            | [TES4][FO4.TES4] | Optimized       | Editor only?
+| 5   | 0x00000020 |
+| 6   | 0x00000040 | [ARMO][FO4.ARMO] | Shield
+|     |            | [ARMA][FO4.ARMA] | No underarmor scaling
+|     |            | [GLOB][FO4.GLOB] | Constant
+|     |            | [INFO][FO4.INFO] | Info group
+|     |            | [REFR][FO4.REFR] | Hidden from local map | REFR to DOOR
+|     |            | [REGN][FO4.REGN] | Border region
+|     |            | [STAT][FO4.STAT] | Has tree LOD | Comment in xEdit code makes this seem unsure
+| 7   | 0x00000080 | [PXXX][FO4.PXXX] | Turn off fire
+|     |            | [CELL][FO4.CELL] | No pre vis
+|     |            | [FURN][FO4.FURN] | Is perch
+|     |            | [INFO][FO4.INFO] | Exclude from export
+|     |            | [STAT][FO4.STAT] | Add-on LOD object
+|     |            | [TES4][FO4.TES4] | Localized
+| 8   | 0x00000100 | [ACTI][FO4.ACTI], [MSTT][FO4.MSTT] | Must update anims
+|     |            | [REFR][FO4.REFR] | LOD respects enable state | REFR to non- CONT, TERM, DOOR, LIGH, MSTT, ADDN, ALCH, BOOK, SCRL, AMMO, ARMO, INGR, KEYM, MISC, FURN, WEAP
+|     |            | [REFR][FO4.REFR] | Inaccessible | REFR to DOOR
+|     |            | [REFR][FO4.REFR] | Dosn't light water | REFR to LIGH 
+| 9   | 0x00000200 | [ACHR][FO4.ACHR] | Starts dead
+|     |            | [ACTI][FO4.ACTI], [TACT][FO4.TACT], [MSTT][FO4.MSTT], [REFR][FO4.REFR], [STAT][FO4.STAT] | Hidden from local map | REFR to ACTI, STAT, SCOL, TREE
+|     |            | [ANIO][FO4.ANIO], [ARMA][FO4.ARMA] | ?
+|     |            | [REFR][FO4.REFR] | Casts shadows | REFR to LIGH
+|     |            | [REFR][FO4.REFR] | Motion blur | MSTT
+|     |            | [TES4][FO4.TES4] | ESL flag
+| 10  | 0x00000400 | [ACHR][FO4.ACHR], [PXXX][FO4.PXXX], [CELL][FO4.CELL], [REFR][FO4.REFR] | Persistent
+|     |            | [ACTI][FO4.ACTI], [STAT][FO4.STAT] | Headtracking marker
+|     |            | [ARMO][FO4.ARMO] | ?
+|     |            | [LSCR][FO4.LSCR] | Displays in main menu
+| 11  | 0x00000800 | [ACHR][FO4.ACHR], [PXXX][FO4.PXXX], [REFR][FO4.REFR] | Initially disabled
+|     |            | [ACTI][FO4.ACTI], [MSTT][FO4.MSTT], [STAT][FO4.STAT] | Use as platform
+|     |            | [LCTN][FO4.LCTN] | Interior CELLs use Ref location for world map player marker
+|     |            | [KEYM][FO4.KEYM], [MISC][FO4.MISC] | Calc value from components
+| 12  | 0x00001000 |
+| 13  | 0x00002000 | [ACHR][FO4.ACHR] | Starts unconscious
+|     |            | [ACTI][FO4.ACTI], [MSTT][FO4.MSTT], [KEYM][FO4.KEYM], [MISC][FO4.MISC], [STAT][FO4.STAT] | Pack-in use only
+|     |            | [FURN][FO4.FURN] | ?
+|     |            | [INFO][FO4.INFO] | Actor changed
+| 14  | 0x00004000 | [LCTN][FO4.LCTN], [QUST][FO4.QUST] | Partial form | Allows to inherit some subrecords from its master
+| 15  | 0x00008000 | [ACTI][FO4.ACTI], [CONT][FO4.CONT], [DOOR][FO4.DOOR], [FURN][FO4.FURN], [MSTT][FO4.MSTT], [REFR][FO4.REFR], [STAT][FO4.STAT] | Has distant LOD | REFR to ACTI, STAT, SCOL, TREE
+|     |            | [ARMO][FO4.ARMO] | ?
+|     |            | [AACT][FO4.AACT] | Restricted
+|     |            | [LSCR][FO4.LSCR] | No rotation
+| 16  | 0x00010000 | [ACTI][FO4.ACTI], [TACT][FO4.TACT], [CONT][FO4.CONT], [DOOR][FO4.DOOR], [FURN][FO4.FURN], [MSTT][FO4.MSTT], [LIGH][FO4.LIGH] | Random animation start
+|     |            | [REFR][FO4.REFR] | Is full LOD | REFR to non-LIGH
+| 17  | 0x00020000 | [ACTI][FO4.ACTI] | Dangerous
+|     |            | [TACT][FO4.TACT] | Radio station
+|     |            | [CELL][FO4.CELL] | Off limits
+|     |            | [LIGH][FO4.LIGH] | ?
+|     |            | [STAT][FO4.STAT] | Uses HD LOD texture
+| 18  | 0x00040000 | All?             | Compressed
+| 19  | 0x00080000 | [CELL][FO4.CELL] | Can't wait
+|     |            | [CSTY][FO4.CSTY] | Allow dual wielding
+|     |            | [MSTT][FO4.MSTT], [STAT][FO4.STAT] | Has currents
+|     |            | [RACE][FO4.RACE] | ?
+| 20  | 0x00100000 | [ACTI][FO4.ACTI] | Ignore object interaction
+| 21  | 0x00200000 |
+| 22  | 0x00400000 |
+| 23  | 0x00800000 | [ACTI][FO4.ACTI], [DOOR][FO4.DOOR], [FURN][FO4.FURN], [STAT][FO4.STAT] | Is marker
+| 24  | 0x01000000 |
+| 25  | 0x02000000 | [ACHR][FO4.ACHR], [REFR][FO4.REFR] | No AI acquire | REFR to CONT, TERM, LIGH, ALCH, BOOK, SCRL, AMMO, ARMO, INGR, KEYM, MISC, FURN, WEAP
+|     |            | [ACTI][FO4.ACTI], [CONT][FO4.CONT], [MSTT][FO4.MSTT], [LIGH][FO4.LIGH], [STAT][FO4.STAT] | Obstacle
+|     |            | [FURN][FO4.FURN] | Power armor
+| 26  | 0x04000000 | [ACTI][FO4.ACTI], [CONT][FO4.CONT], [MSTT][FO4.MSTT], [REFR][FO4.REFR], [STAT][FO4.STAT] | NavMesh filter | REFR to non- LIGH, ADDN, ALCH, BOOK, SCRL, AMMO, ARMO, INGR, KEYM, MISC, FURN, WEAP
+|     |            | [NAVM][FO4.NAVM] | Auto generate
+| 27  | 0x08000000 | [ACTI][FO4.ACTI], [CONT][FO4.CONT], [MSTT][FO4.MSTT], [REFR][FO4.REFR], [STAT][FO4.STAT] | NavMesh bounding box | REFR to non- LIGH, ADDN, ALCH, BOOK, SCRL, AMMO, ARMO, INGR, KEYM, MISC, FURN, WEAP
+| 28  | 0x10000000 | [PXXX][FO4.PXXX], [REFR][FO4.REFR] | Reflected by auto water | REFR to non- CONT, TERM, DOOR
+|     |            | [FURN][FO4.FURN] | Must exit to talk
+|     |            | [LIGH][FO4.LIGH] | Portal-strict
+|     |            | [STAT][FO4.STAT] | Show in world map | Sky CELL only
+| 29  | 0x20000000 | [ACHR][FO4.ACHR], [PXXX][FO4.PXXX], [REFR][FO4.REFR] | Don't Havok settle | REFR to ACTI, STAT, SCOL, TREE, CONT, TERM, DOOR, LIGH, MSTT, ADDN, ALCH, BOOK, SCRL, AMMO, ARMO, INGR, KEYM, MISC, FURN, WEAP
+|     |            | [ACTI][FO4.ACTI], [FURN][FO4.FURN], [IDLM][FO4.IDLM] | Child can use
+|     |            | [NPC_][FO4.NPC_] | Bleedout override
+| 30  | 0x40000000 | [ACTI][FO4.ACTI], [CONT][FO4.CONT], [MSTT][FO4.MSTT], [REFR][FO4.REFR], [STAT][FO4.STAT] | NavMesh ground | REFR to non- ACTI, STAT, SCOL, TREE, DOOR, LIGH, MSTT, ADDN, ALCH, BOOK, SCRL, AMMO, ARMO, INGR, KEYM, FURN, WEAP
+|     |            | [ARMA][FO4.ARMA] | Hi-res 1st person only
+|     |            | [PXXX][FO4.PXXX], [REFR][FO4.REFR] | No respawn | REFR to ACTI, STAT, SCOL, TREE, DOOR, LIGH, MSTT, ALCH, BOOK, SCRL, AMMO, ARMO, INGR, KEYM, MISC, FURN, WEAP
+| 31  | 0x80000000 | [REFR][FO4.REFR] | Multibound
+
+
+
 [comment]: # (Reference links for better markdown formatting)
+
 
 [TES4.HeaderFlags]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES4.pas#L1808
 
@@ -227,3 +329,40 @@ Resources:
 [TES5.WRLD]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas#L13326
 
 [FO3.HeaderFlags]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO3.pas#L3958
+
+[FO4.HeaderFlags]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L6506
+[FO4.TES4]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L15933
+[FO4.AACT]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L10765
+[FO4.ACHR]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L8035
+[FO4.ACTI]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L9314
+[FO4.AMMO]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L9449
+[FO4.ANIO]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L9484
+[FO4.ARMA]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L9550
+[FO4.ARMO]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L9493
+[FO4.CELL]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L9722
+[FO4.CLFM]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L13270
+[FO4.CONT]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L9928
+[FO4.CSTY]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L10012
+[FO4.DOOR]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L10248
+[FO4.EYES]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L10558
+[FO4.FURN]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L10646
+[FO4.GLOB]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L10718
+[FO4.HDPT]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L10799
+[FO4.IDLM]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L10884
+[FO4.INFO]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L13371
+[FO4.KEYM]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L13515
+[FO4.LCTN]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L11850
+[FO4.LIGH]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L13571
+[FO4.LSCR]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L13644
+[FO4.MISC]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L13928
+[FO4.MSTT]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L10853
+[FO4.NAVM]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L11050
+[FO4.NPC_]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L13987
+[FO4.PERK]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L11498
+[FO4.PXXX]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L9638
+[FO4.QUST]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L14560
+[FO4.RACE]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L14882
+[FO4.REFR]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L15176
+[FO4.REGN]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L15668
+[FO4.STAT]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L15867
+[FO4.TACT]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L9379
