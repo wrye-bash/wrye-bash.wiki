@@ -56,6 +56,7 @@ Organized by category and topic - recommended to read each section from top to b
         *   **[[dev] CBash vs PBash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-CBash-vs-PBash)** - A short overview of PBash and CBash differences - **purely historical, CBash has been removed**
     *   **Records:**
         *   **[[dev] Plugin Format Introduction](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Plugin-Format-Introduction)** - Overview of the binary format used by Bethesda's plugin files
+        *   **[[dev] [WIP] Record Header Flags](/wrye-bash/wrye-bash/wiki/$5Bdev%5D-%5BWIP%5D-Record-Header-Flags)** - Compendium of all possible record header flags.
 *   **git: Tips and Tricks for Git**
     *   **[[git] Tips](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Tips)** - General tips about anything and everything
     *   **[[git] Using rebase to squash oops commits before pushing](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Using-rebase-to-squash-oops-commits-before-pushing)** - Don't push a ton of fixup commits, follow this guide instead
