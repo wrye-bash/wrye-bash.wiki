@@ -128,9 +128,10 @@ Resources:
 | 31  | 0x80000000 | [REFR][TES5.REFR] | Multi bound       |
 |     |            | [NAVM][TES5.NAVM] | NavMesh gen cell  |
 
-# (FO3) Fallout 3
+# (FO3, FNV) Fallout 3 and Fallout: New Vegas
 
 - Game is based on TES4, but came before Skyrim and shares a lot in common with Skyrim
+- Fallout: New Vegas is directly based on FO3
 - General header flags in [xEdit][FO3.HeaderFlags]
 
 | Bit | Hex        | Record(s) | Description       | Notes |
@@ -147,6 +148,7 @@ Resources:
 |     |            | ?         | Has tree LOD      | ACTI? STAT? (see TES5)
 |     |            | GLOB?     | Constant          | see TES5
 |     |            | REFR?     | Hidden from local map | REFR to DOOR? (see TES5)
+|     |            | TES4      | Plugin endian     | **FNV Only** - does FNV allow different endian-ness in its plugins?
 | 7   | 0x00000080 | ?         | Turn off fire     | Placed object type? (see TES5)
 | 8   | 0x00000100 | REFR?     | Inaccessible      | REFR to DOOR? (see TES5)
 | 9   | 0x00000200 | REFR?     | Casts shadows     | REFR to LIGH? (see TES5)
