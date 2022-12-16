@@ -2,13 +2,13 @@ WIP Trying to consolidate all the information on record header flags, since it's
 
 Resources:
 - [UESP](https://en.uesp.net/wiki/Oblivion_Mod:Mod_File_Format#Records) - minimal information, superseded by below references
-- xEdit:
-  - [TES4][TES4.HeaderFlags] - reviewed
-  - [TES5](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas) - reviewed: *many* locations, search for "wbRecordFlags" to find them all.
-  - [FO3](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO3.pas) - reviewed
-  - [FO4](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas) - haven't reviewed yet
-  - [FNV](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFNV.pas) - haven't reviewed yet
- - Wrye Bash: [All Flags](https://github.com/wrye-bash/wrye-bash/blob/c79c03a3955c4f91aa79c0c50b3eafefc70169a0/Mopy/bash/brec/record_structs.py#L282) (many comments appear to be pulled from xEdit comments).
+- xEdit: Search for `wbRecordFlags` to find all usages
+  - [TES4][TES4.HeaderFlags]
+  - [TES5](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas)
+  - [FO3](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO3.pas)
+  - [FO4](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas)
+  - [FNV](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFNV.pas)
+ - Wrye Bash: [All Flags][WB.HeaderFlags] - many comments appear to be pulled from xEdit comments, although there is more information with reguards to FNV here.
 
 # (TES4) Oblivion
 
@@ -131,60 +131,73 @@ Resources:
 # (FO3, FNV) Fallout 3 and Fallout: New Vegas
 
 - Game is based on TES4, but came before Skyrim and shares a lot in common with Skyrim
+- Also note, a lot of the "FNV Only?" comments are due to these flags showing up in xEdit's FO3 definitions, but showing up in Wrye Bash's as `{FNV}`.
 - Fallout: New Vegas is directly based on FO3
-- General header flags in [xEdit][FO3.HeaderFlags]
+- General header flags in [xEdit - FO3][FO3.HeaderFlags], [xEdit - FNV][FNV.HeaderFlags]
 
 | Bit | Hex        | Record(s) | Description       | Notes |
 | --- | ---------- | --------- | ----------------- | ----- |
 | 0   | 0x00000001 | TES4      | ESM flag
 | 1   | 0x00000002
 | 2   | 0x00000004 | TES4      | Plugin selected   | Editor only
+|     |            | [ARMO][WB.HeaderFlags] | Not playable | **FNV Only**?
 | 3   | 0x00000008 | TES4      | Plugin active     | Editor only
 |     |            | ?         | Form cannot be saved | Runtime only - related to saves records?
 | 4   | 0x00000010 | TES4      | Plugin cannot be active or selected | Editor only
 |     |            | ?         | Form initialized  | Runtime only - related to loading records from saves?
 | 5   | 0x00000020 | All?      | Deleted
-| 6   | 0x00000040 | REGN?     | Border region     | see TES5
-|     |            | ?         | Has tree LOD      | ACTI? STAT? (see TES5)
+| 6   | 0x00000040 | [REGN][WB.HeaderFlags]     | Border region     |
+|     |            | [ACTI][WB.HeaderFlags], [STAT][WB.HeaderFlags] | Has tree LOD | Definitely in FNV. In FO3? See also TES5
 |     |            | GLOB?     | Constant          | see TES5
-|     |            | REFR?     | Hidden from local map | REFR to DOOR? (see TES5)
+|     |            | [REFR][WB.HeaderFlags]?     | Hidden from local map | REFR to DOOR? (see TES5)
 |     |            | TES4      | Plugin endian     | **FNV Only** - does FNV allow different endian-ness in its plugins?
 | 7   | 0x00000080 | ?         | Turn off fire     | Placed object type? (see TES5)
-| 8   | 0x00000100 | REFR?     | Inaccessible      | REFR to DOOR? (see TES5)
-| 9   | 0x00000200 | REFR?     | Casts shadows     | REFR to LIGH? (see TES5)
-|     |            | REFR?     | On local map      | Should this be **Hidden** from local map? REFR to ???? (see TES5)
-|     |            | REFR?     | Motion blur       | REFR to ???? (see TES5)
+|     |            | [STAT][WB.HeaderFlags] | Add-on LOD object | **FNV Only**
+| 8   | 0x00000100 | [REFR][WB.HeaderFlags]?| Inaccessible      | REFR to DOOR? (see TES5)
+|     |            | [ACTI][WB.HeaderFlags] | Must update anims | **FNV Only**
+|     |            | [REFR][WB.HeaderFlags] | Doesn't light water | REFR to LIGH (see TES5)
+| 9   | 0x00000200 | [REFR][WB.HeaderFlags]?     | Casts shadows     | REFR to LIGH? (see TES5)
+|     |            | [REFR][WB.HeaderFlags] | Motion blur       | REFR to ???? (see TES5)
+|     |            | [REFR][WB.HeaderFlags] | Casts shadows     | REFR to ???? (see TES5)
+|     |            | [ACTI][WB.HeaderFlags] | Hidden from local map | **FNV Only**? Note xEdit doesn't have "Hidden" in the description, but that's inconsistent with other games, see TES5, FO4
 | 10  | 0x00000400 | ?         | Quest Item
 |     |            | REFR?, CELL| Persistent reference | see TES5
+|     |            | [LSCR][FNV.LSCR] | Show in main menu | FNV only
 | 11  | 0x00000800 | ?         | Initially disabled| see TES5 - Placed object and reference types?
 | 12  | 0x00001000 | ?         | Ignored
-| 13  | 0x00002000 | ?         | No voice filter
-| 14  | 0x00004000 | ?         | Cannot save       | Runtime only
-| 15  | 0x00008000 | ?         | Visible when distant | aka Has distant LOD
-| 16  | 0x00010000 | ?         | Random animation start | see TES5
-|     |            | ?         | High priority LOD
-| 17  | 0x00020000 | ?         | Dangerous
+| 13  | 0x00002000 | ?         | No voice filter | **FNV Only**?
+| 14  | 0x00004000 | [STAT][WB.RecordFlags] | Cannot save       | Runtime only, **FNV Only**?
+| 15  | 0x00008000 | [STAT][WB.RecordFlags], others? | Visible when distant | aka Has distant LOD
+| 16  | 0x00010000 | [ACTI][WB.HeaderFlags] | Random animation start | see TES5 (**FNV Only**?)
+|     |            | [REFR][WB.HeaderFlags]? | High priority LOD | REFR to non-LIGH? Same as "Is full LOD" in FO4?
+|     |            | [REFR][WB.HeaderFlags]? | Never fades | REFR to LIGH? see TES5
+| 17  | 0x00020000 | [ACTI][WB.HeaderFlags] | Dangerous | **FNV Only**?
 |     |            | CELL?     | Off limits        | Interior CELL
-|     |            | TACT?     | Radio station     | See TES5
+|     |            | [TACT][WB.HeaderFlags] | Radio station     | See TES5
+|     |            | [REFR][WB.HeaderFlags] | Doesn't light landscape | REFR to LIGH? see TES5
 | 18  | 0x00040000 | All       | Compressed
 | 19  | 0x00080000 | CELL? WRLD? | Can't wait      | See TES5
-|     |            | ?         | Platform specific texture
-|     |            | ?         | Dead              | Maybe ACRE/AHCR?
-| 20  | 0x00100000 |
+|     |            | [STAT][WB.RecordFlags], ???? | Platform specific texture
+|     |            | [STAT][WB.RecordFlags]?, ???? | Dead              | Maybe ACRE/AHCR?
+|     |            | [STAT][WB.RecordFlags] | Has currents | **FNV Only**? (see also FO4)
+| 20  | 0x00100000 | [ACTI][WB.HeaderFlags] | Ignore object interaction | **FNV Only?**
 | 21  | 0x00200000 | ?         | Load started      | Runtime only? Set when beginning load from save
 | 22  | 0x00400000 |
-| 23  | 0x00800000 |
+| 23  | 0x00800000 | [ACTI][WB.HeaderFlags] | Is marker | **FNV Only**?
 | 24  | 0x01000000 | ?         | Destructible      | Runtime only
-| 25  | 0x02000000 | ?         | Obstacle          | see TES5
-|     |            | ?         | No AI acquire     | see TES5
-| 26  | 0x04000000 | ?         | NavMesh filter    | see TES5
-| 27  | 0x08000000 | ?         | NavMesh bounding box | see TES5
-| 28  | 0x10000000 | ?         | non Pipboy        |
-|     |            | ?         | Reflected by auto water | REFR? see TES5
-| 29  | 0x20000000 | ?         | Child can use     | see TES5
-|     |            | ?         | Refracted by auto water
-| 30  | 0x40000000 | ?         | NavMesh ground    | see TES5
-| 31  | 0x80000000 | ?         | Multibound        | see TES5
+| 25  | 0x02000000 | [ACTI][WB.HeaderFlags] | Obstacle  | see TES5, definitely in FNV:ACTI
+|     |            | [REFR][WB.HeaderFlags]?| No AI acquire     | see TES5, probably others
+| 26  | 0x04000000 | [ACTI][WB.HeaderFlags] | NavMesh filter    | see TES5, definitely in FNV:ACTI
+| 27  | 0x08000000 | [ACTI][WB.HeaderFlags] | NavMesh bounding box | see TES5, definitely in FNV:ACTI
+| 28  | 0x10000000 | [STAT][WB.HeaderFlags]? | non Pipboy        | Probably not STAT actually
+|     |            | [STAT][WB.HeaderFlags] | Show in world map | **FNV Only**? This is probably the right one, see FO4
+|     |            | [STAT][WB.HeaderFlags]?| Reflected by auto water | This is probably doesnt apply to STAT, see FO4 and TES5
+|     |            | [REFR][WB.HeaderFlags]?| Refracted by auto water | Probaly just *reflected* and, see above
+| 29  | 0x20000000 | [ACTI][WB.HeaderFlags] | Child can use     | see TES5, definitely in FNV:ACTI
+|     |            | [REFR][WB.HeaderFlags]?| Don't Havok settle | see FO4, possibly more records
+| 30  | 0x40000000 | [ACTI][WB.HeaderFlags] | NavMesh ground    | see TES5, definitely in FNV:ACTI
+|     |            | [REFR][WB.HeaderFlags]? | No respawn | see FO4
+| 31  | 0x80000000 | [REFR][WB.HeaderFlags]? | Multibound | see FO4
 
 # (FO4) Fallout 4
 
@@ -287,6 +300,7 @@ Resources:
 
 [comment]: # (Reference links for better markdown formatting)
 
+[WB.HeaderFlags]: https://github.com/wrye-bash/wrye-bash/blob/c79c03a3955c4f91aa79c0c50b3eafefc70169a0/Mopy/bash/brec/record_structs.py#L282
 
 [TES4.HeaderFlags]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES4.pas#L1808
 
@@ -368,3 +382,6 @@ Resources:
 [FO4.REGN]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L15668
 [FO4.STAT]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L15867
 [FO4.TACT]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas#L9379
+
+[FNV.HeaderFlags]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFNV.pas#L4163
+[FNV.LSCR]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFNV.pas#L8386
