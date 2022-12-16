@@ -77,13 +77,13 @@ Resources:
 | 9   | 0x00000200 | [ACTI][TES5.ACTI], [TACT][TES5.TACT], [MSTT][TES5.MSTT], [REFR][TES5.REFR], [STAT][TES5.STAT] | Hidden from local map | REFR to ACTI, STAT, TREE, FLOR
 |     |            | [REFR][TES5.REFR] | Casts shadows     | REFR to LIGH
 |     |            | [REFR][TES5.REFR] | Motion blur       | REFR to MSTT
-|     |            | [AHCR][TES5.AHCR] | Starts dead       |
+|     |            | [ACHR][TES5.ACHR] | Starts dead       |
 |     |            | [ANIO][TES5.ANIO] | Unknown 9         | always present in updated records, not in Skyrim.esm
 |     |            | [TES4][TES5.TES4] | ESL flag          | SSE only
 | 10  | 0x00000400 | [LSCR][TES5.LSCR] | Displays in main menu |
 |     |            | ?                 | Quest item        |
-|     |            | [AHCR][TES5.AHCR], [PXXX][TES5.PXXX], [CELL][TES5.CELL] | Persistent reference |
-| 11  | 0x00000800 | [AHCR][TES5.AHCR], [PXXX][TES5.PXXX], [REFR][TES5.REFR] | Initially disabled | 
+|     |            | [ACHR][TES5.ACHR], [PXXX][TES5.PXXX], [CELL][TES5.CELL] | Persistent reference |
+| 11  | 0x00000800 | [ACHR][TES5.ACHR], [PXXX][TES5.PXXX], [REFR][TES5.REFR] | Initially disabled | 
 |     |            | [STAT][TES5.STAT] | Unknown 11        | Present in Skyrim.esm but can't be set
 | 12  | 0x00001000 | ?                 | Ignored           |
 | 13  | 0x00002000 | [INFO][TES5.INFO] | Actor Changed     |
@@ -112,7 +112,7 @@ Resources:
 | 23  | 0x00800000 | [ACTI][TES5.ACTI], [DOOR][TES5.DOOR], [FURN][TES5.FURN], [STAT][TES5.STAT] | Is marker          |
 | 24  | 0x01000000 |                   |                   |
 | 25  | 0x02000000 | [ACTI][TES5.ACTI], [CONT][TES5.CONT], [MSTT][TES5.MSTT], [LIGH][TES5.LIGH], [STAT][TES5.STAT] | Obstacle           |
-|     |            | [REFR][TES5.REFR], [AHCR][TES5.AHCR] | No AI Acquire      | REFR to LIGH, ALCH, SCRL, AMMO, ARMO, INGR, KEYM, MISC, SLGM, WEAP
+|     |            | [REFR][TES5.REFR], [ACHR][TES5.ACHR] | No AI Acquire      | REFR to LIGH, ALCH, SCRL, AMMO, ARMO, INGR, KEYM, MISC, SLGM, WEAP
 | 26  | 0x04000000 | [ACTI][TES5.ACTI], [CONT][TES5.CONT], [MSTT][TES5.MSTT], [REFR][TES5.REFR], [STAT][TES5.STAT] | NavMesh filter     | REFR to non- LIGH, ADDN, ALCH, SCRL, AMMO, ARMO, INGR, KEYM, MISC, SLGM, WEAP
 |     |            | [NAVM][TES5.NAVM] | Auto generate     |
 | 27  | 0x08000000 | [ACTI][TES5.ACTI], [CONT][TES5.CONT], [MSTT][TES5.MSTT], [REFR][TES5.REFR], [STAT][TES5.STAT] | NavMesh bounding box | REFR to non- LIGH, ADDN, ALCH, SCRL, AMMO, ARMO, INGR, KEYM, MISC, SLGM, WEAP
@@ -120,7 +120,7 @@ Resources:
 |     |            | [FURN][TES5.FURN] | Must exit to talk | Talking furniture?
 |     |            | [PXXX][TES5.PXXX], [REFR][TES5.REFR] | Reflected by auto water |
 | 29  | 0x20000000 | [ACTI][TES5.ACTI], [FURN][TES5.FURN], [IDLM][TES5.IDLM] | Child can use      |
-|     |            | [REFR][TES5.REFR], [AHCR][TES5.AHCR], [PXXX][TES5.PXXX] | Don't Havok settle | REFR to ACTI, STAT, TREE, FLOR, CONT, DOOR, LIGH, MSTT, ADDN, ALCH, SCRL, AMMO, ARMO, INGR, KEYM, MISC, SLGM, WEAP
+|     |            | [REFR][TES5.REFR], [ACHR][TES5.ACHR], [PXXX][TES5.PXXX] | Don't Havok settle | REFR to ACTI, STAT, TREE, FLOR, CONT, DOOR, LIGH, MSTT, ADDN, ALCH, SCRL, AMMO, ARMO, INGR, KEYM, MISC, SLGM, WEAP
 |     |            | [ALCH][TES5.ALCH] | Medicine          |
 |     |            | [NPC_][TES5.NPC_] | Bleed-out override|
 | 30  | 0x40000000 | [ACTI][TES5.ACTI], [CONT][TES5.CONT], [MSTT][TES5.MSTT], [REFR][TES5.REFR], [STAT][TES5.STAT]| NavMesh ground | REFR to non- ACTI, STAT, TREE, FLOR, DOOR, LIGH, MSTT, ADDN, ALCH, SCRL, AMMO, ARMO, INGR, KEYM, MISC, SLGM, WEAP
@@ -178,7 +178,7 @@ Resources:
 | 18  | 0x00040000 | All       | Compressed
 | 19  | 0x00080000 | CELL? WRLD? | Can't wait      | See TES5
 |     |            | [STAT][WB.RecordFlags], ???? | Platform specific texture
-|     |            | [STAT][WB.RecordFlags]?, ???? | Dead              | Maybe ACRE/AHCR?
+|     |            | [STAT][WB.RecordFlags]?, ???? | Dead              | Maybe ACRE/ACHR?
 |     |            | [STAT][WB.RecordFlags] | Has currents | **FNV Only**? (see also FO4)
 | 20  | 0x00100000 | [ACTI][WB.HeaderFlags] | Ignore object interaction | **FNV Only?**
 | 21  | 0x00200000 | ?         | Load started      | Runtime only? Set when beginning load from save
@@ -307,7 +307,7 @@ Resources:
 [TES5.HeaderFlags]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas#L4977
 [TES5.TES4]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas#L12952
 [TES5.ACTI]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas#L6002
-[TES5.AHCR]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas#L5904
+[TES5.ACHR]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas#L5904
 [TES5.ALCH]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas#L6043
 [TES5.AMMO]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas#L6845
 [TES5.ANIO]: https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsTES5.pas#L6886
