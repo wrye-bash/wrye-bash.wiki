@@ -1,4 +1,4 @@
-WIP Trying to consolidate all the information on record header flags, since it's scattered all over the place: WB code both in `MreRecord` and in some individiual records, xEdit code, UESP.  At the time of writing, Wrye Bash implements these in one "monolith" `Flags` class, though the plan is to pull these apart into game specific and record specific versions.
+Consolidates all the information on record header flags, since it's scattered all over the place: WB code both in `MreRecord` and in some individiual records, xEdit code, UESP.  At the time of writing, Wrye Bash implements these in one "monolith" `Flags` class, though the plan is to pull these apart into game specific and record specific versions.
 
 Resources:
 - [UESP](https://en.uesp.net/wiki/Oblivion_Mod:Mod_File_Format#Records) - minimal information, superseded by below references
