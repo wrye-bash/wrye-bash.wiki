@@ -51,10 +51,6 @@ without you even noticing. If you ever edit the gui library itself though, and
 as a result interact with wx directly, keep the guidelines in the section above
 in mind.
 
-Images are a sticking point. De-wx'ing hasn't really reached our image handling
-yet, but ideally we'd use SVGs for all our images instead of packaging the
-different sizes as we do right now. This will allow us to support any size
-displays, even crazy future ones with *really* high DPI values. For future
-reference, [here's a link](https://wxpython.org/Phoenix/docs/html/wx.svg.html)
-to wxPython's SVG docs. See [#557](https://github.com/wrye-bash/wrye-bash/issues/557)
-for the tracking issue on this point.
+Images have been mostly converted to SVGs, which can scale to any size, as of
+[f7dd4dcf50b5480b55c3776b25cf3086b434dad1](https://github.com/wrye-bash/wrye-bash/commit/f7dd4dcf50b5480b55c3776b25cf3086b434dad1).
+The remaining ones are the checkboxes, which are tracked in [#511](https://github.com/wrye-bash/wrye-bash/issues/511).
