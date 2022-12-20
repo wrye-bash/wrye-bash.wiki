@@ -27,7 +27,7 @@ use a GUI framework that's aware of this and set the high DPI flag in your
 plist (see the links below for more info, especially Qt's).
 
 Some links with much more extensive information:
- - [Qt docs on high DPI](https://doc.qt.io/qt-5/highdpi.html)
+ - [Qt docs on high DPI](https://doc.qt.io/qt-6/highdpi.html)
  - [wxPython docs on high DPI](https://wxpython.org/Phoenix/docs/html/high_dpi_overview.html)
 
 ## High DPI in wxPython
