@@ -1,4 +1,4 @@
-Consolidates all the information on record header flags, since it's scattered all over the place: WB code both in `MreRecord` and in some individiual records, xEdit code, UESP.  At the time of writing, Wrye Bash implements these in one "monolith" `Flags` class, though the plan is to pull these apart into game specific and record specific versions.
+Consolidates all the information on record header flags, since it's scattered all over the place: WB code both in `MreRecord` and in some individiual records, xEdit code, UESP. As of [bbb8fa20c798ca6ae5c448a721ed635df8e46ebd](https://github.com/wrye-bash/wrye-bash/commit/bbb8fa20c798ca6ae5c448a721ed635df8e46ebd), these are split by game and record type.
 
 Resources:
 - [UESP](https://en.uesp.net/wiki/Oblivion_Mod:Mod_File_Format#Records) - minimal information, superseded by below references
@@ -8,7 +8,7 @@ Resources:
   - [FO3](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO3.pas)
   - [FO4](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas)
   - [FNV](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFNV.pas)
- - Wrye Bash: [All Flags][WB.HeaderFlags] - many comments appear to be pulled from xEdit comments, although there is more information with reguards to FNV here.
+ - Wrye Bash: [All Flags][WB.HeaderFlags] - many comments appear to be pulled from xEdit comments, although there is more information with regards to FNV here (but then some of it seems wrong too, e.g. the non-playable flag).
 
 # (TES4) Oblivion
 
