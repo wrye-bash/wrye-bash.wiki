@@ -144,6 +144,7 @@ etc - good code health. Keep in mind that _internal API_ is in the making.
 - Trailing underscores: signal shadowing - bad code health.
 - Leading underscores in _method parameters_: monkey patches, WIP APIs etc - _very_ bad code health.
 Except if the method parameter is indeed only used inside the class, which may be good.
+- Double leading underscores in _method parameters_: performance hacks. Accessing these is faster than accessing the globals they point to (true as of Python 3.10).
 
 ### Exceptions
 
