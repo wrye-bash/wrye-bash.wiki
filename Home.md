@@ -55,6 +55,7 @@ Organized by category and topic - recommended to read each section from top to b
         *   **[[dev] Tweak Pooling](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Tweak-Pooling)** - *Very* detailed dive into how tweaks are implemented
         *   **[[dev] CBash vs PBash](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-CBash-vs-PBash)** - A short overview of PBash and CBash differences - **purely historical, CBash has been removed**
     *   **Records:**
+        *   **[[dev] OFST](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-OFST)** - The `TES4` subrecord `OFST` and everything we know about it.
         *   **[[dev] Plugin Format Introduction](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Plugin-Format-Introduction)** - Overview of the binary format used by Bethesda's plugin files
         *   **[[dev] Record Header Flags](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Record-Header-Flags)** - Compendium of all possible record header flags.
 *   **git: Tips and Tricks for Git**
