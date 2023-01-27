@@ -28,6 +28,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
 * Type hints: use them where it doesn't make the code less readable.  See the
 [wiki page](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Type-hints) for more information,
 policy on them is not set yet.
+* Comparisons to enum values should be done via `is`, not `==`.
 
 Note on `globals()` and co: _forbidden_. Used in places in the code (most
  notably in the patcher dialog and in setting the game) but this is not to be imitated
