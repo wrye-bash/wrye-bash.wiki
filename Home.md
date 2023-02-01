@@ -65,6 +65,7 @@ Organized by category and topic - recommended to read each section from top to b
     *   **[[git] Syncing a Fork with the main repository](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Syncing-a-Fork-with-the-main-repository)** - How to sync your fork, intended for new contributors
     *   **[[git] Issues with line endings preventing checking out, merging, etc.](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Issues-with-line-endings-preventing-checking,-merge,-etc)** - If you need to go back to really old commits and encounter bogus text file changes, read this
     *   **[[git] Submodules](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Submodules)** - Log of an experiment with using submodules for Wrye Bash's binary files
+    *   **[[git] Pre-commit Hooks](/wrye-bash/wrye-bash/wiki/%5Bgit%5D-Setting-up-pre-commit-hooks)** - Setting up git pre-commit hooks to run quick checks on commit
 *   **github: Tips and Tricks for GitHub**
     *   **[[github] Reporting a bug](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Reporting-a-bug)** - How to make helpful bug reports
     *   **[[github] Branching Model & Using The Repository](/wrye-bash/wrye-bash/wiki/%5Bgithub%5D-Branching-Model-&-Using-The-Repository)** - How to manage the branches on this repo
