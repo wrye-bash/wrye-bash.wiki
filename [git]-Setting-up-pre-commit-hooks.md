@@ -16,6 +16,8 @@ Git allows pre-commit hooks to run to help catch errors before committing them. 
    > pre-commit uninstall
    ```
 
+NOTE: If you work on a branch that doesn't have `.pre-commit-config.yaml`, you'll have to temporarily uninstall the pre-commit hook.
+
 That's it! Now any commits you make will have the hooks run on them to check for easy to find errors. Note that these checks are only run on modified files.
 
 The first time the hooks are run, `pre-commit` will setup some virtual environments for them which might take a little bit. You can "preload" these virtual environments and check all files using `pre-commit run --all-files`.
