@@ -1,21 +1,23 @@
 When making or contributing images for the project, there are a few guidelines you should follow.
 
-1. Naming scheme for image files. 
+1. If possible, use SVGs. Make sure the SVGs are square in Inkscape so that they scale properly.
+
+2. Naming scheme for image files. 
 > 
 > * GOOD: lowercase_with_underscores.png 
 > * BAD: don't-use-quotes-or-dashes-or-uppercase.PNG
 
-2. Use *.png(prefer) or *.svg lossless formats wherever possible. *.jpg is a lossy format and should be avoided. If you need animation use AnimationCtrl for *.gif or individual *pngs with a throbber, because wxPython doesn't support *.apng(Animated PNG) yet.
+3. Use *.png(prefer) or *.svg lossless formats wherever possible. *.jpg is a lossy format and should be avoided. If you need animation use AnimationCtrl for *.gif or individual *pngs with a throbber, because wxPython doesn't support *.apng(Animated PNG) yet.
 
-3. In general the images you make should follow standard sizes:
+4. In general the images you make should follow standard sizes:
 > Ex: 16, 24, 32, 64, 128, 256, 512, 1024, etc...
 
-4. Place the image size(w, h)or(squaresize) in the name of the image if used for the program. We programmers don't like to check everytime we see an image string in code.
+5. Place the image size(w, h)or(squaresize) in the name of the image if used for the program. We programmers don't like to check everytime we see an image string in code.
 > * GOOD: myimage16.png = (16px x 16px)
 > * GOOD: myimage256x32.png = (256px wide x 32px height)
 > * BAD: myimage.png = (*huh what size was that again?)
 
-5. Optimize the pngs. _Very Important For Performance_
+6. Optimize the images. _Very Important For Performance_
 
 > A good quick program that takes the majority of the guesswork out of all the individual png optimizers commandlines is FileOptimizer. 
 > It can be found here: http://nikkhokkho.sourceforge.net/static.php?page=FileOptimizer
@@ -31,5 +33,6 @@ When making or contributing images for the project, there are a few guidelines y
 > Also NOTE: don't use FileOptimizer on completely blank(alpha)/null images if you have any; I wreaks them(turns them 1 bit black). Use something like this instead: 
 > Using Imagemagick: `convert -strip -size 128x128 xc:"rgba(0,0,0,0)" PNG32:blank.png` 
 
+For SVGs, Inkscape does fine with its builtin optimizer. Just make sure to choose 'Optimized SVG' when you go to export.
 
 - I'm probably forgetting something... (feel free to refresh my memory here)
