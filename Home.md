@@ -36,6 +36,7 @@ Organized by category and topic - recommended to read each section from top to b
     *   **Guidelines:**
         *   **[[dev] Coding Style](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Coding-Style)** - Our code style (mostly PEP8), Dos and Don'ts
         *   **[[dev] Commit guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Commit-guidelines)** - Some guidelines for how and when to commit
+        *   **[[dev] GUI Design Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-GUI-Design-Guidelines)** - Guidelines for GUI design in WB
         *   **[[dev] Image Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Image-Guidelines)** - How to contribute images
         *   **[[dev] Unicode Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines)** - Gotchas wrt. unicode
         *   **[[dev] What to call released builds](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)** - Formal reference, the release scripts (see **Building Wrye Bash** below) handle this automatically
