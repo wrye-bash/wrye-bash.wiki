@@ -15,7 +15,7 @@ This is another WIP but once we agree it will be set in stone - meaning hooks
  No trailing spaces.
 * Don't copy/paste code. _Extract methods_.
 * _Do comment your code_. Refer back to PEP 8 on what to comment.
-* Spell check.
+* Spell check. We generally use American English, i.e. US spelling (see also [[dev] GUI Design Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-GUI-Design-Guidelines), translatable strings *must* be American English).
 * Prepend unused variables with an underscore (see
  [here](http://stackoverflow.com/questions/5477134/how-can-i-get-around-declaring-an-unused-variable-in-a-for-loop)).
 * **Never** name something the same as a builtin.
