@@ -225,6 +225,7 @@ multi_choices.py     : components that offer a choice from several possible valu
 popups.py            : small dialogs that ask for a single piece of information (e.g. a number)
 text_components.py   : components for displaying and allowing users to enter/edit text
 top_level_windows.py : windows and dialogs - still somewhat WIP
+trees.py             : components for displaying information as trees
 wizards.py           : high level API for implementing wizards; replacement for wx.adv.Wizard
 ```
 
