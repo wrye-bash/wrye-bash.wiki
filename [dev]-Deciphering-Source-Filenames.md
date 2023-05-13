@@ -46,13 +46,11 @@ behind it, etc.
 ### balt.py
 Used to house a bunch of thin wrappers around wx classes and methods, but
 most of them have been heavily refactored and moved to the `gui` package.
-Currently still houses the `Link` class and its children, the
-`ask*`/`show*` families of popup methods, and `UIList`, the base class of
-the GUI lists in Wrye Bash. UIList took the place of Tank (relics of
-which are still in balt) and basher.List (not around anymore). The plan is
-to refactor and move all of balt into `gui` and `basher`, depending on how
-Wrye Bash-specific the code is. See issue
-[#190](https://github.com/wrye-bash/wrye-bash/issues/190).
+Currently still houses the `Link` class and its children and `UIList`,
+the base class of the GUI lists in Wrye Bash. UIList took the place of
+the ancient Tank and basher.List. The plan is to refactor and move all of
+balt into `gui` and `basher`, depending on how Wrye Bash-specific the
+code is. See issue [#190](https://github.com/wrye-bash/wrye-bash/issues/190).
 
 ### basher package
 Used to be a single file with pretty much all UI classes, user actions
