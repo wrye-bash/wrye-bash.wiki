@@ -41,7 +41,7 @@ LicenseBody := TextLine+;
 Newline := "\r"? "\n";
 SeparatorLine := ^"="{5,} Newline;
 TextLine := ^Text Newline;
-Text := [\w]*;
+Text := [\w\h]*;
 ```
 
 ### Intro
