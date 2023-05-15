@@ -1,6 +1,6 @@
 # So You Want To Add a New Dependency
 
-## 1. Is the Dependency Actually Needed?
+## Is the Dependency Actually Needed?
 
 First, consider if adding the dependency is actually necessary.
 Adding a dependency carries risk: you have to trust someone else's code.
@@ -15,7 +15,7 @@ example dependencies that fit those reasons:
 - It would be way too much code to write an alternative ourselves
   (`chardet`)
 
-## 2. Can It Be Made Optional?
+## Can It Be Made Optional?
 
 If a dependency can't be avoided, consider if it can't be made optional.
 It's okay for an entire feature to become defunct or absent when an
@@ -43,7 +43,7 @@ There are some downsides too, however:
   more easily reason about what will happen if the dependency is
   missing.
 
-## 3. Alright, Let’s Add It
+## Alright, Let’s Add It
 
 There are several places to edit. Let's go through them, with
 [`python-zstandard`](https://github.com/indygreg/python-zstandard)
@@ -61,7 +61,7 @@ dependency to parse some files created by the new game. We
 made `python-lz4` required on the same grounds when we needed
 it for Skyrim SE.
 
-### 3.1. `requirements.txt`
+### `requirements.txt`
 
 We obviously have to add the actual dependency so it will get
 installed by the CI and developers:
@@ -81,7 +81,7 @@ Note the fixed version - we fix all versions in our
 `requirements.txt` and only upgrade them after *at least*
 checking the changelogs of affected dependencies.
 
-### 3.2. `Mopy/LICENSE-THIRD-PARTY`
+### `Mopy/LICENSE-THIRD-PARTY`
 
 This file is needed for complying with third-party license
 requirements. They almost all state that a copy of the
@@ -134,7 +134,7 @@ diff for an example):
 See **[[dev] LICENSE-THIRD-PARTY](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-LICENSE-THIRD-PARTY)**
 for more information on this file.
 
-### 3.3. `Mopy/bash/bash.py`
+### `Mopy/bash/bash.py`
 
 If the dependency has a way to retrieve version info in its
 Python files (usually called `__version__`, but that's not
@@ -165,7 +165,7 @@ guaranteed), then we need to edit `dump_environment`:
 If the dependency does not have anything like that (e.g.
 `send2trash` does not), just skip this step.
 
-### 3.4. `Docs/Wrye Bash Advanced Readme.html`
+### `Docs/Wrye Bash Advanced Readme.html`
 
 Finally, we should add some documentation:
 
@@ -181,7 +181,7 @@ Finally, we should add some documentation:
  <h2 id="bain">Installers Tab <a class="back2top" href="#contents">Back to top</a></h2>
 ```
 
-## 4. Done!
+## Done!
 
 You are now ready to use the dependency. Remember to
 try-import it if it's optional and handle the case when
