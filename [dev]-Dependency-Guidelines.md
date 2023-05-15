@@ -197,3 +197,42 @@ Finally, we should add some documentation:
 You are now ready to use the dependency. Remember to
 try-import it if it's optional and handle the case when
 it's missing!
+
+# So You Want To Upgrade Dependencies
+
+The easiest way to figure out if upgrades are available is
+to open PyCharm's `Python Interpreter` settings page. Hit
+Ctrl+Alt+S (or open the settings menu in some other
+fashion) and navigate to `Project: wrye-bash > Python Interpreter`.
+Installed dependencies will be shown here, along with an
+upwards arrow if they can be upgraded. You can even upgrade
+them directly from here, but before you do:
+
+## Read the Changelogs
+
+We pin all our dependencies' versions for a reason. So go
+out there and read the changelogs to see if anything would
+obviously affect us.
+
+## Test the Updated Versions
+
+Should be obvious - at the very least, launch WB and check
+if things still work.
+
+## Commit the Changes
+
+Edit `requirements.txt` to pin the dependencies at the
+upgraded versions. If you had to fix stuff, commit that as
+well.
+
+Dependency updates are generally very boring and don't
+cause problems, so unless they actually caused problems you
+had to fix, just squash the changes into some other, more
+interesting commit. But if you did have to fix stuff, it's
+probably best to keep the commit separate.
+
+## How Often Should Dependencies Be Updated?
+
+Wrye Bash currently follows a sort-of "rolling release"
+policy for this. If you notice that a new version of a
+dependency is out, feel free to try upgrading it.
