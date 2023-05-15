@@ -48,11 +48,11 @@ There are some significant advantages to making dependencies optional:
 
 There are some downsides too, however:
 - It creates more potential end user environments that we have to
-  support. For that reason, we should always try to keep the files we
-  use an optional dependency in as low as possible. Ideally, each
-  optional dependency is only used by *one* file. That way we can much
-  more easily reason about what will happen if the dependency is
-  missing.
+  support. For that reason, we should always try to keep the number of
+  files we use any particular optional dependency in as low as possible.
+  Ideally, each optional dependency is only used by *one* file. That way
+  we can much more easily reason about what will happen if the dependency
+  is missing.
 
 ## Alright, Let’s Add It
 
