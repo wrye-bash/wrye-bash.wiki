@@ -40,7 +40,8 @@ LicenseBody := TextLine+;
 # so SeparatorLine would take precedence over TextLine.
 Newline := "\r"? "\n";
 SeparatorLine := ^"="{5,} Newline;
-TextLine := ^[\w]+ Newline;
+TextLine := ^Text Newline;
+Text := [\w]*;
 ```
 
 ### Intro
