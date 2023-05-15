@@ -167,8 +167,22 @@ If the dependency does not have anything like that (e.g.
 
 ### 3.4. `Docs/Wrye Bash Advanced Readme.html`
 
-Finally, we should add some documentation 
+Finally, we should add some documentation:
+
+```diff
+     <li><a href="https://pypi.org/project/websocket-client">websocket-client</a>:
+         Wrye Bash will be able to integrate with Nexus Mods if this is
+         installed.</li>
++    <li><a href="https://pypi.org/project/zstandard">python-zstandard</a>: Wrye
++        Bash will be able to read and write zstd-compressed saves from Todd's
++        Funtime Adventure Hour if this is installed.</li>
+ </ul>
+ 
+ <h2 id="bain">Installers Tab <a class="back2top" href="#contents">Back to top</a></h2>
+```
 
 ## 4. Done!
 
-You are now ready to use 
+You are now ready to use the dependency. Remember to
+try-import it if it's optional and handle the case when
+it's missing!
