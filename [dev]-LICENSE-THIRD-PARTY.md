@@ -37,6 +37,7 @@ LicenseBody := TextLine+;
 
 SeparatorLine := "="+;
 TextLine := [^=]+;
+Newline := "\r"? "\n";
 ```
 
 ### Intro
