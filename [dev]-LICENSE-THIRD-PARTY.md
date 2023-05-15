@@ -35,7 +35,9 @@ LicenseHeader := SeparatorLine
                  SeparatorLine;
 LicenseBody := TextLine+;
 
-# ^ means start of line here
+# Note: ^ means start of line here
+# Also note that these are supposed to be tokenized in order,
+# so SeparatorLine would take precedence over TextLine.
 Newline := "\r"? "\n";
 SeparatorLine := ^"="{5,} Newline;
 TextLine := ^[\w]+ Newline;
