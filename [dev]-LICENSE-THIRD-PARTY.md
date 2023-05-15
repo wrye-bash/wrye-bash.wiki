@@ -9,7 +9,8 @@ license info in an "About" dialog in WB.
 
 ### Grammar
 
-The format is simple. In a simple pseudo-grammar syntax:
+The format is straightforward. In a simple pseudo-grammar
+syntax:
 
 ```
 LTP := Intro?
