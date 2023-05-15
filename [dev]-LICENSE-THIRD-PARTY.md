@@ -36,9 +36,9 @@ LicenseHeader := SeparatorLine
 LicenseBody := TextLine+;
 
 # ^ means start of line here
+Newline := "\r"? "\n";
 SeparatorLine := ^"="{5,} Newline;
 TextLine := ^[\w]+ Newline;
-Newline := "\r"? "\n";
 ```
 
 ### Intro
