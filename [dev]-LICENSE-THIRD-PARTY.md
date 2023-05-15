@@ -35,8 +35,9 @@ LicenseHeader := SeparatorLine
                  SeparatorLine;
 LicenseBody := TextLine+;
 
-SeparatorLine := "="+;
-TextLine := [^=]+;
+# ^ means start of line here
+SeparatorLine := ^"="{5,} Newline;
+TextLine := ^[\w]+ Newline;
 Newline := "\r"? "\n";
 ```
 
@@ -71,10 +72,10 @@ The following third-party sources are required at runtime for Wrye Bash to funct
 ```
 
 Each section header consists of a separator (which is a line
-made up entirely of equal signs), a `::SECTION::` marker
-followed by a name for the section, another separator and an
-optional intro, which functions as a description of the
-section.
+made up entirely of equal signs, at least five equal signs in
+length), a `::SECTION::` marker followed by a name for the
+section, another separator and an optional intro, which
+functions as a description of the section.
 
 Next comes the section body:
 
