@@ -8,6 +8,11 @@
     - [`Mopy/bash/bash.py`](#mopybashbashpy)
     - [`Docs/Wrye Bash Advanced Readme.html`](#docswrye-bash-advanced-readmehtml)
   - [Done!](#done)
+- [So You Want To Upgrade Dependencies](#so-you-want-to-upgrade-dependencies)
+  - [Read the Changelogs](#read-the-changelogs)
+  - [Test the Updated Versions](#test-the-updated-versions)
+  - [Commit the Changes](#commit-the-changes)
+  - [How Often Should Dependencies Be Updated?](#how-often-should-dependencies-be-updated)
 
 # So You Want To Add a New Dependency
 
