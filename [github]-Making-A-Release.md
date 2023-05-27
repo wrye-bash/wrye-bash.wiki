@@ -5,24 +5,18 @@ Make sure *every* commit that you want included in your release has been merged 
 the [Issue Tracker](https://github.com/wrye-bash/wrye-bash/issues?milestone=&page=1&state=open "Issues"), select the Milestone
 for your release, and ensure all Issues are closed.
 
-
 ### 2. Prepare the Repositories
 **Note:** not shown is pushing your changes to the online repository, you should probably do this after every step where you make changes to the repository.
 
 Create a `rel-*` branch. This will be where all the release specific stuff happens.  A similar process should be done in each of the repositories you will end up editing for this ([wrye-bash](https://github.com/wrye-bash/wrye-bash "wrye-bash"), [dev-tools](https://github.com/wrye-bash/dev-tools "dev-tools"), and [wrye-bash.github.io](https://github.com/wrye-bash/wrye-bash.github.io "wrye-bash.github.io")), except that you may need to branch off `master` for the others, as there won't be a `dev`.
+
 ```
 git switch dev
 git switch -c rel-<version>
 ```
-Immediately after creating the `rel-` branch switch to `dev` and update the version number:
- * In `Mopy/bash/bass.py`: This changes what the program thinks is the current version (used to trigger the prompt to backup your settings) - so it essentially marks the `dev` branch as next release.
- * In `Mopy/bash_default.ini` and `Mopy/bash_default_russian.ini`: Do this by running `pyfiglet` (which is included in our `requirements.txt`, so should already be installed) with the `big` font. It's easiest to use by piping the output to a text file for copy/paste:
-  `py -3 -m pyfiglet -f big "Bash.ini 308" > out.txt`
- * In `Mopy/Docs`, the `<div id="version">` footers show the current version in the docs.
 
-*TODO: It would be nice to have a `scripts/bump_ver.py` to bump all these and make a commit.*
-
-Commit the changes to `dev` using a commit message like `Bump Bash version to <version>`.
+Immediately after creating the `rel-` branch, switch to `dev` and update the version number by running `scripts/bump_ver.py`.
+This will automatically make the required changes and create an appropriate commit. Simply push that commit.
 
 ### 3. Make Changes to Your Release Branch
 This entails quite a bit.
@@ -33,7 +27,6 @@ This entails quite a bit.
 * Update `Wrye Bash Version History.html` with the `.txt` version of the change log created above. Commit the resulting updated version history.
 * Currently manual: Copy the remaining readme files from the main wrye-bash repository to the online readme repository. This will sync any changes to ensure the online readme is current up to the most recent release.
 
-
 ### 4. Build the Distributables
 **Make sure you're on the right branch (i.e. your `rel-*` branch) when building!**
 
@@ -43,14 +36,15 @@ Production releases are points where we definitely want to update our local tagl
 
 Do any last-minute testing (e.g. launching and building a Bashed Patch for each game) now.
 
-
 ### 5. Merge Your Changes into `master` (and `dev`)
 
 Use:
+
 ```
 git switch master
 git merge --no-ff rel-<version>
 ```
+
 The commit message must detail what has been done in this release, from a technical angle and mention the Python
 version you build with.
 
@@ -60,6 +54,7 @@ Merge the `rel-` branch back to dev - the changes on the release branch we alway
 to keep (usually they would be just the changes in the Version History html but also
 changes that do not affect the users, such as in the build script - and there
 is always the chance of some last minute quick fix):
+
 ```
 git switch dev
 git merge --no-ff rel-<version>
@@ -82,7 +77,6 @@ Now we need to tag the release in the repository. It's easiest to do this at the
 * Drag 'n' drop the 3 packages you generated into the box where it says to. Wait until all 3 packages are listed.
 * Click the "Publish release" button.
 
-
 ### 8. Update the Nexus
 We now need to upload the packages to the Nexus pages, and update the information there as well.
 You probably want to hide all the Nexus page while you're doing this (use the 'Updating the mod page' reason).
@@ -96,7 +90,6 @@ On the Nexus site for each game:
   those who really need them (e.g. upgrading from an ancient version), are hosted on GitHub.
 
 ### 9. Update the AFKMods Thread and Discord
-
 * AFKMods link: https://www.afkmods.com/index.php?/topic/4966-wrye-bash-all-games/
   * Edit (or PM the thread starter) the OP with the updated information. Use the template you already updated in the [dev-tools](https://github.com/wrye-bash/dev-tools) repository.
 
