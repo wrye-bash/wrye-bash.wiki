@@ -121,10 +121,5 @@ i.e. like this:
 |- wrye-bash
 ```
 
-Then simply run `scripts/update_wb_status.py` with the version you are releasing:
-
-```sh
-python scripts/update_wb_status.py 311
-```
-
-This will create a commit in your `wb_status` clone. Push that commit. Done!
+Then simply run `scripts/update_wb_status.py` with the version you are releasing.
+This will create a commit in your `wb_status` clone. Push that commit and you are done!
