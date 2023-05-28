@@ -27,6 +27,7 @@ This entails quite a bit.
   * `Changelog - <rel>.txt` - Insert this into `Wrye Bash Version History.html`
 * Update `Wrye Bash Version History.html` with the `.txt` version of the change log created above. Commit the resulting updated version history.
 * Currently manual: Copy the remaining readme files from the main wrye-bash repository to the online readme repository. This will sync any changes to ensure the online readme is current up to the most recent release.
+  Make sure to also copy over all images!
 
 *TODO: Some more automation in the generate_changelog.py script would be nice here*
 
