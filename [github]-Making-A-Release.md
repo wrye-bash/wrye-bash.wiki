@@ -10,7 +10,7 @@ for your release, and ensure all Issues are closed.
 
 Create a `rel-*` branch. This will be where all the release specific stuff happens.  A similar process should be done in each of the repositories you will end up editing for this ([wrye-bash](https://github.com/wrye-bash/wrye-bash "wrye-bash") and [wrye-bash.github.io](https://github.com/wrye-bash/wrye-bash.github.io "wrye-bash.github.io")), except that you will need to branch off `master` for the second one, as there won't be a `dev`.
 
-```
+```sh
 git switch dev
 git switch -c rel-<version>
 ```
@@ -43,7 +43,7 @@ Do any last-minute testing (e.g. launching and building a Bashed Patch for each 
 
 Use:
 
-```
+```sh
 git switch master
 git merge --no-ff rel-<version>
 ```
@@ -58,7 +58,7 @@ to keep (usually they would be just the changes in the Version History html but 
 changes that do not affect the users, such as in the build script - and there
 is always the chance of some last minute quick fix):
 
-```
+```sh
 git switch dev
 git merge --no-ff rel-<version>
 ```
@@ -67,7 +67,7 @@ Push.
 
 ### 6. Delete the `rel-*` branch:
 
-```
+```sh
 git branch -d rel-<version>
 git push --delete origin rel-<version>
 ```
@@ -92,6 +92,8 @@ On the Nexus site for each game:
 * Delete the previous release - we don't host any old releases on Nexus for reasons of *users*. Our archived versions, for
   those who really need them (e.g. upgrading from an ancient version), are hosted on GitHub.
 
+Note: the upload may be detected by the Antivirus software 
+
 ### 9. Update the AFKMods Thread and Discord
 * AFKMods link: https://www.afkmods.com/index.php?/topic/4966-wrye-bash-all-games/
   * Edit (or PM the thread starter) the OP with the updated information. Use the template you already updated in the `scripts/changelogs` directory.
@@ -106,3 +108,23 @@ On the Nexus site for each game:
 * Reddit (optional)
   * If you don't want to bother with this, I totally understand 😅
   * If you do, just post the same highlights you'd post to the `#announcements` channel to /r/skyrimmods.
+
+### 10. Update the [wb_status](https://github.com/wrye-bash/wb_status) repo
+This will make outdated Wrye Bash releases (after 311, where the update checking was added) show an update announcement.
+
+Make sure you have a clone of the `wb_status` at the same level as your `wrye-bash` clone,
+i.e. like this:
+
+```
+.
+|- wb_status
+|- wrye-bash
+```
+
+Then simply run `scripts/update_wb_status.py` with the version you are releasing:
+
+```sh
+python scripts/update_wb_status.py 311
+```
+
+This will create a commit in your `wb_status` clone. Push that commit. Done!
