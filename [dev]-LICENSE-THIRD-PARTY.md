@@ -167,6 +167,3 @@ them in the right section too (see next part).
 - Code From Optional Dependencies: If the dependency is
   not required at runtime but WB will make use of it if
   it is found at runtime, put it here.
-- Code From Compile/Build-Time Dependencies: If the
-  dependency is only needed for development work and/or
-  when building a release of WB, put it here.
