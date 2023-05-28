@@ -21,7 +21,7 @@ This will automatically make the required changes and create an appropriate comm
 ### 3. Make Changes to Your Release Branch
 This entails quite a bit.
 * Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/dev-tools.  This will download the closed issues from github, let you edit them and then will generate three files in the `ChangeLogs` directory:
-  * `Changelog - <rel>.bbcode.txt` - Used to be for the Nexus and Bethesda.net forums, now **unused**.
+  * `Changelog - <rel>.b64` - Base64-encoded version of the `.txt` file, automatically used by `update_wb_status.py` (near the end of this guide).
   * `Changelog - <rel>.md` - Use this for the release entry here on GitHub.
   * `Changelog - <rel>.txt` - Insert this into `Wrye Bash Version History.html`
 * Update `Wrye Bash Version History.html` with the `.txt` version of the change log created above. Commit the resulting updated version history.
