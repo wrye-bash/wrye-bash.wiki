@@ -50,7 +50,7 @@ git merge --no-ff rel-<version>
 ```
 
 The commit message must detail what has been done in this release, from a technical angle and mention the Python
-version you build with. See https://github.com/wrye-bash/wrye-bash/commit/17e531c2d165cda8ca1b1ee0dc5e28cf8ea9bafc
+version you build with. See [17e531c2d165cda8ca1b1ee0dc5e28cf8ea9bafc](https://github.com/wrye-bash/wrye-bash/commit/17e531c2d165cda8ca1b1ee0dc5e28cf8ea9bafc)
 for an example of a past commit.
 
 Note that for the readme repo it may be less commit noise to just squash your commits and merge with FF.
