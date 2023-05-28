@@ -8,7 +8,7 @@ for your release, and ensure all Issues are closed.
 ### 2. Prepare the Repositories
 **Note:** not shown is pushing your changes to the online repository, you should probably do this after every step where you make changes to the repository.
 
-Create a `rel-*` branch. This will be where all the release specific stuff happens.  A similar process should be done in each of the repositories you will end up editing for this ([wrye-bash](https://github.com/wrye-bash/wrye-bash "wrye-bash"), [dev-tools](https://github.com/wrye-bash/dev-tools "dev-tools"), and [wrye-bash.github.io](https://github.com/wrye-bash/wrye-bash.github.io "wrye-bash.github.io")), except that you may need to branch off `master` for the others, as there won't be a `dev`.
+Create a `rel-*` branch. This will be where all the release specific stuff happens.  A similar process should be done in each of the repositories you will end up editing for this ([wrye-bash](https://github.com/wrye-bash/wrye-bash "wrye-bash") and [wrye-bash.github.io](https://github.com/wrye-bash/wrye-bash.github.io "wrye-bash.github.io")), except that you will need to branch off `master` for the second one, as there won't be a `dev`.
 
 ```
 git switch dev
@@ -20,12 +20,15 @@ This will automatically make the required changes and create an appropriate comm
 
 ### 3. Make Changes to Your Release Branch
 This entails quite a bit.
-* Generate a change log for this release.  Use the script `generate_changelog` in https://github.com/wrye-bash/dev-tools.  This will download the closed issues from github, let you edit them and then will generate three files in the `ChangeLogs` directory:
+* Generate a change log for this release. Run `scripts/generate_changelog.py`.
+  This will download the closed issues from github, let you edit them and then will generate three files in the `scripts/changelogs` directory:
   * `Changelog - <rel>.b64` - Base64-encoded version of the `.txt` file, automatically used by `update_wb_status.py` (near the end of this guide).
   * `Changelog - <rel>.md` - Use this for the release entry here on GitHub.
   * `Changelog - <rel>.txt` - Insert this into `Wrye Bash Version History.html`
 * Update `Wrye Bash Version History.html` with the `.txt` version of the change log created above. Commit the resulting updated version history.
 * Currently manual: Copy the remaining readme files from the main wrye-bash repository to the online readme repository. This will sync any changes to ensure the online readme is current up to the most recent release.
+
+*TODO: Some more automation in the generate_changelog.py script would be nice here*
 
 ### 4. Build the Distributables
 **Make sure you're on the right branch (i.e. your `rel-*` branch) when building!**
@@ -48,7 +51,7 @@ git merge --no-ff rel-<version>
 The commit message must detail what has been done in this release, from a technical angle and mention the Python
 version you build with.
 
-Note that for the dev-tools/readme repo it may be less commit noise to just squash your commits and merge with FF.
+Note that for the readme repo it may be less commit noise to just squash your commits and merge with FF.
 
 Merge the `rel-` branch back to dev - the changes on the release branch we always want
 to keep (usually they would be just the changes in the Version History html but also
@@ -73,7 +76,7 @@ git push --delete origin rel-<version>
 Now we need to tag the release in the repository. It's easiest to do this at the same time as uploading the packages, so make sure all the previous steps are complete and you have the archives and installer ready to go.
 * Go to the repository's [Releases](https://github.com/wrye-bash/wrye-bash/releases) page.
 * Click the "Draft a new release button". For the tag version field, use the format `v<version>`, like all the other tags. **Make sure that the target is the `master` branch.** For the release title, use `Wrye Bash v<version>`. 
-* In the description box use the markdown (`.md`) changelog from dev-tools (the list of closed issues)
+* In the description box use the markdown (`.md`) changelog (the list of closed issues)
 * Drag 'n' drop the 3 packages you generated into the box where it says to. Wait until all 3 packages are listed.
 * Click the "Publish release" button.
 
@@ -91,7 +94,7 @@ On the Nexus site for each game:
 
 ### 9. Update the AFKMods Thread and Discord
 * AFKMods link: https://www.afkmods.com/index.php?/topic/4966-wrye-bash-all-games/
-  * Edit (or PM the thread starter) the OP with the updated information. Use the template you already updated in the [dev-tools](https://github.com/wrye-bash/dev-tools) repository.
+  * Edit (or PM the thread starter) the OP with the updated information. Use the template you already updated in the `scripts/changelogs` directory.
 
 * Discord link: https://discord.gg/NwWvAFR
   * Edit the post in the `#release-builds` channel, then select and copy it, and finally delete it.
