@@ -25,11 +25,9 @@ support an IDE can offer (as in _you introduce bugs_ if not using an IDE).
    you already have, delete the `.idea` folder it created
    inside your `wrye-bash` folder.
 
-1. Move your terminal into the `wrye-bash` folder (`cd wrye-bash`)
-   and clone our PyCharm settings repo as the `.idea` folder:
-   ```shell
-   git clone https://github.com/wrye-bash/pycharm-settings.git .idea
-   ```
+1. [Download our shared `.idea` folder](https://github.com/wrye-bash/pycharm-settings/archive/refs/heads/dev.zip)
+   and place it in your `wrye-bash` folder. You can also try cloning [the repo](https://github.com/wrye-bash/pycharm-settings),
+   but I found that that breaks once you build WB. (TODO: maybe just include it as a submodule?)
 
 1. Now you can launch PyCharm. You should have the correct inspection
    settings, code style, launch configurations, etc.
