@@ -193,4 +193,4 @@ Importing `comtypes.client` as directed [here](https://stackoverflow.com/a/39006
 
 </details>
 
-What the code tries to do is unzip nsis into `scripts/nsis` - download `nsis-3.08.zip` from [sourceforge](https://sourceforge.net/projects/nsis/files/NSIS%203/3.08/nsis-3.08.zip/download) and extract the contents of `nsis-3.08.zip/nsis-3.08` folder to `scripts/nsis` dir to the best of your ability (note the permission errors appear also in explorer culminating in the one that tells you you have to get permission from `Users\you` - I gave up and extracted from inside 7zip).
+What the code tries to do is unzip nsis into `scripts/build/nsis` - download `nsis-3.08.zip` from [sourceforge](https://sourceforge.net/projects/nsis/files/NSIS%203/3.08/nsis-3.08.zip/download) and extract the contents of `nsis-3.08.zip/nsis-3.08` folder to `scripts/build/nsis` dir to the best of your ability (note the permission errors appear also in explorer culminating in the one that tells you you have to get permission from `Users\you` - I gave up and extracted from inside 7zip).
