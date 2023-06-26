@@ -25,7 +25,31 @@ The three built distributables will be under `scripts\dist`.
 
 ### Wrinkles
 
-- `comtypes` error
+Better build from a fresh (or fetched) clone - backing up the contents of your repo may fail nasty:
+
+<details>
+
+	MrD@MrsD  /c/Dropbox (Personal)/eclipse_workspaces/python/wrye-bash (nightly)
+	$ python "scripts\build.py"                                                  
+	Building on Python 3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]
+	Your repository is dirty (you have uncommitted changes).
+	Traceback (most recent call last):
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\scripts\build.py", line 532, in <module>
+		with clean_repo():
+	  File "C:\Users\MrD\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+		return next(self.gen)
+			   ^^^^^^^^^^^^^^
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\scripts\build.py", line 499, in clean_repo
+		repo.stash(
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\pygit2\repository.py", line 1198, in stash
+		check_error(err)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\pygit2\errors.py", line 65, in check_error
+		raise GitError(message)
+	_pygit2.GitError: cannot create blob from 'C:/Dropbox (Personal)/eclipse_workspaces/python/wrye-bash/.__/_appdata/LOOT/Skyrim Special Edition/': it is a directory
+
+</details>
+
+#### `comtypes` error
 
 <details>
 
