@@ -49,6 +49,8 @@ Better build from a fresh (or fetched) clone - backing up the contents of your r
 
 </details>
 
+Also if you are on dropbox like me better disable syncing (but re-enable back cause you want to sync the distributed files duh).
+
 #### `comtypes` error
 
 <details>
@@ -132,3 +134,63 @@ Importing `comtypes.client` as directed [here](https://stackoverflow.com/a/39006
 	Type "help", "copyright", "credits" or "license" for more information.
 	>>> import comtypes.client                                            
 	>>> ^Z
+
+#### `nsis` error
+
+<details>
+
+	$ python "scripts/build.py"
+	Building on Python 3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)]
+	Your repository is dirty (you have uncommitted changes).
+	Creating python source distributable...
+	Building executable...
+	pdfviewer using PyMuPDF (GPL)
+	742 INFO: Imported existing <module 'comtypes.gen' from 'C:\\Users\\MrD\\.virtualenvs\\venvs\\wrye-bash-311\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+	742 INFO: Using writeable comtypes cache directory: 'C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\comtypes\gen'
+	925 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\MrD\\.virtualenvs\\venvs\\wrye-bash-311\\Lib\\site-packages\\numpy\\.libs']
+	925 INFO: Extra DLL search directories (PATH): ['C:\\Users\\MrD\\.virtualenvs\\venvs\\wrye-bash-311\\Lib\\site-packages\\wx', 'C:\\Users\\MrD\\.virtualenvs\\venvs\\wrye-bash-311\\Scripts', 'C:\\Program Files (x86)\\Cuminas\\Docume
+	nt Express DjVu Plug-in', 'C:\\Program Files (x86)\\Razer Chroma SDK\\bin', 'C:\\Program Files\\Razer Chroma SDK\\bin', 'C:\\WINDOWS\\system32', 'C:\\WINDOWS', 'C:\\WINDOWS\\System32\\Wbem', 'C:\\WINDOWS\\System32\\WindowsPowerShe
+	ll\\v1.0', 'C:\\WINDOWS\\System32\\OpenSSH', 'C:\\Program Files\\Intel\\WiFi\\bin', 'C:\\Program Files\\Common Files\\Intel\\WirelessCommon', 'C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL', 'C:\\Progr
+	am Files\\Intel\\Intel(R) Management Engine Components\\DAL', 'C:\\Program Files (x86)\\IDEMIA\\AWP\\Dlls', 'C:\\Program Files\\IDEMIA\\AWP\\Dlls', 'C:\\Program Files\\Redis', 'C:\\Users\\MrD\\AppData\\Local\\Microsoft\\WindowsApp
+	s', 'C:\\WINDOWS\\System32\\OpenSSH', 'C:\\Program Files\\Docker\\Docker\\resources\\bin', 'C:\\ProgramData\\DockerDesktop\\version-bin', 'C:\\Users\\MrD\\.virtualenvs\\venvs\\numerico-311\\Lib\\site-packages\\osgeo', 'C:\\_\\Git\
+	\cmd', 'C:\\Users\\MrD\\.cargo\\bin', 'C:\\Users\\MrD\\AppData\\Local\\Microsoft\\WindowsApps', 'C:\\Program Files\\Intel\\WiFi\\bin', 'C:\\Program Files\\Common Files\\Intel\\WirelessCommon', 'C:\\Program Files\\JetBrains\\Intell
+	iJ IDEA 2023.1.2\\bin']
+	Creating standalone distributable...
+	Creating installer distributable...
+	Downloading NSIS 3.08...
+				 nsis.zip  -----  [100.00%]     2.24MB/2.24MB
+	Traceback (most recent call last):
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build.py", line 509, in clean_repo
+		yield
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build.py", line 533, in <module>
+		main(parsed_args)
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build.py", line 455, in main
+		pack_installer(args.nsis, args.version, version_info)
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build.py", line 312, in pack_installer
+		nsis_root = get_nsis_root(nsis_path)
+					^^^^^^^^^^^^^^^^^^^^^^^^
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build.py", line 233, in get_nsis_root
+		os.rename(
+	PermissionError: [WinError 5] Access is denied: 'C:\\Dropbox (Personal)\\eclipse_workspaces\\python\\wrye-bash\\.__\\wrye-bash-clone\\wrye-bash\\scripts\\build\\nsis-3.08' -> 'C:\\Dropbox (Personal)\\eclipse_workspaces\\python\\wr
+	ye-bash\\.__\\wrye-bash-clone\\wrye-bash\\scripts\\build\\nsis'
+
+	During handling of the above exception, another exception occurred:
+
+	Traceback (most recent call last):
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build.py", line 532, in <module>
+		with clean_repo():
+	  File "C:\Users\MrD\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+		self.gen.throw(typ, value, traceback)
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build.py", line 516, in clean_repo
+		repo.stash_pop(index=0)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\pygit2\repository.py", line 1259, in stash_pop
+		payload.check_error(err)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\pygit2\callbacks.py", line 98, in check_error
+		check_error(error_code)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\pygit2\errors.py", line 65, in check_error
+		raise GitError(message)
+	_pygit2.GitError: 425 conflicts prevent checkout
+
+</details>
+
+What the code tries to do is unzip nsis into `scripts/nsis` - download `nsis-3.08.zip` from [sourceforge](https://sourceforge.net/projects/nsis/files/NSIS%203/3.08/nsis-3.08.zip/download) and extract the contents of `nsis-3.08.zip/nsis-3.08` folder to `scripts/nsis` dir to the best of your ability (note the permission errors appear also in explorer culminating in the one that tells you you have to get permission from `Users\you` - I gave up and extracted from inside 7zip).
