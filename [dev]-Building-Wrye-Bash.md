@@ -22,3 +22,89 @@ The three built distributables will be under `scripts\dist`.
 * To create a commit with the change, add the `--commit` parameter.
 * To build a stable release instead of a nightly, add the `--production` parameter.
 * To update the taglists before building, add the `--update-taglists` parameter.
+
+### Wrinkles
+
+- `comtypes` error
+
+<details>
+
+	MrD@MrsD  /c/Dropbox (Personal)/eclipse_workspaces/python/wrye-bash/.__/wrye-bash-clone/wrye-bash (nightly)
+	$ python "scripts\build.py"
+	Creating python source distributable...                   
+	Building executable...
+	pdfviewer using PyMuPDF (GPL)
+	1384 INFO: Could not import comtypes.gen, trying to create it.
+	1385 INFO: Created comtypes.gen directory: 'C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\comtypes\gen'
+	1385 INFO: Writing __init__.py file: 'C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\comtypes\gen\__init__.py'
+	1392 INFO: Using writeable comtypes cache directory: 'C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\comtypes\gen'
+	1620 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\MrD\\.virtualenvs\\venvs\\wrye-bash-311\\Lib\\site-packages\\numpy\\.libs']
+	1621 INFO: Extra DLL search directories (PATH): ['C:\\Users\\MrD\\.virtualenvs\\venvs\\wrye-bash-311\\Lib\\site-packages\\wx', 'C:\\Users\\MrD\\.virtualenvs\\venvs\\wrye-bash-311\\Scripts', 'C:\\Program Files (x86)\\Cuminas\\Docum
+	ent Express DjVu Plug-in', 'C:\\Program Files (x86)\\Razer Chroma SDK\\bin', 'C:\\Program Files\\Razer Chroma SDK\\bin', 'C:\\WINDOWS\\system32', 'C:\\WINDOWS', 'C:\\WINDOWS\\System32\\Wbem', 'C:\\WINDOWS\\System32\\WindowsPowerSh
+	ell\\v1.0', 'C:\\WINDOWS\\System32\\OpenSSH', 'C:\\Program Files\\Intel\\WiFi\\bin', 'C:\\Program Files\\Common Files\\Intel\\WirelessCommon', 'C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL', 'C:\\Prog
+	ram Files\\Intel\\Intel(R) Management Engine Components\\DAL', 'C:\\Program Files (x86)\\IDEMIA\\AWP\\Dlls', 'C:\\Program Files\\IDEMIA\\AWP\\Dlls', 'C:\\Program Files\\Redis', 'C:\\Users\\MrD\\AppData\\Local\\Microsoft\\WindowsAp
+	ps', 'C:\\WINDOWS\\System32\\OpenSSH', 'C:\\Program Files\\Docker\\Docker\\resources\\bin', 'C:\\ProgramData\\DockerDesktop\\version-bin', 'C:\\Users\\MrD\\.virtualenvs\\venvs\\numerico-311\\Lib\\site-packages\\osgeo', 'C:\\_\\Git
+	\\cmd', 'C:\\Users\\MrD\\.cargo\\bin', 'C:\\Users\\MrD\\AppData\\Local\\Microsoft\\WindowsApps', 'C:\\Program Files\\Intel\\WiFi\\bin', 'C:\\Program Files\\Common Files\\Intel\\WirelessCommon', 'C:\\Program Files\\JetBrains\\Intel
+	liJ IDEA 2023.1.2\\bin']
+	Traceback (most recent call last):
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\win32ctypes\pywin32\pywintypes.py", line 35, in pywin32error
+		yield
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\win32ctypes\pywin32\win32api.py", line 229, in EndUpdateResource
+		_resource._EndUpdateResource(handle, discard)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\win32ctypes\core\cffi\_resource.py", line 123, in _EndUpdateResource
+		check_false(
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\win32ctypes\core\cffi\_util.py", line 81, in __call__
+		self._raise_error(function_name)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\win32ctypes\core\cffi\_util.py", line 92, in _raise_error
+		raise exception
+	OSError: [WinError 5] Access is denied
+
+	During handling of the above exception, another exception occurred:
+
+	Traceback (most recent call last):
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build.py", line 533, in <module>
+		main(parsed_args)
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build.py", line 449, in main
+		with build_executable():
+	  File "C:\Users\MrD\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+		return next(self.gen)
+			   ^^^^^^^^^^^^^^
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build.py", line 270, in build_executable
+		PyInstaller.__main__.run([
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\PyInstaller\__main__.py", line 180, in run
+		run_build(pyi_config, spec_file, **vars(args))
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\PyInstaller\__main__.py", line 61, in run_build
+		PyInstaller.building.build_main.main(pyi_config, spec_file, **kwargs)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\PyInstaller\building\build_main.py", line 1030, in main
+		build(specfile, distpath, workpath, clean_build)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\PyInstaller\building\build_main.py", line 952, in build
+		exec(code, spec_namespace)
+	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\.__\wrye-bash-clone\wrye-bash\scripts\build\standalone\pyinstaller.spec", line 135, in <module>
+		exe = EXE(pyz,
+			  ^^^^^^^^
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\PyInstaller\building\api.py", line 584, in __init__
+		self.__postinit__()
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\PyInstaller\building\datastruct.py", line 184, in __postinit__
+		self.assemble()
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\PyInstaller\building\api.py", line 680, in assemble
+		winresource.RemoveAllResources(build_name)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\PyInstaller\utils\win32\winresource.py", line 245, in RemoveAllResources
+		win32api.EndUpdateResource(hsrc, False)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\win32ctypes\pywin32\win32api.py", line 228, in EndUpdateResource
+		with _pywin32error():
+	  File "C:\Users\MrD\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+		self.gen.throw(typ, value, traceback)
+	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\win32ctypes\pywin32\pywintypes.py", line 37, in pywin32error
+		raise error(exception.winerror, exception.function, exception.strerror)
+	win32ctypes.pywin32.pywintypes.error: (5, 'EndUpdateResource', 'Access is denied')
+
+</details>
+
+Importing `comtypes.client` as directed [here](https://stackoverflow.com/a/3900683/281545) solves it:
+
+
+	$ python
+	Python 3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)] on win32
+	Type "help", "copyright", "credits" or "license" for more information.
+	>>> import comtypes.client                                            
+	>>> ^Z
