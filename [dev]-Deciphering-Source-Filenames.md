@@ -37,6 +37,7 @@ document down to the level of important classes
   - [2.18. patcher](#patcher-package)
   - [2.19. ScriptParser.py](#scriptparserpy)
   - [2.20. tests](#tests-package)
+  - [2.21. wbtemp.py](#wbtemppy)
 
 ## Core Bash
 
@@ -348,3 +349,9 @@ Bash itself, with `test_` prefixed to every package and file.
 `test_resources` is a submodule containing binary blobs used for testing
 (e.g. saves, BSAs, plugins, etc.). Tracking issue is
 [#508](https://github.com/wrye-bash/wrye-bash/issues/508).
+
+### wbtemp.py
+Implements a temporary file handling system on top of Python's tempfile.
+Picks defaults that perform better for us (by placing the temp dir on the
+same drive/file system as the game) and allows users to configure a
+custom path for the temp folder.
