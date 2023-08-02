@@ -1,3 +1,5 @@
+**Outdated, this entire page needs rewriting for Python 3!**
+
 These are general best practices when dealing with Unicode and strings in general in Wrye Bash.  There are a lot of hidden pitfalls that come up, most of them due to Python 2's implicit conversion between byte strings and Unicode strings.
 
 * Never, **ever** include a `\n` in a translatable string!
