@@ -105,6 +105,7 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     debug # reserved for eventual better logging
     inst # reserved for Installer instances
     _?rid # used in iterations of getActiveRecords
+    match # builtin status since 3.10 (pattern matching) - plus re.match is a thing
 
 ### PEP8 naming
 
