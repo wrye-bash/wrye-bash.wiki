@@ -181,6 +181,31 @@ guaranteed), then we need to edit `dump_environment`:
 If the dependency does not have anything like that (e.g.
 `send2trash` does not), just skip this step.
 
+If the dependency is required, you will also want to edit
+_import_deps, so that a nice error message is shown when
+the dependency is missing:
+
+```diff
+@@ -154,6 +154,10 @@ def _import_deps():
+         import yaml
+     except ImportError:
+         deps_msg += u'- PyYAML\n'
++    try:
++        import zstandard # not actually required, just here to demonstrate how to do it
++    except ImportError:
++        deps_msg += ' - python-zstandard\n'
+     try:
+         import vdf
+     except ImportError:
+```
+
+And on that note, if your dependency is required, test to
+make sure WB will boot and show the nice 'dependency missing'
+message without it. If it doesn't and you get an ugly tkinter
+traceback instead, you will probably have to use the same trick
+that we use for chardet and vdf (see those imports for more
+details).
+
 ### `Docs/Wrye Bash Advanced Readme.html`
 
 Finally, we should add some documentation:
