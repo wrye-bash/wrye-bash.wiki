@@ -182,7 +182,7 @@ If the dependency does not have anything like that (e.g.
 `send2trash` does not), just skip this step.
 
 If the dependency is required, you will also want to edit
-_import_deps, so that a nice error message is shown when
+`_import_deps`, so that a nice error message is shown when
 the dependency is missing:
 
 ```diff
