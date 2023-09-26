@@ -8,7 +8,7 @@ Resources:
   - [FO3](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO3.pas)
   - [FO4](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFO4.pas)
   - [FNV](https://github.com/TES5Edit/TES5Edit/blob/d971eb7112d8758b6327696754a61536ebb2a9d7/Core/wbDefinitionsFNV.pas)
- - Wrye Bash: [All Flags][WB.HeaderFlags] - many comments appear to be pulled from xEdit comments, although there is more information with regards to FNV here (but then some of it seems wrong too, e.g. the non-playable flag).
+ - Wrye Bash: [All Flags][WB.HeaderFlags] - many comments appear to be pulled from xEdit comments, although there is more information with regards to FNV here (but then some of it seems wrong too, e.g. the non-playable flag). - Edit: nearly all of it was wrong and applied to Skyrim instead.
 
 # (TES4) Oblivion
 
