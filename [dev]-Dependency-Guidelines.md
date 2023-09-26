@@ -1,19 +1,3 @@
-# Table of Contents
-- [So You Want To Add a New Dependency](#so-you-want-to-add-a-new-dependency)
-  - [Is the Dependency Actually Needed?](#is-the-dependency-actually-needed)
-  - [Can It Be Made Optional?](#can-it-be-made-optional)
-  - [Alright, Let’s Add It](#alright-lets-add-it)
-    - [`requirements.txt`](#requirementstxt)
-    - [`Mopy/LICENSE-THIRD-PARTY`](#mopylicense-third-party)
-    - [`Mopy/bash/bash.py`](#mopybashbashpy)
-    - [`Docs/Wrye Bash Advanced Readme.html`](#docswrye-bash-advanced-readmehtml)
-  - [Done!](#done)
-- [So You Want To Upgrade Dependencies](#so-you-want-to-upgrade-dependencies)
-  - [Read the Changelogs](#read-the-changelogs)
-  - [Test the Upgraded Versions](#test-the-upgraded-versions)
-  - [Commit the Changes](#commit-the-changes)
-  - [How Often Should Dependencies Be Upgraded?](#how-often-should-dependencies-be-upgraded)
-
 # So You Want To Add a New Dependency
 
 ## Is the Dependency Actually Needed?
