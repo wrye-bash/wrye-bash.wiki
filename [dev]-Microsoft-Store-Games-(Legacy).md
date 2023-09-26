@@ -3,20 +3,6 @@
 Detecting games that are installed via the Microsoft Store is much more complicated than usual games, due to the way Windows stores them on your hard-drive.
 > Note there are varying names given to this platform, all or some might be used by different authors: Windows Store, Microsoft Store, and Game Pass.
 
-##### Table of Contents
-- [Background](#background)
-  - [Names](#Names)
-- [Finding a Game](#finding-a-Game)
-  - [Publisher IDs](#publisher-ids)
-  - [App Names](#app-names)
-  - [Package Full Name](#finding-the-package-full-name-full-name)
-  - [Package Index](#finding-the-package-index)
-  - [Mutable Location](#finally-finding-the-mutable-location)
-- [Launching an App](#launching-an-app)
-- [Getting an App's Version](#getting-an-app-version)
-- [Example](#example-morrowind-goty)
-- [Default Location Reference](#common-location-reference)
-
 ## Background
 Windows Store stores its games in a virtual file system, and provides a few links into that virtual file system with varying properties.
  - All of the actual files are stored in a virtual file system.   The virtual filesystems are in `%PROGRAMFILES%\MSIVS\`.
