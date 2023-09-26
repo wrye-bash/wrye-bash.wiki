@@ -6,39 +6,6 @@ Lojack [here](https://web.archive.org/web/20200213124515/http://forums.bethsoft.
 Needs more work - as refactoring freezes please add remaining new modules and
 document down to the level of important classes
 
-## Table of Contents
-- [1. Core Bash](#core-bash)
-  - [1.1. balt.py](#baltpy)
-  - [1.2. basher](#basher-package)
-  - [1.3. bolt.py](#boltpy)
-  - [1.4. bosh](#bosh-package)
-  - [1.5. brec](#brec-package)
-  - [1.6. env](#env-package)
-  - [1.7. game](#game-package)
-  - [1.8. gui](#gui-package)
-- [2. The Rest](#the-rest)
-  - [2.1. \_\_init\_\_.py](#__init__py)
-  - [2.2. _games_lo.py](#_games_lopy)
-  - [2.3. archives.py](#_games_lopy)
-  - [2.4. barb.py](#barbpy)
-  - [2.5. barg.py](#bargpy)
-  - [2.6. bash.py](#bashpy)
-  - [2.7. bass.py](#basspy)
-  - [2.8. belt.py](#beltpy)
-  - [2.9. bush.py](#bushpy)
-  - [2.10. exception.py](#exceptionpy)
-  - [2.11. fomod.py](#fomodpy)
-  - [2.12. ini_files.py](#ini_filespy)
-  - [2.13. initialization.py](#initializationpy)
-  - [2.14. load_order.py](#load_orderpy)
-  - [2.15. localize.py](#localizepy)
-  - [2.16. mod_files.py](#mod_filespy)
-  - [2.17. parsers.py](#parserspy)
-  - [2.18. patcher](#patcher-package)
-  - [2.19. ScriptParser.py](#scriptparserpy)
-  - [2.20. tests](#tests-package)
-  - [2.21. wbtemp.py](#wbtemppy)
-
 ## Core Bash
 
 These form the heart of Wrye Bash. They define the GUI and the data model
