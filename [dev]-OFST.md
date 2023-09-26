@@ -12,4 +12,5 @@ The fix to *that* was to only apply Mark Modified to CELLs and WRLDs, leaving ev
 
 WB's OFST handling - same as xEdit, we have to discard it since nothing can recalculate it yet, not even the CK:
 
+https://github.com/wrye-bash/wrye-bash/blob/fb40235758df0e5399cc5b077c199bc909867ca2/Mopy/bash/game/skyrim/records.py#L3977 &
 https://github.com/wrye-bash/wrye-bash/blob/fb40235758df0e5399cc5b077c199bc909867ca2/Mopy/bash/game/skyrim/records.py#L391
