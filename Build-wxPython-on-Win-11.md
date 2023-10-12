@@ -41,9 +41,9 @@ Even though I've seen points on the internet saying WSL2 does not require Hyper-
 
 Install Ubuntu:
 `> wsl --install`
-Setup a the root user however you want. If it doesn't launch into WSL automatically (id didn't for me, but I had to go through and install the Hyper-V stuff as an interlude): `> wsl` logs into the distro.
+Setup the root user however you want. If it doesn't launch into WSL automatically (it didn't for me, but I had to go through and install the Hyper-V stuff as an interlude): `> wsl` logs into the distro.
 
-Next, my WSL install had DNS issues (possibly due to having a VPN installed. So I had to edit a few config files to manually set the DNS address:
+Next, my WSL install had DNS issues (possibly due to having a VPN installed). So I had to edit a few config files to manually set the DNS address:
 - Edit `/etc/wsl.conf` (I used nano for this, you can use whatever editor you want) 
 ```
 lojack@****:/mnt/c/Users/****$ sudo nano /etc/wsl.conf
@@ -76,7 +76,7 @@ lojack@****:/mnt/c/Users/****$ sudo apt update && sudo apt upgrade
 lojack@****:/mnt/c/Users/****$ sudo apt install doxygen
 lojack@****:/mnt/c/Users/****$ sudo apt install graphviz
 ```
-Doxygen is vital for parsing the CPP code and pulling out relavant data for generating both documentation, but also the python type-stub files.
+Doxygen is vital for parsing the CPP code and pulling out relevant data for generating both documentation, but also the python type-stub files.
 Graphviz is used to generate the inheritance tree diagrams in the documentation.
 
 # Apply patches
@@ -100,9 +100,9 @@ In build.py:
          os.environ['DOXYGEN'] = doxCmd
 ```
 - I removed the shebang, because it interferes with the venv I set up, and runs the wrong installation of python.
-- We need to convert `d` into a WSL path here, otherwise it'll use the Windows version of the path and fail with a "file not found".  Since we installed doxygen ourselves, we have the version required by the wxWidgets build script (wxPython and wxWidgets are out of sync here). If you get a doxygen error mismatch, you can override the version check by *correctly* passing the `WX_SKIP_DOXYGEN_VERSION_CHECK` variable, buy changing:
+- We need to convert `d` into a WSL path here, otherwise it'll use the Windows version of the path and fail with a "file not found".  Since we installed doxygen ourselves, we have the version required by the wxWidgets build script (wxPython and wxWidgets are out of sync here). If you get a doxygen error mismatch, you can override the version check by *correctly* passing the `WX_SKIP_DOXYGEN_VERSION_CHECK` variable, by changing:
 ```python
-cmd = '"{}" -l -c "cd {} && WX_SKIP_DOXYGEN_VERSION_CHECK && ./regen.sh {}"'.format(bash, d, arg)
+cmd = '"{}" -l -c "cd {} && WX_SKIP_DOXYGEN_VERSION_CHECK=1 && ./regen.sh {}"'.format(bash, d, arg)
 ```
 
 In sphinxtools/constants.py:
