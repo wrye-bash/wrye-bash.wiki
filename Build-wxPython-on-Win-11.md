@@ -20,7 +20,7 @@ Using the [Visual Studio Installer](https://visualstudio.microsoft.com/downloads
 ### Grab the source code:
 ```
 > git clone https://github.com/wxWidgets/Phoenix.git
-> cd Pheonix
+> cd Phoenix
 > git submodule update --init --recursive
 ```
 > NOTE: For some reason, even starting from here I run into `distutils.errors.DistutilsFileError: can't copy 'sip\siplib\LICENSE': doesn't exist or not a regular file` when building (although the `dox` and `etg` commands work fine).  If you start by grabbing the release tarball, this missing file seems to be included.
