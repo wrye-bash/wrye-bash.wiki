@@ -20,7 +20,9 @@ This will automatically make the required changes and create an appropriate comm
 
 ### 3. Make Changes to Your Release Branch
 This entails quite a bit.
-* Generate a change log for this release. Run `scripts/generate_changelog.py`.
+* Generate a change log for this release. Run `scripts/generate_changelog.py` - note that you will probably want to pass `--title` and maybe `--authors` as well.
+  See `python scripts/generate_changelog.py --help` for more information.
+
   This will download the closed issues from github, let you edit them and then will generate three files in the `scripts/changelogs` directory:
   * `Changelog - <rel>.b64` - Base64-encoded version of the `.txt` file, automatically used by `update_wb_status.py` (near the end of this guide).
   * `Changelog - <rel>.md` - Use this for the release entry here on GitHub.
