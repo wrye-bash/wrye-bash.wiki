@@ -85,18 +85,18 @@ Now we need to tag the release in the repository. It's easiest to do this at the
 * Click the "Publish release" button.
 
 ### 8. Update the Nexus
-We now need to upload the packages to the Nexus pages, and update the information there as well.
-You probably want to hide all the Nexus page while you're doing this (use the 'Updating the mod page' reason).
-On the Nexus site for each game:
+We now need to upload the packages to the Nexus page, and update the information there as well.
+You probably want to hide the Nexus page while you're doing this (use the 'Updating the mod page' reason).
+On the Nexus site (only https://www.nexusmods.com/site/mods/591, the others are retired):
 * Update the version number.
-* Update the Skyrim/Oblivion/etc. Nexus description pages to list the new version (easiest to Ctrl+F for the old version).
 * Upload each of the generated packages. The build scripts should already name these correctly, but
   [[dev] What to call released builds](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)
   is available as a full formal reference.
 * Delete the previous release - we don't host any old releases on Nexus for reasons of *users*. Our archived versions, for
   those who really need them (e.g. upgrading from an ancient version), are hosted on GitHub.
 
-Note: the upload may be detected by the Antivirus software 
+Note: the upload may be detected by VirusTotal. If that happens, post on the [NexusMods Discord](https://discord.com/invite/nexusmods),
+specifically in the `#site-help-feedback` channel. A moderator can help you unblock them.
 
 ### 9. Update the AFKMods Thread and Discord
 * AFKMods link: https://www.afkmods.com/index.php?/topic/4966-wrye-bash-all-games/
