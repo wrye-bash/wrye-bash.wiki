@@ -207,6 +207,10 @@ Game-specific load order handling code. Temp module, was meant to handle
 all game-specific code, but that's now the `game` package's job. To be
 used only by `load_oder.py`, do **not** import it otherwise!
 
+### _i18n
+Vendored code from Python that isn't guaranteed to ship with every
+Python release. See the README there for more info.
+
 ### archives.py
 Code for interacting with 7zip to create, list and extract archives
 (e.g. `.7z`, `.rar`, `.zip`).
