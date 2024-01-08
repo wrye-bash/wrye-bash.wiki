@@ -4,7 +4,7 @@ This is a short and quick guide to building Wrye Bash from source. The process h
 
 ## Requirements
 
-There is only one hard requirement - [Python 3.11 64bit](https://www.python.org) (it *really* must be 64bit). To download the source repository either download the [archived repository](https://github.com/wrye-bash/wrye-bash/archive/nightly.zip) or use [Git](https://git-scm.com/download/win) - `git clone https://github.com/wrye-bash/wrye-bash.git`.
+There is only one hard requirement - [Python 3.12 64bit](https://www.python.org) (it *really* must be 64bit). To download the source repository either download the [archived repository](https://github.com/wrye-bash/wrye-bash/archive/nightly.zip) or use [Git](https://git-scm.com/download/win) - `git clone https://github.com/wrye-bash/wrye-bash.git`.
 
 Once you have these two things, [open a terminal in the `wrye-bash` folder](https://superuser.com/questions/339997/how-to-open-a-terminal-quickly-from-a-file-explorer-at-a-folder-in-windows-7).
 
