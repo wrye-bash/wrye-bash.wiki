@@ -1,0 +1,35 @@
+This page contains guidelines and advice for translatable strings.
+
+* Don't mark things that can't be translated as translatable.
+  `_('Wrye Bash')` does not make sense, neither does `_('UTF-8')`.
+  
+  However, as part of a larger string, these can of course make sense:
+  `_('Wrye Bash failed to read the target INI file.')`, same with `_('The file failed to decode correctly. BashTags files must be encoded in UTF-8.')`
+
+* Never, **ever** include a `\n` in a translatable string!
+  This can brick the generated translation files. You end up with something like this:
+  
+  ```
+  #: bash\bash.py:452
+  msgid ""
+  msgstr "Project-Id-Version: PACKAGE VERSION
+  POT-Creation-Date: 2011-12-18 18:26+Alaskan Standard Time
+  PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE
+  Last-Translator: FULL NAME <EMAIL@ADDRESS>
+  Language-Team: LANGUAGE <LL@li.org>
+  MIME-Version: 1.0
+  Content-Type: text/plain; charset=cp1252
+  Content-Transfer-Encoding: utf8
+  Generated-By: pygettext.py 1.5
+  "
+  "Wrye Bash could not find a game to manage. Please use\n" # <--- offending \n is right here
+  "the -o command line argument to specify the game path."
+  ```
+  
+  When you actually wanted this:
+  
+  ```
+  #: bash\bash.py:452
+  msgid "Wrye Bash could not find a game to manage. Please use the -o command line argument to specify the game path."
+  msgstr ""
+  ```
