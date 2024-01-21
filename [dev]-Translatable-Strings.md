@@ -33,3 +33,21 @@ This page contains guidelines and advice for translatable strings.
   msgid "Wrye Bash could not find a game to manage. Please use the -o command line argument to specify the game path."
   msgstr ""
   ```
+
+  In the code, this:
+    ```py
+    _('Please choose one:\n\n1. A banana.\n2. An apple.')
+    ```
+  Would be better as:
+    ```py
+    _('Please choose one:') + '\n\n' + _('1. A banana') + '\n' + _('2. An apple.')
+    ```
+  Or even better:
+    ```py
+    msg = [
+      _('Please choose one:'),
+      '',
+      _('1. A banana'),
+      _('2. An apple'),
+    ]
+    do_a_thing('\n'.join(msg))
