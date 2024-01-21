@@ -55,9 +55,33 @@ This page contains guidelines and advice for translatable strings.
 * Keep any wtxt (see `wrye_text.py`) formatting out of the string, so a translator doesn't accidentally change it or remove it, or simply be confused by it.
   This:
     ```py
-    _('=== %(input_file)s results') % {'input_file': input_fname)
+    _('=== %(input_file)s Results') % {'input_file': input_fname)
     ```
   Would be better as:
     ```py
-    '===' + _('%(input_file)s results') % {'input_file': input_fname)
+    '===' + _('%(input_file)s Results') % {'input_file': input_fname)
     ```
+
+* String formatting:
+  Use named format characters.
+  This is because depending on the language, the grammar may need these bits rearranged.
+  
+  Example:
+    ```py
+    _('Apply %s to %s?') % (tweak_file, target_file)
+    ```
+  In a made up pirate language, say this translates to:
+    ```gettext
+    msgstr "Should ye be going to change %s by applying the %s?"
+    ```
+  Notice the order of `target_file` and `tweak_file` are different, but the translator has no way of changing the order of the formatting arguments they get.
+  It can only be changed in the code. So instead, you should use:
+    ```py
+    _('Apply %(tweak_name)s to %(target_name)s?') % {'tweak_name': tweak_file, 'target_name': target_file}
+    ```
+  This way, the translator can specify the string as:
+    ```py
+    'Should ye be going to change %(target_file)s by applying the %(tweak_file)s?'
+    ```
+
+  For non-translatable strings, always use f-strings.
