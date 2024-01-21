@@ -51,3 +51,13 @@ This page contains guidelines and advice for translatable strings.
       _('2. An apple'),
     ]
     do_a_thing('\n'.join(msg))
+
+* Keep any wtxt (see `wrye_text.py`) formatting out of the string, so a translator doesn't accidentally change it or remove it, or simply be confused by it.
+  This:
+    ```py
+    _('=== %(input_file)s results') % {'input_file': input_fname)
+    ```
+  Would be better as:
+    ```py
+    '===' + _('%(input_file)s results') % {'input_file': input_fname)
+    ```
