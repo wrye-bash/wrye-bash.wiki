@@ -39,9 +39,10 @@ Organized by category and topic - recommended to read each section from top to b
         *   **[[dev] Dependency Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Dependency-Guidelines)** - Guidelines for when and how to use third-party dependencies
         *   **[[dev] GUI Design Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-GUI-Design-Guidelines)** - Guidelines for GUI design in WB
         *   **[[dev] Image Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Image-Guidelines)** - How to contribute images
-        *   **[[dev] Unicode Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines)** - Gotchas wrt. unicode
-        *   **[[dev] What to call released builds](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)** - Formal reference, the release scripts (see **Building Wrye Bash** below) handle this automatically
+        *   **[[dev] Unicode Guidelines](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Unicode-Guidelines)** - Gotchas wrt. unicode - now pretty much obsolete
+        *   **[[dev] Translatable Strings](/wrye-bash/wrye-bash/wiki/%5Bdev%D-TranslatableStrings)** - Guidelines for writing translatable strings that make translators' lives easier
         *   **[[dev] Type hints](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Type-hints)** - Initial thoughts on type hints in the codebase.
+        *   **[[dev] What to call released builds](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-What-to-call-released-builds)** - Formal reference, the release scripts (see **Building Wrye Bash** below) handle this automatically
     *   **Misc Internals:**
         *   **[[dev] Bash Tags and the BOSS API vs LOOT API](https://github.com/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Bash-Tags-and-the-BOSS-API-vs-LOOT-API)** - An overview of how Wrye Bash retrieves its Bash Tags suggestions
         *   **[[dev] Fomod for Devs](/wrye-bash/wrye-bash/wiki/%5Bdev%5D-Fomod-for-Devs)** - Comprehensive overview of the FOMOD format
