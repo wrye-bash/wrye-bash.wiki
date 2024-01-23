@@ -85,3 +85,6 @@ This page contains guidelines and advice for translatable strings.
     ```
 
   For non-translatable strings, always use f-strings.
+
+* Use `…` (the Unicode ellipsis) instead of `...`. Renders slightly better and reads better for people with screen readers.
+  Weblate will also bug you about this if you forget :)
