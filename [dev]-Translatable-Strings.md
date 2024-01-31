@@ -88,3 +88,17 @@ This page contains guidelines and advice for translatable strings.
 
 * Use `…` (the Unicode ellipsis) instead of `...`. Renders slightly better and reads better for people with screen readers.
   Weblate will also bug you about this if you forget :)
+
+* Don't pass anything that might feasibly change (e.g. CLI argument names, config file names, etc.).
+  Instead, pass format specifiers for them.
+  This:
+    ```py
+    _('You can also use the -o command line argument or '
+      'bash.ini to specify the path manually.')
+    ```
+  Would be better as:
+    ```py
+    _('You can also use the %(cli_game_detect)s command line '
+      'argument or %(bash_config_file)s to specify the path '               
+      'manually.')
+    ```
