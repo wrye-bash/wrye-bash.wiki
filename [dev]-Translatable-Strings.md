@@ -102,3 +102,5 @@ This page contains guidelines and advice for translatable strings.
       'argument or %(bash_config_file)s to specify the path '
       'manually.')
     ```
+
+* Use "Wrye Bash", not "Bash" or "WB". Makes it clear to translators and lets Weblate's glossary work :)
