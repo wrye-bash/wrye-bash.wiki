@@ -99,6 +99,6 @@ This page contains guidelines and advice for translatable strings.
   Would be better as:
     ```py
     _('You can also use the %(cli_game_detect)s command line '
-      'argument or %(bash_config_file)s to specify the path '               
+      'argument or %(bash_config_file)s to specify the path '
       'manually.')
     ```
