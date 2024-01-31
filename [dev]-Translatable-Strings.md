@@ -89,7 +89,7 @@ This page contains guidelines and advice for translatable strings.
 * Use `…` (the Unicode ellipsis) instead of `...`. Renders slightly better and reads better for people with screen readers.
   Weblate will also bug you about this if you forget :)
 
-* Don't pass anything that might feasibly change (e.g. CLI argument names, config file names, etc.).
+* Don't include anything that might feasibly change (e.g. CLI argument names, config file names, etc.).
   Instead, pass format specifiers for them.
   This:
     ```py
