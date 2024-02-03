@@ -203,6 +203,7 @@ current layout is:
 
 ```
 __init__.py          : the central import point, *only* import from here
+_gui_globals.py      : (currently) necessary coupling with the outside world
 base_components.py   : basic components that the rest of the package relies on
 buttons.py           : buttons, with many options for behavior and look
 checkables.py        : components that can be in one of two states, checked or unchecked
@@ -210,9 +211,11 @@ combos.py            : high-level components formed by combining other component
 doc_viewer.py        : can render various document types (HTML, PDF, text, etc.) in WB's GUI
 events.py            : event handling, see text above and this module's docstring
 functions.py         : functions and function-like objects (non-components, basically)
+images.py            : WIP image handling APIs
 layouts.py           : defines how components are organized on the screen - the heart of this
                        package
 list_ctrl.py         : lists of elements - still very WIP
+menus.py             : the start of menu encapsulation, completely WIP
 misc_components.py   : the kitchen sink - mostly intended to be a temporary place to put classes
                        until enough similar ones accumulate, then break them into a new module
 multi_choices.py     : components that offer a choice from several possible values
