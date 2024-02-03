@@ -158,9 +158,7 @@ Defines abstractions over wxPython, allowing the rest of WB's code
 to be unaware of the underlying GUI library and its quirks. The eventual
 goal is for this to only be imported by `basher`, which will act as the
 'glue' between the data model and the GUI representation defined by this
-package - so do *not* introduce new imports in other files. The ones in
-`belt` have to go at some point (hard due to how tangled up the wizard
-GUI is with the parser/interpreter).
+package - so do *not* introduce new imports in other files.
 
 Every abstraction over a wx widget here is called a 'component', based
 on the `_AComponent` class. Event-based programming is handled via
