@@ -6,14 +6,35 @@ Lojack [here](https://web.archive.org/web/20200213124515/http://forums.bethsoft.
 Needs more work - as refactoring freezes please add remaining new modules and
 document down to the level of important classes
 
+### \_\_init\_\_.py
+Empty.
+
+### _games_lo.py
+Game-specific load order handling code. Temp module, was meant to handle
+all game-specific code, but that's now the `game` package's job. To be
+used only by `load_oder.py`, do **not** import it otherwise!
+
+### archives.py
+Code for interacting with 7zip to create, list and extract archives
+(e.g. `.7z`, `.rar`, `.zip`).
+
 ### balt.py
 Used to house a bunch of thin wrappers around wx classes and methods, but
 most of them have been heavily refactored and moved to the `gui` package.
 Currently still houses the `Link` class and its children and `UIList`,
-the base class of the GUI lists in Wrye Bash. UIList took the place of
+the base class of the GUI lists in Wrye Bash. IList took the place of
 the ancient Tank and basher.List. The plan is to refactor and move all of
 balt into `gui` and `basher`, depending on how Wrye Bash-specific the
 code is. See issue [#190](https://github.com/wrye-bash/wrye-bash/issues/190).
+
+### barb.py
+Backup related code. Handles backing up and restoring settings.
+
+### barg.py
+Command line arguments definitions and parsing.
+
+### bash.py
+Startup code (see also `initialization.py` below and `Wrye Bash Launcher.pyw`)
 
 ### basher package
 Used to be a single file with pretty much all UI classes, user actions
@@ -46,6 +67,10 @@ settings_dialog.py  : the settings dialog, including all its pages
 ```
 
 __Never__ import from this package.
+
+### bass.py
+Global app-wide constants. Used to avoid circular dependencies.
+Could probably move a bit of important constants here.
 
 ### bolt.py
 Common functions and classes that are non-UI/wx related. Tons of utility
@@ -189,34 +214,6 @@ trees.py             : components for displaying information as trees
 wizards.py           : high level API for implementing wizards; replacement for wx.adv.Wizard
 ```
 
-## The Rest
-
-These aren't *core* Wrye Bash.
-
-### \_\_init\_\_.py
-Empty.
-
-### _games_lo.py
-Game-specific load order handling code. Temp module, was meant to handle
-all game-specific code, but that's now the `game` package's job. To be
-used only by `load_oder.py`, do **not** import it otherwise!
-
-### archives.py
-Code for interacting with 7zip to create, list and extract archives
-(e.g. `.7z`, `.rar`, `.zip`).
-
-### barb.py
-Backup related code. Handles backing up and restoring settings.
-
-### barg.py
-Command line arguments definitions and parsing.
-
-### bash.py
-Startup code (see also `initialization.py` below and `Wrye Bash Launcher.pyw`)
-
-### bass.py
-Global app-wide constants. Used to avoid circular dependencies.
-Could probably move a bit of important constants here.
 
 ### bush.py
 Handles game detection, as well as importing values from the
@@ -225,7 +222,7 @@ Used to contain a bunch of game-specific constants, but those
 have slowly been moved into `game/*/constants.py` over time.
 
 ### fomod.py
-The backend of the FOMOD installer. Handles parsing of the
+The backend of the FOMOD installer. Handles pasing of the
 XML files, evaluation of conditions and determining the final
 list of files to install based on conditions and user choices.
 
