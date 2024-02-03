@@ -328,4 +328,7 @@ custom path for the temp folder.
 Abstract API for implementing Internet-based APIs (e.g. REST). Used by
 nexus.py and update_checker.py right now.
 
-### 
+### wrye_text.py
+Contains the wtxt (Wrye Text) parser and HTML generator. wtxt is a
+Markdown-like format (it actually predates Markdown) that we use to
+display formatted information to the user.
