@@ -70,7 +70,6 @@ __Never__ import from this package.
 
 ### bass.py
 Global app-wide constants. Used to avoid circular dependencies.
-Could probably move a bit of important constants here.
 
 ### bolt.py
 Common functions and classes that are non-UI/wx related. Tons of utility
@@ -161,6 +160,10 @@ The backend of the FOMOD installer. Handles pasing of the
 XML files, evaluation of conditions and determining the final
 list of files to install based on conditions and user choices.
 
+### fomod_schema.py
+Used to bundle the FOMOD XML Schema needed for validating
+FOMOD syntax.
+
 ### game package
 Contains game-specific constants, record definitions and patchers. Most
 game-specific stuff is here now, but it's still a WIP that we're constantly
@@ -236,8 +239,8 @@ important for early boot, load order management, etc.
 ### initialization.py
 Provides some startup functions to `bash.py`. Created to
 decouple the 'restore settings' feature from the rest of
-the boot procedure - see
-https://github.com/wrye-bash/wrye-bash/issues/390.
+the boot procedure - see issue
+[#390](https://github.com/wrye-bash/wrye-bash/issues/390).
 
 ### load_order.py
 Implements a mix of high-level and low-level load order
@@ -246,8 +249,9 @@ more high-level ones.
 
 ### localize.py
 Contains localization-related methods. Split off from `bash.py`
-and `bolt.py`, the most important methods are for loading and
-dumping translation files.
+and `bolt.py`, the most important methods are for loading
+translation files. Thinned a lot following the Weblate
+transition.
 
 ### loot_conditions.py
 Contains the condition evaluation part of a pure-Python
@@ -264,12 +268,16 @@ Contains the high-level entry point for reading and writing
 plugin files via PBash (in the form of LoadFactory and
 ModFile) as well as a few related utility classes.
 
+### nexus.py
+A currently unused wrapper for the NexusMods API. See issue
+[#459](https://github.com/wrye-bash/wrye-bash/issues/459).
+
 ### patcher package
 Contains the implementation of the patchers. Used to be in
 bosh.py, but is now its own package. Its current layout is:
 
 ```
-__init__.py    : some leftover utility functions
+__init__.py    : empty
 base.py        : abstract base classes for the patchers
 patch_files.py : code for writing the Bashed Patch files
 patchers
@@ -306,6 +314,10 @@ Bash itself, with `test_` prefixed to every package and file.
 `test_resources` is a submodule containing binary blobs used for testing
 (e.g. saves, BSAs, plugins, etc.). Tracking issue is
 [#508](https://github.com/wrye-bash/wrye-bash/issues/508).
+
+### update_checker.py
+Contains an API used to check for Wrye Bash updates via the
+[wb_status](https://github.com/wrye-bash/wb_status) repo.
 
 ### wbtemp.py
 Implements a temporary file handling system on top of Python's tempfile.
