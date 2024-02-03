@@ -6,11 +6,6 @@ Lojack [here](https://web.archive.org/web/20200213124515/http://forums.bethsoft.
 Needs more work - as refactoring freezes please add remaining new modules and
 document down to the level of important classes
 
-## Core Bash
-
-These form the heart of Wrye Bash. They define the GUI and the data model
-behind it, etc.
-
 ### balt.py
 Used to house a bunch of thin wrappers around wx classes and methods, but
 most of them have been heavily refactored and moved to the `gui` package.
@@ -129,6 +124,9 @@ linux.py    : Linux implementation
 windows.py  : Windows implementation
 ```
 
+### exception.py
+Houses almost all custom exceptions defined by Wrye Bash.
+
 ### game package
 Contains game-specific constants, record definitions and patchers. Most
 game-specific stuff is here now, but it's still a WIP that we're constantly
@@ -203,10 +201,6 @@ Game-specific load order handling code. Temp module, was meant to handle
 all game-specific code, but that's now the `game` package's job. To be
 used only by `load_oder.py`, do **not** import it otherwise!
 
-### _i18n
-Vendored code from Python that isn't guaranteed to ship with every
-Python release. See the README there for more info.
-
 ### archives.py
 Code for interacting with 7zip to create, list and extract archives
 (e.g. `.7z`, `.rar`, `.zip`).
@@ -229,9 +223,6 @@ Handles game detection, as well as importing values from the
 applicable game definition package as the 'bush.game' module.
 Used to contain a bunch of game-specific constants, but those
 have slowly been moved into `game/*/constants.py` over time.
-
-### exception.py
-Houses almost all custom exceptions defined by Wrye Bash.
 
 ### fomod.py
 The backend of the FOMOD installer. Handles parsing of the
