@@ -30,6 +30,7 @@ with. Its current layout is:
 ```
 __init.py__         : ex basher.py core, must be further split
 app_buttons.py      : buttons shown in the status bar
+belt.py             : the wizard dialogs for BAIN wizards
 bsa_links.py        : menu items for the (unreleased) BSAs tab
 constants.py        : constants, will grow
 dialogs.py          : subclasses of balt.Dialog (except patcher dialog)
@@ -71,9 +72,6 @@ converters.py      : BCFs (BAIN conversion files) reading/writing
 cosaves.py         : xSE cosave reading/writing
 dds_files.py       : reading and writing of DDS files - pre-alpha at best
 faces.py           : Oblivion-only (for now) code for importing/exporting NPC faces
-loot_conditions.py : evaluation of LOOT conditions
-loot_parser.py     : parsing of LOOT masterlists, provides a high-level API for
-                     retrieving info from them
 mods_metadata.py   : bit of a kitchen sink - mod details, fog fixer, UDR checker,
                      mod checker, `BashTags` file reading/writing
 omods.py           : code for unpacking OMOD files (from OBMM) into projects
@@ -226,12 +224,6 @@ Startup code (see also `initialization.py` below and `Wrye Bash Launcher.pyw`)
 Global app-wide constants. Used to avoid circular dependencies.
 Could probably move a bit of important constants here.
 
-### belt.py
-Implements the Bash-specific parser for Wizards. Also implements
-the GUI elements for Wizards. Could be split into two files
-possibly, but the two components are inter-dependent, so it
-might be easier to just leave it.
-
 ### bush.py
 Handles game detection, as well as importing values from the
 applicable game definition package as the 'bush.game' module.
@@ -268,6 +260,16 @@ more high-level ones.
 Contains localization-related methods. Split off from `bash.py`
 and `bolt.py`, the most important methods are for loading and
 dumping translation files.
+
+### loot_conditions.py
+Contains the condition evaluation part of a pure-Python
+implementation of part of libloot. Used for reading conditional
+tags from LOOT masterlists.
+
+### loot_parser.py
+Parsing of LOOT masterlists, provides a high-level API for
+retrieving info from them. Used to retrieve tags and dirty plugin
+information from LOOT masterlists.
 
 ### mod_files.py
 Contains the high-level entry point for reading and writing
