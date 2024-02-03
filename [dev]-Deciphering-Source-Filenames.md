@@ -130,6 +130,10 @@ utils_constants.py    : misc stuff that didn't fit elsewhere/needs to be importe
                         everywhere in brec
 ```
 
+### bush.py
+Handles game detection, as well as importing values from the
+applicable game definition package as the 'bush.game' module.
+
 ### env package
 Contains files implementing a common API for each operating system Wrye Bash
 supports. So windows.py contains Windows-specific code, linux.py contains
@@ -151,6 +155,11 @@ windows.py  : Windows implementation
 
 ### exception.py
 Houses almost all custom exceptions defined by Wrye Bash.
+
+### fomod.py
+The backend of the FOMOD installer. Handles pasing of the
+XML files, evaluation of conditions and determining the final
+list of files to install based on conditions and user choices.
 
 ### game package
 Contains game-specific constants, record definitions and patchers. Most
@@ -213,18 +222,6 @@ top_level_windows.py : windows and dialogs - still somewhat WIP
 trees.py             : components for displaying information as trees
 wizards.py           : high level API for implementing wizards; replacement for wx.adv.Wizard
 ```
-
-
-### bush.py
-Handles game detection, as well as importing values from the
-applicable game definition package as the 'bush.game' module.
-Used to contain a bunch of game-specific constants, but those
-have slowly been moved into `game/*/constants.py` over time.
-
-### fomod.py
-The backend of the FOMOD installer. Handles pasing of the
-XML files, evaluation of conditions and determining the final
-list of files to install based on conditions and user choices.
 
 ### ini_files.py
 A minimally invasive INI parser/writer, meaning that it
