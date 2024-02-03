@@ -46,7 +46,8 @@ with. Its current layout is:
 ```
 __init.py__         : ex basher.py core, must be further split
 app_buttons.py      : buttons shown in the status bar
-belt.py             : the wizard dialogs for BAIN wizards
+belt.py             : the wizard dialogs for BAIN wizards, plus some parts
+                      of the wizard parser - see ScriptParser.py
 bsa_links.py        : menu items for the (unreleased) BSAs tab
 constants.py        : constants, will grow
 dialogs.py          : subclasses of balt.Dialog (except patcher dialog)
@@ -301,10 +302,8 @@ to convert between those two formats. This is how the
 'Export/Import X' menu options are implemented.
 
 ### ScriptParser.py
-Code for parsing text into a script language. No keywords,
-functions, etc are defined here, this is just the framework
-for a parser (so it's pretty well refactored out of the main
-Bash code already).
+Houses a semi-abstract API for BAIN wizard parsers. Needs
+renaming and probably still needs some work with belt.py.
 
 ### tests package
 Contains pytest test cases for Wrye Bash functionality. Layout is still
@@ -324,3 +323,9 @@ Implements a temporary file handling system on top of Python's tempfile.
 Picks defaults that perform better for us (by placing the temp dir on the
 same drive/file system as the game) and allows users to configure a
 custom path for the temp folder.
+
+### web.py
+Abstract API for implementing Internet-based APIs (e.g. REST). Used by
+nexus.py and update_checker.py right now.
+
+### 
