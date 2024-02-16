@@ -1,49 +1,49 @@
 This page contains guidelines and advice for translatable strings.
 
-* Use American English for translatable strings. The default language is `en_US`, so all our translatable strings must be American English by default. That way, British English etc. could later be implemented as a translation by volunteers.
-* Don't mark things that can't be translated as translatable.
+1. Use American English for translatable strings. The default language is `en_US`, so all our translatable strings must be American English by default. That way, British English etc. could later be implemented as a translation by volunteers.
+1. Don't mark things that can't be translated as translatable.
   `_('Wrye Bash')` does not make sense, neither does `_('UTF-8')`.
   
-  However, as part of a larger string, these can of course make sense:
+   However, as part of a larger string, these can of course make sense:
   `_('Wrye Bash failed to read the target INI file.')`, same with `_('The file failed to decode correctly. BashTags files must be encoded in UTF-8.')`
 
-* Never, **ever** include a `\n` in a translatable string!
+1. Never, **ever** include a `\n` in a translatable string!
   This can brick the generated translation files. You end up with something like this:
   
-  ```
-  #: bash\bash.py:452
-  msgid ""
-  msgstr "Project-Id-Version: PACKAGE VERSION
-  POT-Creation-Date: 2011-12-18 18:26+Alaskan Standard Time
-  PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE
-  Last-Translator: FULL NAME <EMAIL@ADDRESS>
-  Language-Team: LANGUAGE <LL@li.org>
-  MIME-Version: 1.0
-  Content-Type: text/plain; charset=cp1252
-  Content-Transfer-Encoding: utf8
-  Generated-By: pygettext.py 1.5
-  "
-  "Wrye Bash could not find a game to manage. Please use\n" # <--- offending \n is right here
-  "the -o command line argument to specify the game path."
-  ```
-  
-  When you actually wanted this:
-  
-  ```
-  #: bash\bash.py:452
-  msgid "Wrye Bash could not find a game to manage. Please use the -o command line argument to specify the game path."
-  msgstr ""
-  ```
-
-  In the code, this:
+   ```pot
+   #: bash\bash.py:452
+   msgid ""
+   msgstr "Project-Id-Version: PACKAGE VERSION
+   POT-Creation-Date: 2011-12-18 18:26+Alaskan Standard Time
+   PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE
+   Last-Translator: FULL NAME <EMAIL@ADDRESS>
+   Language-Team: LANGUAGE <LL@li.org>
+   MIME-Version: 1.0
+   Content-Type: text/plain; charset=cp1252
+   Content-Transfer-Encoding: utf8
+   Generated-By: pygettext.py 1.5
+   "
+   "Wrye Bash could not find a game to manage. Please use\n" # <--- offending \n is right here
+   "the -o command line argument to specify the game path."
+   ```
+   
+   When you actually wanted this:
+   
+   ```pot
+   #: bash\bash.py:452
+   msgid "Wrye Bash could not find a game to manage. Please use the -o command line argument to specify the game path."
+   msgstr ""
+   ```
+   
+   In the code, this:
     ```py
     _('Please choose one:\n\n1. A banana.\n2. An apple.')
     ```
-  Would be better as:
-    ```py
-    _('Please choose one:') + '\n\n' + _('1. A banana') + '\n' + _('2. An apple.')
-    ```
-  Or even better:
+   Would be better as:
+     ```py
+     _('Please choose one:') + '\n\n' + _('1. A banana') + '\n' + _('2. An apple.')
+     ```
+   Or even better:
     ```py
     msg = [
       _('Please choose one:'),
@@ -53,29 +53,29 @@ This page contains guidelines and advice for translatable strings.
     ]
     do_a_thing('\n'.join(msg))
 
-* Keep any wtxt (see `wrye_text.py`) formatting out of the string, so a translator doesn't accidentally change it or remove it, or simply be confused by it.
-  This:
+1. Keep any wtxt (see `wrye_text.py`) formatting out of the string, so a translator doesn't accidentally change it or remove it, or simply end up confused by it.
+   This:
     ```py
     _('=== %(input_file)s Results') % {'input_file': input_fname)
     ```
-  Would be better as:
+   Would be better as:
     ```py
     '===' + _('%(input_file)s Results') % {'input_file': input_fname)
     ```
 
-* String formatting:
+1. String formatting:
   Use named format characters.
   This is because depending on the language, the grammar may need these bits rearranged.
   
-  Example:
+   Example:
     ```py
     _('Apply %s to %s?') % (tweak_file, target_file)
     ```
-  In a made up pirate language, say this translates to:
-    ```gettext
+   In a made up pirate language, say this translates to:
+    ```pot
     msgstr "Should ye be going to change %s by applying the %s?"
     ```
-  Notice the order of `target_file` and `tweak_file` are different, but the translator has no way of changing the order of the formatting arguments they get.
+   Notice the order of `target_file` and `tweak_file` are different, but the translator has no way of changing the order of the formatting arguments they get.
   It can only be changed in the code. So instead, you should use:
     ```py
     _('Apply %(tweak_name)s to %(target_name)s?') % {'tweak_name': tweak_file, 'target_name': target_file}
