@@ -10,3 +10,4 @@ TODO Add some more here
    - Use `...` *only* for links that need more information to perform the action (see [here](https://ux.stackexchange.com/a/30421) as well)
      - For example, "Move To" on a plugin should be "Move To...", because we need more information (*to what point in the LO* are we moving the plugin?).
      - On the other hand, "List Masters" on a plugin should *not* be "List Masters...". While it does show a popup, that popup is the whole result of the command already! We don't need any other information from the user to list the plugin's masters.
+   - By doing this, we follow both Microsoft's and Apple's UI/UX guidelines for ellipses.
