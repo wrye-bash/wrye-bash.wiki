@@ -80,29 +80,29 @@ This page contains guidelines and advice for translatable strings.
     ```py
     _('Apply %(tweak_name)s to %(target_name)s?') % {'tweak_name': tweak_file, 'target_name': target_file}
     ```
-  This way, the translator can specify the string as:
+   This way, the translator can specify the string as:
     ```py
     'Should ye be going to change %(target_file)s by applying the %(tweak_file)s?'
     ```
-  Even if there's only a single specifier in the string, named soecifiers *still* have advantages: they give a bit more context to translators and make it easy to add a second specifier to an existing string.
-  
-  For non-translatable strings, always use f-strings.
+   Even if there's only a single specifier in the string, named specifiers *still* have advantages: they give a bit more context to translators and make it easy to add a second specifier to an existing string.
+   
+   For non-translatable strings, always use f-strings.
 
-* Use `…` (the Unicode ellipsis) instead of `...`. Renders slightly better and reads better for people with screen readers.
+1. Use `…` (the Unicode ellipsis) instead of `...`. Renders slightly better and reads better for people with screen readers.
   Weblate will also bug you about this if you forget :)
 
-* Don't include anything that might feasibly change (e.g. CLI argument names, config file names, etc.).
+1. Don't include anything that might feasibly change (e.g. CLI argument names, config file names, etc.). *Especially* not URLs!
   Instead, pass format specifiers for them.
   This:
     ```py
     _('You can also use the -o command line argument or '
       'bash.ini to specify the path manually.')
     ```
-  Would be better as:
+   Would be better as:
     ```py
     _('You can also use the %(cli_game_detect)s command line '
       'argument or %(bash_config_file)s to specify the path '
       'manually.')
     ```
 
-* Use "Wrye Bash", not "Bash" or "WB". Makes it clear to translators and lets Weblate's glossary work :)
+1. Use "Wrye Bash", not "Bash" or "WB". Makes it clear to translators and lets Weblate's glossary work :)
