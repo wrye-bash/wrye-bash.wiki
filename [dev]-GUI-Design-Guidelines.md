@@ -12,4 +12,4 @@ TODO Add some more here
      - On the other hand, "List Masters" on a plugin should *not* be "List Masters...". While it does show a popup, that popup is the whole result of the command already! We don't need any other information from the user to list the plugin's masters.
    - By doing this, we follow both Microsoft's and Apple's UI/UX guidelines for ellipses.
 
-1. Avoid hugely long context menus. Especially without icons (which we currently don't support - look into that) these make it really hard to spot particular links. As a rule of thumb, once you're near 15 or so links, it's time to consider submenus.
+1. Avoid hugely long context menus. Especially without icons (which we currently don't support - TODO look into that) these make it really hard to spot particular links. As a rule of thumb, once you're near 15 or so links, it's time to consider submenus.
