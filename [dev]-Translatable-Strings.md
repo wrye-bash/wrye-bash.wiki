@@ -1,5 +1,6 @@
 This page contains guidelines and advice for translatable strings.
 
+* Use American English for translatable strings. The default language is `en_US`, so all our translatable strings must be American English by default. That way, British English etc. could later be implemented as a translation by volunteers.
 * Don't mark things that can't be translated as translatable.
   `_('Wrye Bash')` does not make sense, neither does `_('UTF-8')`.
   
