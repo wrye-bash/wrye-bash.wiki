@@ -84,7 +84,8 @@ This page contains guidelines and advice for translatable strings.
     ```py
     'Should ye be going to change %(target_file)s by applying the %(tweak_file)s?'
     ```
-
+  Even if there's only a single specifier in the string, named soecifiers *still* have advantages: they give a bit more context to translators and make it easy to add a second specifier to an existing string.
+  
   For non-translatable strings, always use f-strings.
 
 * Use `…` (the Unicode ellipsis) instead of `...`. Renders slightly better and reads better for people with screen readers.
