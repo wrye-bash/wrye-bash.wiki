@@ -106,6 +106,9 @@ Builtins - like `file, dir, type, format, buffer` - and things like (expect the 
     inst # reserved for Installer instances
     _?rid # used in iterations of getActiveRecords
     match # builtin status since 3.10 (pattern matching) - plus re.match is a thing
+    minf # reserved for variables that can be a Master or Mod Info
+    game_handle # inject the GameInfo singleton to LoGame, PluginFlag etc
+    _game_handle # private attr of said hierarchies
 
 ### PEP8 naming
 
