@@ -15,16 +15,18 @@ Check the pyenv page for the must up to date installation and configuration step
 
 ### Install build dependencies for Python
 Again, check the pyenv page for most up to date instruction (and exact package names needed for your Linux distro). For me (Ubuntu) it was:
-```
+```bash
 sudo apt update
-sudo apt install build-essential libssl-dev zlib1g-dev libbz2-dev librealine-dev libsqlite3-dev curl git libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-def liblxma-dev
+sudo apt install build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev curl git libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-def liblxma-dev
 ```
 
 ### Build/Install Python
 This should be as simple as
 `pyenv install 3.13`
 But, if you want some configuration options, read through the pyenv page and linked resources there. For example, I followed the extra steps for higher optimizations in Python (up to ~30% improvement in speed, depending on workloads) found [here](https://github.com/pyenv/pyenv/blob/master/plugins/python-build/README.md#building-for-maximum-performance):
-`env PYTHON_CONFIGURE_OPTS='--enable-optimizations --with-lto' PYTHON_CFLAGS='-march=native -mtune=native' pyenv install --verbose 3.13`
+```bash
+env PYTHON_CONFIGURE_OPTS='--enable-optimizations --with-lto' PYTHON_CFLAGS='-march=native -mtune=native' pyenv install --verbose 3.13
+```
 The verbose flag here helps diagnose any issues during the build process.
 
 ## Preparing your Python environment
@@ -49,9 +51,9 @@ sudo apt install dpkg-dev build-essential python3-dev freeglut3-dev libgl1-mesa-
 ```
 
 ### Install Wrye Bash dependencies
-If you installed the Python Version listed for Wrye Bash (3.12 at the time of writing), you can probably just do `pip install -r requirements.txt`.
+If you installed the Python version listed for Wrye Bash (3.12 at the time of writing), you can probably just do `pip install -r requirements.txt`.
 
-But if you're like me (I installed Python 3.13) or want to step through each dependency yourself, open up `requirements.txt` and go through each dependency one by one. If the dependency is listed as only for Win32, you don't need it of course. Since I'm on Python 3.13, I can't ensure the pinned versions in the requirements file are present, so I also did not specify those. You can skip the dependencies listed in `requirements-scripts.txt` if you don't plan on *packaging* Wrye Bash (so either just running it, or coding for it but not creating any releases).
+But if you're like me (I installed Python 3.13) or want to step through each dependency yourself, open up `requirements.txt` and go through each dependency one by one. If the dependency is listed as only for Win32, you don't need it of course. Since I'm on Python 3.13, I can't ensure the pinned versions in the requirements file are present, so I just used the highest available. You can skip the dependencies listed in `requirements-scripts.txt` if you don't plan on *packaging* Wrye Bash (so either just running it, or coding for it but not creating any releases).
 
 wxPython will be the longest one to install, since it has a long build process. This is also really the only one that might fail for you if you didn't set up your dependencies correctly, so keep an eye on that one.
 
