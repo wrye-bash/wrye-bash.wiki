@@ -5,6 +5,9 @@ Make sure *every* commit that you want included in your release has been merged 
 the [Issue Tracker](https://github.com/wrye-bash/wrye-bash/issues?milestone=&page=1&state=open "Issues"), select the Milestone
 for your release, and ensure all Issues are closed.
 
+You can then create a new milestone. We usually try to have three open milestones at once (the next version and the two that
+will come after it).
+
 ### 2. Prepare the Repositories
 **Note:** not shown is pushing your changes to the online repository, you should probably do this after every step where you make changes to the repository.
 
@@ -126,3 +129,6 @@ i.e. like this:
 
 Then simply run `scripts/update_wb_status.py` with the version you are releasing.
 This will create a commit in your `wb_status` clone. Push that commit and you are done!
+
+### 11. Close the Milestone
+Don't forget to close the milestone for the release you just cut.
