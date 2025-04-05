@@ -25,7 +25,7 @@ The three built distributables will be under `scripts\dist`.
 * To build a stable release instead of a nightly, add the `--production` parameter.
 * To update the taglists before building, add the `--update-taglists` parameter.
 
-### Wrinkles
+## Troubleshooting
 
 Better build from a fresh (or fetched) clone - backing up the contents of your repo may fail nasty:
 
