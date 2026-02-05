@@ -4,7 +4,14 @@ This is a short and quick guide to building Wrye Bash from source. The process h
 
 ## Requirements
 
-There is only one hard requirement - [Python 3.11 64bit](https://www.python.org) (it *really* must be 64bit). To download the source repository either download the [archived repository](https://github.com/wrye-bash/wrye-bash/archive/nightly.zip) or use [Git](https://git-scm.com/download/win) - `git clone https://github.com/wrye-bash/wrye-bash.git`.
+There are two hard requirements:
+
+- [Python 3.11 64bit](https://www.python.org) (it *really* must be 64bit).
+- [Git](https://git-scm.com/download/win) - you need to build from a clone (containing the `.git` folder) as
+the build uses git to get the list of tracked files - to clone issue:
+
+      git clone git@github.com:wrye-bash/wrye-bash.git # if you use ssh
+      git clone https://github.com/wrye-bash/wrye-bash.git # if you use http
 
 Once you have these two things, [open a terminal in the `wrye-bash` folder](https://superuser.com/questions/339997/how-to-open-a-terminal-quickly-from-a-file-explorer-at-a-folder-in-windows-7).
 
@@ -31,7 +38,8 @@ Before #675 we needed to build from a fresh (or fetched) clone as we collected t
 using glob patterns and that would fish stuff from our dirty local repos. Solution: don't
 build versions before #675 :P
 
-Also if you are on dropbox like me better disable syncing (but re-enable back cause you want to sync the distributed files duh).
+Also if you are on dropbox like me better disable syncing (but re-enable back cause you
+want to sync the distributed files duh).
 
 #### `comtypes` error
 
