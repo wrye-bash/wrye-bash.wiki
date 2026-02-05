@@ -27,29 +27,9 @@ The three built distributables will be under `scripts\dist`.
 
 ## Troubleshooting
 
-Better build from a fresh (or fetched) clone - backing up the contents of your repo may fail nasty:
-
-<details>
-
-	MrD@MrsD  /c/Dropbox (Personal)/eclipse_workspaces/python/wrye-bash (nightly)
-	$ python "scripts\build.py"                                                  
-	Building on Python 3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]
-	Your repository is dirty (you have uncommitted changes).
-	Traceback (most recent call last):
-	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\scripts\build.py", line 532, in <module>
-		with clean_repo():
-	  File "C:\Users\MrD\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
-		return next(self.gen)
-			   ^^^^^^^^^^^^^^
-	  File "C:\Dropbox (Personal)\eclipse_workspaces\python\wrye-bash\scripts\build.py", line 499, in clean_repo
-		repo.stash(
-	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\pygit2\repository.py", line 1198, in stash
-		check_error(err)
-	  File "C:\Users\MrD\.virtualenvs\venvs\wrye-bash-311\Lib\site-packages\pygit2\errors.py", line 65, in check_error
-		raise GitError(message)
-	_pygit2.GitError: cannot create blob from 'C:/Dropbox (Personal)/eclipse_workspaces/python/wrye-bash/.__/_appdata/LOOT/Skyrim Special Edition/': it is a directory
-
-</details>
+Before #675 we needed to build from a fresh (or fetched) clone as we collected the files
+using glob patterns and that would fish stuff from our dirty local repos. Solution: don't
+build versions before #675 :P
 
 Also if you are on dropbox like me better disable syncing (but re-enable back cause you want to sync the distributed files duh).
 
@@ -195,4 +175,9 @@ Importing `comtypes.client` as directed [here](https://stackoverflow.com/a/39006
 
 </details>
 
-What the code tries to do is unzip nsis into `scripts/build/nsis` - download `nsis-3.08.zip` from [sourceforge](https://sourceforge.net/projects/nsis/files/NSIS%203/3.08/nsis-3.08.zip/download) and extract the contents of `nsis-3.08.zip/nsis-3.08` folder to `scripts/build/nsis` dir to the best of your ability (note the permission errors appear also in explorer culminating in the one that tells you you have to get permission from `Users\you` - I gave up and extracted from inside 7zip).
+What the code tries to do is unzip nsis into `scripts/build/nsis` - download `nsis-3.08.zip` from
+[sourceforge](https://sourceforge.net/projects/nsis/files/NSIS%203/3.08/nsis-3.08.zip/download)
+and extract the contents of `nsis-3.08.zip/nsis-3.08` folder to `scripts/build/nsis` dir to the
+best of your ability (note the permission errors appear also in explorer culminating in the one
+that tells you you have to get permission from `Users\you` - I gave up and extracted from inside
+7zip).
