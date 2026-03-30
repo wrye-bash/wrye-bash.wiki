@@ -20,9 +20,12 @@ Once you have these two things, [open a terminal in the `wrye-bash` folder](http
 Enter the following commands on the terminal:
 
 ```batch
-py -3 -m pip install -r requirements.txt
-py -3 scripts\build.py
+python -m pip install -r requirements.txt
+python scripts\build.py
 ```
+
+You can optionally tag the release as in `python scripts\build.py -t RC3` and please tag the nightly releases with the commit sha
+just running `python scripts\build.py -t`
 
 You can also create a dedicated virtual environment instead.
 
@@ -34,9 +37,10 @@ The three built distributables will be under `scripts\dist`.
 
 ## Troubleshooting
 
-Before #675 we needed to build from a fresh (or fetched) clone as we collected the files
+Before https://github.com/wrye-bash/wrye-bash/commit/e4c6497fb791c3841c2c34d1780b2519abf8f1a6
+we needed to build from a fresh (or fetched) clone as we collected the files
 using glob patterns and that would fish stuff from our dirty local repos. Solution: don't
-build versions before #675 :P
+build versions before that commit :P
 
 Also if you are on dropbox like me better disable syncing (but re-enable back cause you
 want to sync the distributed files duh).
