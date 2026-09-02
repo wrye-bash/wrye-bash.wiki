@@ -17,7 +17,7 @@ Once you have these two things, [open a terminal in the `wrye-bash` folder](http
 
 ## Building
 
-Enter the following commands on the terminal:
+Better create a virtual environment and activate it. Then enter the following commands on the terminal:
 
 ```batch
 python -m pip install -r requirements.txt
@@ -25,7 +25,7 @@ python scripts\build.py
 ```
 
 You can optionally tag the release as in `python scripts\build.py -t RC3` and please tag the nightly releases with the commit sha
-just running `python scripts\build.py -t`
+just running `python scripts\build.py -s`
 
 You can also create a dedicated virtual environment instead.
 
