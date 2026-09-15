@@ -113,7 +113,8 @@ specifically in the `#site-help-feedback` channel. A moderator can help you unbl
 
 * Reddit (optional)
   * If you don't want to bother with this, I totally understand 😅
-  * If you do, just post the same highlights you'd post to the `#announcements` channel to /r/skyrimmods.
+  * If you do, just post the same highlights you'd post to the `#announcements` channel to /r/skyrimmods (see
+  for instance the [315 release post](https://www.reddit.com/r/skyrimmods/comments/1wh0zzt/wrye_bash_315_is_now_available/).
 
 ### 10. Update the [wb_status](https://github.com/wrye-bash/wb_status) repo
 This will make outdated Wrye Bash releases (after 311, where the update checking was added) show an update announcement.
